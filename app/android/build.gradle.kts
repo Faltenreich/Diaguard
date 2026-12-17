@@ -1,3 +1,5 @@
+@file:Suppress("UNCHECKED_CAST")
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
@@ -8,14 +10,14 @@ val appVersionCode = rootProject.extra["appVersionCode"] as Int
 val appVersionName = rootProject.extra["appVersionName"] as String
 val appMinSdk = rootProject.extra["appMinSdk"] as Int
 val appTargetSdk = rootProject.extra["appTargetSdk"] as Int
-val appCompileSdk = rootProject.extra["appCompileSdk"] as Int
+val appCompileSdk = rootProject.extra["appCompileSdk"] as Pair<Int, Int>
 val javaVersion = rootProject.extra["javaVersion"] as Int
 
 android {
     namespace = appNamespace
     compileSdk {
-        version = release(appCompileSdk) {
-            minorApiLevel = 1
+        version = release(appCompileSdk.first) {
+            minorApiLevel = appCompileSdk.second
         }
     }
 

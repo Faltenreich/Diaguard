@@ -1,3 +1,5 @@
+@file:Suppress("UNCHECKED_CAST")
+
 val libs = extensions.getByType<org.gradle.accessors.dm.LibrariesForLibs>()
 
 plugins {
@@ -8,15 +10,15 @@ plugins {
 
 val appNamespace = rootProject.extra["appNamespace"] as String
 val appMinSdk = rootProject.extra["appMinSdk"] as Int
-val appCompileSdk = rootProject.extra["appCompileSdk"] as Int
+val appCompileSdk = rootProject.extra["appCompileSdk"] as Pair<Int, Int>
 val javaVersion = rootProject.extra["javaVersion"] as Int
 
 kotlin {
     android {
         namespace = appNamespace + project.path.replace(":", ".")
         compileSdk {
-            version = release(appCompileSdk) {
-                minorApiLevel = 1
+            version = release(appCompileSdk.first) {
+                minorApiLevel = appCompileSdk.second
             }
         }
         minSdk = appMinSdk

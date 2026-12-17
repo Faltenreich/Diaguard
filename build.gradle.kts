@@ -17,7 +17,6 @@ extra.apply {
     set("appVersionName", "4.0.0")
     set("appMinSdk", 24)
     set("appTargetSdk", 37)
-    // TODO: Include minorApiLevel and extract into Android-related Gradle script
-    set("appCompileSdk", 37)
+    set("appCompileSdk", 37 to 1)
     set("javaVersion", 21)
 }

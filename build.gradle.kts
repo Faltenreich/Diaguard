@@ -15,8 +15,9 @@ extra.apply {
     set("appNamespace", "com.faltenreich.diaguard")
     set("appVersionCode", 66)
     set("appVersionName", "4.0.0")
-    set("appMinSdk", 23)
+    set("appMinSdk", 24)
     set("appTargetSdk", 37)
+    // TODO: Include minorApiLevel and extract into Android-related Gradle script
     set("appCompileSdk", 37)
     set("javaVersion", 21)
 }

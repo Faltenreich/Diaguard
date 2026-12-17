@@ -14,7 +14,11 @@ val javaVersion = rootProject.extra["javaVersion"] as Int
 kotlin {
     android {
         namespace = appNamespace + project.path.replace(":", ".")
-        compileSdk = appCompileSdk
+        compileSdk {
+            version = release(appCompileSdk) {
+                minorApiLevel = 1
+            }
+        }
         minSdk = appMinSdk
 
         androidResources {

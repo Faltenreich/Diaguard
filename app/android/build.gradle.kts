@@ -13,7 +13,11 @@ val javaVersion = rootProject.extra["javaVersion"] as Int
 
 android {
     namespace = appNamespace
-    compileSdk = appCompileSdk
+    compileSdk {
+        version = release(appCompileSdk) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk = appMinSdk

@@ -1,15 +1,13 @@
 package com.faltenreich.diaguard.main
 
 import com.faltenreich.diaguard.architecture.viewmodel.ViewModel
-import com.faltenreich.diaguard.dashboard.DashboardScreen
+import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.preference.color.ColorSchemePreference
 import com.faltenreich.diaguard.data.preference.startscreen.StartScreen
 import com.faltenreich.diaguard.data.preference.startscreen.StartScreenPreference
-import com.faltenreich.diaguard.log.LogScreen
 import com.faltenreich.diaguard.navigation.NavigateBackUseCase
 import com.faltenreich.diaguard.navigation.NavigateToUseCase
 import com.faltenreich.diaguard.preference.GetPreferenceUseCase
-import com.faltenreich.diaguard.timeline.TimelineScreen
 import com.faltenreich.diaguard.view.window.WindowController
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -32,9 +30,9 @@ class MainViewModel(
     ) { startScreen, colorScheme, topAppBarStyle, bottomAppBarStyle ->
         MainState(
             startScreen = when (startScreen) {
-                StartScreen.DASHBOARD -> DashboardScreen
-                StartScreen.TIMELINE -> TimelineScreen
-                StartScreen.LOG -> LogScreen
+                StartScreen.DASHBOARD -> NavigationTarget.Dashboard
+                StartScreen.TIMELINE -> NavigationTarget.Timeline
+                StartScreen.LOG -> NavigationTarget.Log
             },
             colorScheme = colorScheme,
             topAppBarStyle = topAppBarStyle,
@@ -46,6 +44,7 @@ class MainViewModel(
         when (this) {
             is MainIntent.TintStatusBars ->
                 windowController.setIsAppearanceLightStatusBars(isAppearanceLightStatusBars)
+
             is MainIntent.NavigateTo -> navigateTo(target, popHistory)
             is MainIntent.NavigateBack -> navigateBack()
         }

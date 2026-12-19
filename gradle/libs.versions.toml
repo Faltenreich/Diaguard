@@ -3,12 +3,14 @@ aboutlibraries = "15.3.0"
 android-activity-compose = "1.13.1"
 android-desugar = "2.1.5"
 android-gradle = "9.5.3"
+android-lifecycle = "2.11.0"
 android-preferences = "1.2.1"
 android-test-runner = "1.7.0"
 android-test-junit = "1.3.0"
 compose = "1.13.0"
+compose-material3-adaptive = "1.3.0"
 compose-material3 = "1.13.0"
-compose-navigation = "2.10.0"
+compose-navigation3 = "1.2.0"
 coroutines = "1.11.0"
 datastore = "1.3.0"
 datetime = "0.8.0"
@@ -44,7 +46,10 @@ compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", v
 compose-plugin = { module = "org.jetbrains.compose:org.jetbrains.compose.gradle.plugin", version.ref = "compose" }
 compose-compiler-plugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" }
-compose-navigation = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "compose-navigation" }
+compose-material3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive-navigation3", version.ref = "compose-material3-adaptive" }
+compose-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "compose-navigation3" }
+compose-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "compose-navigation3" }
+compose-navigation3-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "android-lifecycle" }
 compose-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose" }
 compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose" }

@@ -25,6 +25,7 @@ kotlin {
                 implementation(libs.compose.preview)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.material3)
+                implementation(libs.compose.navigation3.runtime)
                 implementation(libs.kotlinx.serialization.json)
                 implementation(libs.sqldelight.coroutines)
             }

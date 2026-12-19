@@ -3,6 +3,7 @@ package com.faltenreich.diaguard.entry.form
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.navigation.Screen
 import com.faltenreich.diaguard.food.search.FoodSelectionEvent
 import com.faltenreich.diaguard.food.search.FoodSelectionViewModel
@@ -31,6 +32,12 @@ data class EntryFormScreen(
     private val dateTimeIsoString: String?,
     private val foodId: Long,
 ) : Screen {
+
+    constructor(target: NavigationTarget.EntryForm) : this(
+        entryId = target.entryId,
+        dateTimeIsoString = target.dateTime?.isoString,
+        foodId = target.foodId,
+    )
 
     @Composable
     override fun TopAppBar(): TopAppBarStyle {

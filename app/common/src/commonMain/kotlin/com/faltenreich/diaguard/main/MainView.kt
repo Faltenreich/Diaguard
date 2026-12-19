@@ -61,6 +61,7 @@ import com.faltenreich.diaguard.timeline.TimelineScreen
 import com.faltenreich.diaguard.view.bar.BottomAppBar
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
 import com.faltenreich.diaguard.view.bar.TopAppBar
+import com.faltenreich.diaguard.view.bar.TopAppBarSceneDecoratorStrategy
 import com.faltenreich.diaguard.view.bar.TopAppBarStyle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
@@ -162,6 +163,9 @@ fun MainView(
                 NavDisplay(
                     backStack = backStack,
                     modifier = Modifier.padding(padding),
+                    sceneDecoratorStrategies = listOf(
+                        TopAppBarSceneDecoratorStrategy(onBack = backStack::removeLastOrNull),
+                    ),
                     entryProvider = entryProvider {
                         // TODO: Toggle top- and bottom bar via decorator scene strategy
                         // TODO: Remove Screen proxies

@@ -1,6 +1,6 @@
 [versions]
 aboutlibraries = "15.3.0"
-android-activity-compose = "1.13.0"
+android-activity-compose = "1.13.1"
 android-desugar = "2.1.5"
 android-gradle = "9.5.3"
 android-preferences = "1.2.1"

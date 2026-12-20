@@ -23,6 +23,7 @@ import androidx.savedstate.compose.serialization.serializers.SnapshotStateListSe
 import com.faltenreich.diaguard.backup.read.ReadBackupFormScreen
 import com.faltenreich.diaguard.backup.write.WriteBackupFormScreen
 import com.faltenreich.diaguard.dashboard.DashboardScreen
+import com.faltenreich.diaguard.dashboard.dashboard
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.navigation.Screen
 import com.faltenreich.diaguard.data.preference.color.isDark
@@ -138,7 +139,7 @@ fun MainView(
                 ),
             ),
             entryProvider = entryProvider {
-                screen<NavigationTarget.Dashboard>()
+                dashboard()
                 screen<NavigationTarget.Timeline>()
                 screen<NavigationTarget.Log>()
 

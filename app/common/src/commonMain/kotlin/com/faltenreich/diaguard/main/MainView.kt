@@ -26,6 +26,7 @@ import com.faltenreich.diaguard.injection.rememberViewModelStoreOwner
 import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.main.menu.MainMenu
 import com.faltenreich.diaguard.system.notification.Shortcut
+import com.faltenreich.diaguard.timeline.TimelineScreen
 import com.faltenreich.diaguard.view.bar.ScaffoldSceneDecoratorStrategy
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
 import com.faltenreich.diaguard.view.bar.TopAppBarStyle
@@ -111,8 +112,8 @@ fun MainView(
             ),
             entryProvider = entryProvider {
                 entry<NavigationTarget.Dashboard> { DashboardScreen() }
+                entry<NavigationTarget.Timeline> { TimelineScreen() }
                 /*
-                screen<NavigationTarget.Timeline>()
                 screen<NavigationTarget.Log>()
 
                 screen<NavigationTarget.EntryForm>()

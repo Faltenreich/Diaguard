@@ -144,7 +144,7 @@ fun MainView(
                     backStack = backStack,
                     modifier = Modifier.padding(padding),
                     sceneDecoratorStrategies = listOf(
-                        TopAppBarSceneDecoratorStrategy(onBack = backStack::removeLastOrNull),
+                        TopAppBarSceneDecoratorStrategy(),
                         BottomAppBarSceneDecoratorStrategy(onShowMenu = { showMenu = true }),
                     ),
                     entryProvider = entryProvider {

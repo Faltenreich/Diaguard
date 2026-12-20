@@ -14,9 +14,7 @@ import com.faltenreich.diaguard.resource.navigate_back
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-class TopAppBarSceneDecoratorStrategy<T : Any>(
-    private val onBack: () -> Unit,
-) : SceneDecoratorStrategy<T> {
+class TopAppBarSceneDecoratorStrategy<T : Any> : SceneDecoratorStrategy<T> {
 
     override fun SceneDecoratorStrategyScope<T>.decorateScene(scene: Scene<T>): Scene<T> {
         val topAppBarStyle = scene.metadata[TopAppBarStyleMetadataKey]

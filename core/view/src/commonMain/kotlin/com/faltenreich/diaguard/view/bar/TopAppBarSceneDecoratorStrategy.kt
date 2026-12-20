@@ -19,7 +19,8 @@ class TopAppBarSceneDecoratorStrategy<T : Any>(
 ) : SceneDecoratorStrategy<T> {
 
     override fun SceneDecoratorStrategyScope<T>.decorateScene(scene: Scene<T>): Scene<T> {
-        val topAppBarStyle = scene.metadata[TopAppBarStyleMetadataKey] ?: TopAppBarStyle.Hidden
+        val topAppBarStyle = scene.metadata[TopAppBarStyleMetadataKey]
+            ?: TopAppBarStyle.Hidden
         return object : Scene<T> by scene {
             override val content: @Composable (() -> Unit) = {
                 Scaffold(

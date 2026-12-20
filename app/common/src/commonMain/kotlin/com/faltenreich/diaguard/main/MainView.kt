@@ -1,10 +1,6 @@
 package com.faltenreich.diaguard.main
 
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -56,10 +52,9 @@ import com.faltenreich.diaguard.system.notification.Shortcut
 import com.faltenreich.diaguard.tag.detail.TagDetailScreen
 import com.faltenreich.diaguard.tag.list.TagListScreen
 import com.faltenreich.diaguard.timeline.TimelineScreen
-import com.faltenreich.diaguard.view.bar.BottomAppBarSceneDecoratorStrategy
 import com.faltenreich.diaguard.view.bar.BottomAppBarStyleMetadataKey
+import com.faltenreich.diaguard.view.bar.ScaffoldSceneDecoratorStrategy
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
-import com.faltenreich.diaguard.view.bar.TopAppBarSceneDecoratorStrategy
 import com.faltenreich.diaguard.view.bar.TopAppBarStyle
 import com.faltenreich.diaguard.view.bar.TopAppBarStyleMetadataKey
 import kotlinx.coroutines.launch
@@ -134,48 +129,41 @@ fun MainView(
     }
 
     CompositionLocalProvider(LocalSharedViewModelStoreOwner provides viewModelStoreOwner) {
-        Scaffold(
-            modifier = modifier,
-            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-            // Support edge-to-edge content, e.g. in Log
-            contentWindowInsets = WindowInsets(top = 0),
-            content = { padding ->
-                NavDisplay(
-                    backStack = backStack,
-                    modifier = Modifier.padding(padding),
-                    sceneDecoratorStrategies = listOf(
-                        TopAppBarSceneDecoratorStrategy(),
-                        BottomAppBarSceneDecoratorStrategy(onShowMenu = { showMenu = true }),
-                    ),
-                    entryProvider = entryProvider {
-                        screen<NavigationTarget.Dashboard>()
-                        screen<NavigationTarget.Timeline>()
-                        screen<NavigationTarget.Log>()
+        NavDisplay(
+            backStack = backStack,
+            sceneDecoratorStrategies = listOf(
+                ScaffoldSceneDecoratorStrategy(
+                    snackbarHostState = snackbarHostState,
+                    onShowMenu = { showMenu = true },
+                ),
+            ),
+            entryProvider = entryProvider {
+                screen<NavigationTarget.Dashboard>()
+                screen<NavigationTarget.Timeline>()
+                screen<NavigationTarget.Log>()
 
-                        screen<NavigationTarget.EntryForm>()
-                        screen<NavigationTarget.EntrySearch>()
-                        screen<NavigationTarget.FoodForm>()
-                        screen<NavigationTarget.FoodSearch>()
-                        screen<NavigationTarget.FoodEatenList>()
-                        screen<NavigationTarget.FoodPreferenceList>()
+                screen<NavigationTarget.EntryForm>()
+                screen<NavigationTarget.EntrySearch>()
+                screen<NavigationTarget.FoodForm>()
+                screen<NavigationTarget.FoodSearch>()
+                screen<NavigationTarget.FoodEatenList>()
+                screen<NavigationTarget.FoodPreferenceList>()
 
-                        screen<NavigationTarget.Statistic>()
-                        screen<NavigationTarget.ExportForm>()
-                        screen<NavigationTarget.ExportHistory>()
+                screen<NavigationTarget.Statistic>()
+                screen<NavigationTarget.ExportForm>()
+                screen<NavigationTarget.ExportHistory>()
 
-                        screen<NavigationTarget.OverviewPreferenceList>()
-                        screen<NavigationTarget.WriteBackupForm>()
-                        screen<NavigationTarget.ReadBackupForm>()
-                        screen<NavigationTarget.MeasurementCategoryList>()
-                        screen<NavigationTarget.MeasurementCategoryForm>()
-                        screen<NavigationTarget.MeasurementPropertyForm>()
-                        screen<NavigationTarget.MeasurementUnitList>()
-                        screen<NavigationTarget.TagList>()
-                        screen<NavigationTarget.TagDetail>()
-                        screen<NavigationTarget.LicenseList>()
-                    },
-                )
-            },
+                screen<NavigationTarget.OverviewPreferenceList>()
+                screen<NavigationTarget.WriteBackupForm>()
+                screen<NavigationTarget.ReadBackupForm>()
+                screen<NavigationTarget.MeasurementCategoryList>()
+                screen<NavigationTarget.MeasurementCategoryForm>()
+                screen<NavigationTarget.MeasurementPropertyForm>()
+                screen<NavigationTarget.MeasurementUnitList>()
+                screen<NavigationTarget.TagList>()
+                screen<NavigationTarget.TagDetail>()
+                screen<NavigationTarget.LicenseList>()
+            }
         )
     }
 

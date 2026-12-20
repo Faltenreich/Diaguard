@@ -15,49 +15,20 @@ import androidx.compose.runtime.saveable.rememberSerializable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.metadata
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.compose.serialization.serializers.SnapshotStateListSerializer
-import com.faltenreich.diaguard.backup.read.ReadBackupFormScreen
-import com.faltenreich.diaguard.backup.write.WriteBackupFormScreen
 import com.faltenreich.diaguard.dashboard.DashboardScreen
-import com.faltenreich.diaguard.dashboard.dashboard
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
-import com.faltenreich.diaguard.data.navigation.Screen
 import com.faltenreich.diaguard.data.preference.color.isDark
-import com.faltenreich.diaguard.entry.form.EntryFormScreen
-import com.faltenreich.diaguard.entry.search.EntrySearchScreen
-import com.faltenreich.diaguard.export.form.ExportFormScreen
-import com.faltenreich.diaguard.export.history.ExportHistoryScreen
-import com.faltenreich.diaguard.food.eaten.list.FoodEatenListScreen
-import com.faltenreich.diaguard.food.form.FoodFormScreen
-import com.faltenreich.diaguard.food.search.FoodSearchMode
-import com.faltenreich.diaguard.food.search.FoodSearchScreen
 import com.faltenreich.diaguard.injection.LocalSharedViewModelStoreOwner
 import com.faltenreich.diaguard.injection.rememberViewModelStoreOwner
 import com.faltenreich.diaguard.injection.viewModel
-import com.faltenreich.diaguard.log.LogScreen
 import com.faltenreich.diaguard.main.menu.MainMenu
-import com.faltenreich.diaguard.measurement.category.form.MeasurementCategoryFormScreen
-import com.faltenreich.diaguard.measurement.category.list.MeasurementCategoryListScreen
-import com.faltenreich.diaguard.measurement.property.form.MeasurementPropertyFormScreen
-import com.faltenreich.diaguard.measurement.unit.list.MeasurementUnitListMode
-import com.faltenreich.diaguard.measurement.unit.list.MeasurementUnitListScreen
-import com.faltenreich.diaguard.preference.food.FoodPreferenceListScreen
-import com.faltenreich.diaguard.preference.license.LicenseListScreen
-import com.faltenreich.diaguard.preference.overview.OverviewPreferenceListScreen
-import com.faltenreich.diaguard.statistic.StatisticScreen
 import com.faltenreich.diaguard.system.notification.Shortcut
-import com.faltenreich.diaguard.tag.detail.TagDetailScreen
-import com.faltenreich.diaguard.tag.list.TagListScreen
-import com.faltenreich.diaguard.timeline.TimelineScreen
-import com.faltenreich.diaguard.view.bar.BottomAppBarStyleMetadataKey
 import com.faltenreich.diaguard.view.bar.ScaffoldSceneDecoratorStrategy
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
 import com.faltenreich.diaguard.view.bar.TopAppBarStyle
-import com.faltenreich.diaguard.view.bar.TopAppBarStyleMetadataKey
 import kotlinx.coroutines.launch
 
 @Composable
@@ -139,7 +110,8 @@ fun MainView(
                 ),
             ),
             entryProvider = entryProvider {
-                dashboard()
+                entry<NavigationTarget.Dashboard> { DashboardScreen() }
+                /*
                 screen<NavigationTarget.Timeline>()
                 screen<NavigationTarget.Log>()
 
@@ -164,6 +136,7 @@ fun MainView(
                 screen<NavigationTarget.TagList>()
                 screen<NavigationTarget.TagDetail>()
                 screen<NavigationTarget.LicenseList>()
+                */
             }
         )
     }
@@ -183,61 +156,6 @@ fun MainView(
         }
     }
 }
-
-@Composable
-inline fun <reified K : NavigationTarget> EntryProviderScope<NavigationTarget>.screen(
-    metadata: Map<String, Any> = emptyMap(),
-) {
-    entry<K>(
-        metadata = metadata + metadata {
-            // FIXME: Get from Screen
-            put(TopAppBarStyleMetadataKey, DashboardScreen.TopAppBar())
-            put(BottomAppBarStyleMetadataKey, DashboardScreen.BottomAppBar())
-        }
-    ) {
-        it.toScreen().Content()
-    }
-}
-
-fun NavigationTarget.toScreen(): Screen = when (this) {
-    is NavigationTarget.Dashboard -> DashboardScreen
-    is NavigationTarget.EntryForm ->
-        EntryFormScreen(entryId = entryId, dateTimeIsoString = dateTime?.isoString, foodId = foodId)
-
-    is NavigationTarget.EntrySearch -> EntrySearchScreen(query)
-    is NavigationTarget.ExportForm -> ExportFormScreen
-    is NavigationTarget.ExportHistory -> ExportHistoryScreen
-    is NavigationTarget.FoodEatenList -> FoodEatenListScreen(foodId = foodId)
-    is NavigationTarget.FoodForm -> FoodFormScreen(foodId = foodId)
-    is NavigationTarget.FoodPreferenceList -> FoodPreferenceListScreen
-    is NavigationTarget.FoodSearch -> FoodSearchScreen(mode = mode.toDomain())
-    is NavigationTarget.LicenseList -> LicenseListScreen
-    is NavigationTarget.Log -> LogScreen
-    is NavigationTarget.MeasurementCategoryForm -> MeasurementCategoryFormScreen(categoryId = categoryId)
-    is NavigationTarget.MeasurementCategoryList -> MeasurementCategoryListScreen
-    is NavigationTarget.MeasurementPropertyForm ->
-        MeasurementPropertyFormScreen(categoryId = categoryId, propertyId = propertyId)
-
-    is NavigationTarget.MeasurementUnitList -> MeasurementUnitListScreen(mode = mode.toDomain())
-    is NavigationTarget.OverviewPreferenceList -> OverviewPreferenceListScreen
-    is NavigationTarget.ReadBackupForm -> ReadBackupFormScreen
-    is NavigationTarget.Statistic -> StatisticScreen
-    is NavigationTarget.TagDetail -> TagDetailScreen(tagId = tagId)
-    is NavigationTarget.TagList -> TagListScreen
-    is NavigationTarget.Timeline -> TimelineScreen
-    is NavigationTarget.WriteBackupForm -> WriteBackupFormScreen
-}
-
-private fun NavigationTarget.FoodSearch.Mode.toDomain(): FoodSearchMode = when (this) {
-    NavigationTarget.FoodSearch.Mode.STROLL -> FoodSearchMode.STROLL
-    NavigationTarget.FoodSearch.Mode.FIND -> FoodSearchMode.FIND
-}
-
-private fun NavigationTarget.MeasurementUnitList.Mode.toDomain(): MeasurementUnitListMode =
-    when (this) {
-        NavigationTarget.MeasurementUnitList.Mode.STROLL -> MeasurementUnitListMode.STROLL
-        NavigationTarget.MeasurementUnitList.Mode.FIND -> MeasurementUnitListMode.FIND
-    }
 
 @Preview
 @Composable

@@ -14,8 +14,6 @@ import kotlinx.coroutines.launch
 
 class MainViewModel(
     getPreference: GetPreferenceUseCase,
-    getTopAppBarStyle: GetTopAppBarStyleUseCase,
-    getBottomAppBarStyle: GetBottomAppBarStyleUseCase,
     private val windowController: WindowController,
     private val navigateTo: NavigateToUseCase,
     private val navigateBack: NavigateBackUseCase,
@@ -25,9 +23,7 @@ class MainViewModel(
     override val state = combine(
         getPreference(StartScreenPreference),
         getPreference(ColorSchemePreference),
-        getTopAppBarStyle(),
-        getBottomAppBarStyle(),
-    ) { startScreen, colorScheme, topAppBarStyle, bottomAppBarStyle ->
+    ) { startScreen, colorScheme ->
         MainState(
             startScreen = when (startScreen) {
                 StartScreen.DASHBOARD -> NavigationTarget.Dashboard
@@ -35,8 +31,6 @@ class MainViewModel(
                 StartScreen.LOG -> NavigationTarget.Log
             },
             colorScheme = colorScheme,
-            topAppBarStyle = topAppBarStyle,
-            bottomAppBarStyle = bottomAppBarStyle,
         )
     }
 

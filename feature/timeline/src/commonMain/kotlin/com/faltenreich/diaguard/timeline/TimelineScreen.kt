@@ -27,8 +27,6 @@ fun TimelineScreen(
     modifier: Modifier = Modifier,
     viewModel: TimelineViewModel = viewModel<TimelineViewModel>(),
 ) {
-    val viewModel = viewModel<TimelineViewModel>()
-
     val scope = rememberCoroutineScope()
     val scrollOffset = rememberAnimatable()
     LaunchedEffect(Unit) {

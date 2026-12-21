@@ -6,9 +6,7 @@ import com.faltenreich.diaguard.entry.entryModule
 import com.faltenreich.diaguard.export.exportModule
 import com.faltenreich.diaguard.food.foodModule
 import com.faltenreich.diaguard.log.logModule
-import com.faltenreich.diaguard.main.GetBottomAppBarStyleUseCase
 import com.faltenreich.diaguard.main.GetNavigationEventUseCase
-import com.faltenreich.diaguard.main.GetTopAppBarStyleUseCase
 import com.faltenreich.diaguard.main.MainViewModel
 import com.faltenreich.diaguard.measurement.measurementModule
 import com.faltenreich.diaguard.navigation.navigationModule
@@ -38,8 +36,6 @@ fun appModule() = module {
         timelineModule(),
     )
 
-    factoryOf(::GetTopAppBarStyleUseCase)
-    factoryOf(::GetBottomAppBarStyleUseCase)
     factoryOf(::GetNavigationEventUseCase)
 
     viewModelOf(::MainViewModel)

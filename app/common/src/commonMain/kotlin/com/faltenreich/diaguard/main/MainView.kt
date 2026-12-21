@@ -29,7 +29,6 @@ import com.faltenreich.diaguard.system.notification.Shortcut
 import com.faltenreich.diaguard.timeline.TimelineScreen
 import com.faltenreich.diaguard.view.bar.ScaffoldSceneDecoratorStrategy
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
-import com.faltenreich.diaguard.view.bar.TopAppBarStyle
 import kotlinx.coroutines.launch
 
 @Composable
@@ -80,11 +79,13 @@ fun MainView(
     }
 
     val isDarkMode = state.colorScheme.isDark()
+    /* TODO
     LaunchedEffect(state.topAppBarStyle) {
         val isAppearanceLightStatusBars =
             state.topAppBarStyle is TopAppBarStyle.Hidden && !isDarkMode
         viewModel.dispatchIntent(MainIntent.TintStatusBars(isAppearanceLightStatusBars))
     }
+    */
 
     val viewModelStoreOwner = rememberViewModelStoreOwner()
 

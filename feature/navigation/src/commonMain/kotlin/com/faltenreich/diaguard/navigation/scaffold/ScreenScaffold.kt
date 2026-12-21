@@ -11,8 +11,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.navigation.menu.MainMenu
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.ic_menu
@@ -24,6 +26,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
+context(navigation: Navigation)
 fun ScreenScaffold(
     modifier: Modifier = Modifier,
     topBar: @Composable () -> Unit = {},
@@ -41,10 +44,13 @@ fun ScreenScaffold(
             sheetState = menuState,
         ) {
             MainMenu(
-                currentDestination = null, // TODO: Get from NavBackStack
+                currentDestination = navigation.lastOrNull(),
                 onItemClick = { target, popHistory ->
                     isMenuVisible = false
-                    // TODO: Dispatch to NavBackStack
+                    if (popHistory) {
+                        navigation.clear()
+                    }
+                    navigation.add(target)
                 },
             )
         }
@@ -73,10 +79,12 @@ fun ScreenScaffold(
 @Preview
 @Composable
 private fun Preview() {
-    ScreenScaffold(
-        topBar = { TextTopAppBar("TopAppBar") },
-        bottomAppBarActions = {},
-        floatingActionButton = {},
-        content = {},
-    )
+    context(Navigation(SnapshotStateList())) {
+        ScreenScaffold(
+            topBar = { TextTopAppBar("TopAppBar") },
+            bottomAppBarActions = {},
+            floatingActionButton = {},
+            content = {},
+        )
+    }
 }

@@ -15,6 +15,7 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.compose.serialization.serializers.SnapshotStateListSerializer
 import com.faltenreich.diaguard.dashboard.DashboardScreen
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
+import com.faltenreich.diaguard.data.navigation.rememberNavigation
 import com.faltenreich.diaguard.data.preference.color.isDark
 import com.faltenreich.diaguard.injection.LocalSharedViewModelStoreOwner
 import com.faltenreich.diaguard.injection.rememberViewModelStoreOwner
@@ -39,6 +40,7 @@ fun MainView(
     val backStack = rememberSerializable(serializer = SnapshotStateListSerializer()) {
         mutableStateListOf(startScreen)
     }
+    val navigation = rememberNavigation(backStack)
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
@@ -46,13 +48,13 @@ fun MainView(
             with(event) {
                 when (this) {
                     is MainEvent.NavigateTo -> {
-                        backStack.add(screen)
+                        navigation.add(screen)
                         if (clearHistory) {
                             // TODO: popUpTo((navController.graph.id))
                         }
                     }
 
-                    is MainEvent.NavigateBack -> backStack.removeLastOrNull()
+                    is MainEvent.NavigateBack -> navigation.removeLastOrNull()
                     is MainEvent.ShowSnackbar -> scope.launch {
                         snackbarHostState.showSnackbar(
                             message = message,
@@ -95,39 +97,41 @@ fun MainView(
     }
 
     CompositionLocalProvider(LocalSharedViewModelStoreOwner provides viewModelStoreOwner) {
-        NavDisplay(
-            backStack = backStack,
-            modifier = modifier,
-            entryProvider = entryProvider {
-                entry<NavigationTarget.Dashboard> { DashboardScreen() }
-                entry<NavigationTarget.Timeline> { TimelineScreen() }
-                /*
-                screen<NavigationTarget.Log>()
+        with(navigation) {
+            NavDisplay(
+                backStack = backStack,
+                modifier = modifier,
+                entryProvider = entryProvider {
+                    entry<NavigationTarget.Dashboard> { DashboardScreen() }
+                    entry<NavigationTarget.Timeline> { TimelineScreen() }
+                    /*
+                    screen<NavigationTarget.Log>()
 
-                screen<NavigationTarget.EntryForm>()
-                screen<NavigationTarget.EntrySearch>()
-                screen<NavigationTarget.FoodForm>()
-                screen<NavigationTarget.FoodSearch>()
-                screen<NavigationTarget.FoodEatenList>()
-                screen<NavigationTarget.FoodPreferenceList>()
+                    screen<NavigationTarget.EntryForm>()
+                    screen<NavigationTarget.EntrySearch>()
+                    screen<NavigationTarget.FoodForm>()
+                    screen<NavigationTarget.FoodSearch>()
+                    screen<NavigationTarget.FoodEatenList>()
+                    screen<NavigationTarget.FoodPreferenceList>()
 
-                screen<NavigationTarget.Statistic>()
-                screen<NavigationTarget.ExportForm>()
-                screen<NavigationTarget.ExportHistory>()
+                    screen<NavigationTarget.Statistic>()
+                    screen<NavigationTarget.ExportForm>()
+                    screen<NavigationTarget.ExportHistory>()
 
-                screen<NavigationTarget.OverviewPreferenceList>()
-                screen<NavigationTarget.WriteBackupForm>()
-                screen<NavigationTarget.ReadBackupForm>()
-                screen<NavigationTarget.MeasurementCategoryList>()
-                screen<NavigationTarget.MeasurementCategoryForm>()
-                screen<NavigationTarget.MeasurementPropertyForm>()
-                screen<NavigationTarget.MeasurementUnitList>()
-                screen<NavigationTarget.TagList>()
-                screen<NavigationTarget.TagDetail>()
-                screen<NavigationTarget.LicenseList>()
-                */
-            }
-        )
+                    screen<NavigationTarget.OverviewPreferenceList>()
+                    screen<NavigationTarget.WriteBackupForm>()
+                    screen<NavigationTarget.ReadBackupForm>()
+                    screen<NavigationTarget.MeasurementCategoryList>()
+                    screen<NavigationTarget.MeasurementCategoryForm>()
+                    screen<NavigationTarget.MeasurementPropertyForm>()
+                    screen<NavigationTarget.MeasurementUnitList>()
+                    screen<NavigationTarget.TagList>()
+                    screen<NavigationTarget.TagDetail>()
+                    screen<NavigationTarget.LicenseList>()
+                    */
+                }
+            )
+        }
     }
 }
 

@@ -4,15 +4,12 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSerializable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
-import androidx.savedstate.compose.serialization.serializers.SnapshotStateListSerializer
 import com.faltenreich.diaguard.dashboard.DashboardScreen
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.navigation.rememberNavigation
@@ -36,24 +33,14 @@ fun MainView(
 
     // Avoid recomposing Scaffold on changing preference
     val startScreen = remember { state.startScreen }
-
-    val backStack = rememberSerializable(serializer = SnapshotStateListSerializer()) {
-        mutableStateListOf(startScreen)
-    }
-    val navigation = rememberNavigation(backStack)
+    val navigation = rememberNavigation(startScreen)
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
         viewModel.collectEvents { event ->
             with(event) {
                 when (this) {
-                    is MainEvent.NavigateTo -> {
-                        navigation.add(screen)
-                        if (clearHistory) {
-                            // TODO: popUpTo((navController.graph.id))
-                        }
-                    }
-
+                    is MainEvent.NavigateTo -> navigation.add(screen, clearHistory)
                     is MainEvent.NavigateBack -> navigation.removeLastOrNull()
                     is MainEvent.ShowSnackbar -> scope.launch {
                         snackbarHostState.showSnackbar(
@@ -99,7 +86,7 @@ fun MainView(
     CompositionLocalProvider(LocalSharedViewModelStoreOwner provides viewModelStoreOwner) {
         with(navigation) {
             NavDisplay(
-                backStack = backStack,
+                backStack = navigation,
                 modifier = modifier,
                 entryProvider = entryProvider {
                     entry<NavigationTarget.Dashboard> { DashboardScreen() }

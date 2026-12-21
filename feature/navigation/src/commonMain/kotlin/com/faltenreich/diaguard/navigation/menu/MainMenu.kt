@@ -29,7 +29,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun MainMenu(
     currentDestination: NavKey?,
-    onItemClick: (target: NavigationTarget, popHistory: Boolean) -> Unit,
+    onItemClick: (target: NavigationTarget, clearHistory: Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(

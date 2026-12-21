@@ -45,12 +45,9 @@ fun ScreenScaffold(
         ) {
             MainMenu(
                 currentDestination = navigation.lastOrNull(),
-                onItemClick = { target, popHistory ->
+                onItemClick = { target, clearHistory ->
                     isMenuVisible = false
-                    if (popHistory) {
-                        navigation.clear()
-                    }
-                    navigation.add(target)
+                    navigation.add(target, clearHistory)
                 },
             )
         }

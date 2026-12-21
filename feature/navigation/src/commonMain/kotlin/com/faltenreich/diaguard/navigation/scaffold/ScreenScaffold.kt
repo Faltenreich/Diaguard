@@ -12,15 +12,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import com.faltenreich.diaguard.navigation.menu.MainMenu
+import com.faltenreich.diaguard.resource.Res
+import com.faltenreich.diaguard.resource.ic_menu
+import com.faltenreich.diaguard.resource.menu_open
 import com.faltenreich.diaguard.view.bar.BottomAppBar
+import com.faltenreich.diaguard.view.bar.BottomAppBarItem
+import com.faltenreich.diaguard.view.bar.TextTopAppBar
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ScreenScaffold(
     modifier: Modifier = Modifier,
     topBar: @Composable () -> Unit = {},
     bottomAppBarActions: @Composable RowScope.() -> Unit = {},
-    floatingActionButton: @Composable (() -> Unit)? = null,
+    floatingActionButton: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
     // FIXME: Does not animate
@@ -47,11 +55,28 @@ fun ScreenScaffold(
         topBar = topBar,
         bottomBar = {
             BottomAppBar(
-                onMenuItemClick = { isMenuVisible = true },
-                actions = bottomAppBarActions,
+                actions = {
+                    BottomAppBarItem(
+                        painter = painterResource(Res.drawable.ic_menu),
+                        contentDescription = stringResource(Res.string.menu_open),
+                        onClick = { isMenuVisible = true },
+                    )
+                    bottomAppBarActions()
+                },
                 floatingActionButton = floatingActionButton,
             )
         },
         content = content,
+    )
+}
+
+@Preview
+@Composable
+private fun Preview() {
+    ScreenScaffold(
+        topBar = { TextTopAppBar("TopAppBar") },
+        bottomAppBarActions = {},
+        floatingActionButton = {},
+        content = {},
     )
 }

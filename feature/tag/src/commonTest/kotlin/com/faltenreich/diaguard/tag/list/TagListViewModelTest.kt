@@ -1,8 +1,8 @@
 package com.faltenreich.diaguard.tag.list
 
 import app.cash.turbine.test
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.tag.Tag
 import com.faltenreich.diaguard.data.tag.TagRepository
@@ -20,7 +20,7 @@ import kotlin.test.assertTrue
 class TagListViewModelTest : TestSuite(tagModule()) {
 
     private val viewModel: TagListViewModel by inject()
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val tagRepository: TagRepository by inject()
 
     @BeforeTest
@@ -51,7 +51,7 @@ class TagListViewModelTest : TestSuite(tagModule()) {
     fun `push screen when intending to open tag`() = runTest {
         val tag = checkNotNull(tagRepository.getByName(TAG.name))
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(TagListIntent.OpenTag(tag))
 
             val event = awaitItem()
@@ -59,6 +59,7 @@ class TagListViewModelTest : TestSuite(tagModule()) {
             assertTrue(event.target is NavigationTarget.TagDetail)
         }
     }
+
     @Test
     fun `close modal when intending to close`() = runTest {
         viewModel.state.test {

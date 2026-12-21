@@ -3,8 +3,8 @@ package com.faltenreich.diaguard.measurement.category.form
 import app.cash.turbine.test
 import com.faltenreich.diaguard.data.measurement.category.MeasurementCategory
 import com.faltenreich.diaguard.data.measurement.category.MeasurementCategoryRepository
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.measurement.measurementModule
 import com.faltenreich.diaguard.startup.seed.ImportSeedUseCase
 import com.faltenreich.diaguard.startup.startupModule
@@ -20,10 +20,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
-class MeasurementCategoryFormDialogDialogViewModelTest : TestSuite(measurementModule() + startupModule()) {
+class MeasurementCategoryFormDialogDialogViewModelTest :
+    TestSuite(measurementModule() + startupModule()) {
 
     private val importSeed: ImportSeedUseCase by inject()
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val categoryRepository: MeasurementCategoryRepository by inject()
 
     private lateinit var viewModel: MeasurementCategoryFormViewModel
@@ -55,7 +56,7 @@ class MeasurementCategoryFormDialogDialogViewModelTest : TestSuite(measurementMo
         val update = "test"
         viewModel = get(parameters = { parametersOf(category.id) })
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(MeasurementCategoryFormIntent.SetName(update))
             viewModel.handleIntent(MeasurementCategoryFormIntent.Store)
 

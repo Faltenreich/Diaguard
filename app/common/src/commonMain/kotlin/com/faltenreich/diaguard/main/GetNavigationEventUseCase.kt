@@ -1,16 +1,16 @@
 package com.faltenreich.diaguard.main
 
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 class GetNavigationEventUseCase(
-    private val navigation: Navigation,
+    private val navigationEventBus: NavigationEventBus,
 ) {
 
     operator fun invoke(): Flow<MainEvent> {
-        return navigation.events.map { event ->
+        return navigationEventBus.events.map { event ->
             with(event) {
                 when (this) {
                     is NavigationEvent.NavigateTo -> MainEvent.NavigateTo(

@@ -3,8 +3,8 @@ package com.faltenreich.diaguard.main
 import app.cash.turbine.test
 import com.faltenreich.diaguard.appModule
 import com.faltenreich.diaguard.dashboard.DashboardScreen
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.preference.startscreen.StartScreen
 import com.faltenreich.diaguard.data.preference.startscreen.StartScreenPreference
 import com.faltenreich.diaguard.data.preference.version.VersionCodePreference
@@ -24,7 +24,7 @@ class MainViewModelTest : TestSuite(appModule() + testModule()) {
 
     private val importSeed: ImportSeedUseCase by inject()
     private val setPreference: SetPreferenceUseCase by inject()
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val viewModel: MainViewModel by inject()
 
     @Test
@@ -67,7 +67,7 @@ class MainViewModelTest : TestSuite(appModule() + testModule()) {
 
     @Test
     fun `closes screen`() = runTest {
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(MainIntent.NavigateBack)
             assertTrue(awaitItem() is NavigationEvent.NavigateBack)
         }

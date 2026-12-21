@@ -3,8 +3,8 @@ package com.faltenreich.diaguard.entry.search
 import app.cash.turbine.test
 import com.faltenreich.diaguard.data.entry.Entry
 import com.faltenreich.diaguard.data.entry.EntryRepository
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.datetime.factory.DateTimeFactory
 import com.faltenreich.diaguard.entry.entryModule
@@ -19,7 +19,7 @@ import kotlin.test.assertTrue
 
 class EntrySearchViewModelTest : TestSuite(entryModule() + startupModule()) {
 
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val entryRepository: EntryRepository by inject()
     private val dateTimeFactory: DateTimeFactory by inject()
 
@@ -29,7 +29,7 @@ class EntrySearchViewModelTest : TestSuite(entryModule() + startupModule()) {
     @Ignore
     fun `push screen when opening entry`() = runTest {
         // FIXME: lateinit property pagingSource has not been initialized
-        navigation.events.test {
+        navigationEventBus.events.test {
             val entryId = entryRepository.create(
                 Entry.User(
                     dateTime = dateTimeFactory.now(),

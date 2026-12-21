@@ -3,8 +3,8 @@ package com.faltenreich.diaguard.tag.detail
 import app.cash.turbine.test
 import com.faltenreich.diaguard.data.DatabaseKey
 import com.faltenreich.diaguard.data.entry.EntryRepository
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.tag.Tag
 import com.faltenreich.diaguard.data.tag.TagRepository
@@ -27,7 +27,7 @@ class TagDetailViewModelTest : TestSuite(tagModule() + startupModule()) {
 
     private val importSeed: ImportSeedUseCase by inject()
     private val storeValue: StoreMeasurementValueUseCase by inject()
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val entryRepository: EntryRepository by inject()
     private val tagRepository: TagRepository by inject()
 
@@ -47,7 +47,7 @@ class TagDetailViewModelTest : TestSuite(tagModule() + startupModule()) {
 
     @Test
     fun `pop screen tag when intending to update tag with new and unique name`() = runTest {
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(TagDetailIntent.SetName("update"))
             viewModel.handleIntent(TagDetailIntent.UpdateTag)
 
@@ -57,7 +57,7 @@ class TagDetailViewModelTest : TestSuite(tagModule() + startupModule()) {
 
     @Test
     fun `pop screen tag when intending to update tag with same but unique name`() = runTest {
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(TagDetailIntent.UpdateTag)
 
             assertTrue(awaitItem() is NavigationEvent.NavigateBack)
@@ -82,7 +82,7 @@ class TagDetailViewModelTest : TestSuite(tagModule() + startupModule()) {
         storeValue(120.0, DatabaseKey.MeasurementProperty.BLOOD_SUGAR)
         val entry = entryRepository.getAll().first().first()
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(TagDetailIntent.OpenEntry(entry))
 
             val event = awaitItem()
@@ -93,7 +93,7 @@ class TagDetailViewModelTest : TestSuite(tagModule() + startupModule()) {
 
     @Test
     fun `push screen when intending to open entry search`() = runTest {
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(TagDetailIntent.OpenEntrySearch(query = ""))
 
             val event = awaitItem()

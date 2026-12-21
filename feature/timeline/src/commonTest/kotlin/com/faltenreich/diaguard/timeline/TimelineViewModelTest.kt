@@ -7,8 +7,8 @@ import app.cash.turbine.test
 import com.faltenreich.diaguard.data.DatabaseKey
 import com.faltenreich.diaguard.data.measurement.category.MeasurementCategoryRepository
 import com.faltenreich.diaguard.data.measurement.property.MeasurementPropertyRepository
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.datetime.factory.DateTimeFactory
 import com.faltenreich.diaguard.entry.form.measurement.StoreMeasurementValueUseCase
@@ -30,7 +30,7 @@ class TimelineViewModelTest : TestSuite(timelineModule() + startupModule()) {
     private val importSeed: ImportSeedUseCase by inject()
     private val storeValue: StoreMeasurementValueUseCase by inject()
     private val dateTimeFactory: DateTimeFactory by inject()
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val categoryRepository: MeasurementCategoryRepository by inject()
     private val propertyRepository: MeasurementPropertyRepository by inject()
 
@@ -323,7 +323,7 @@ class TimelineViewModelTest : TestSuite(timelineModule() + startupModule()) {
     fun `open screen when intending to create entry`() = runTest {
         importSeed()
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(TimelineIntent.CreateEntry)
 
             val event = awaitItem()
@@ -336,7 +336,7 @@ class TimelineViewModelTest : TestSuite(timelineModule() + startupModule()) {
     fun `open screen when intending to search entries`() = runTest {
         importSeed()
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(TimelineIntent.OpenEntrySearch())
 
             val event = awaitItem()

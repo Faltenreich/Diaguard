@@ -8,8 +8,8 @@ import com.faltenreich.diaguard.data.food.Food
 import com.faltenreich.diaguard.data.food.FoodRepository
 import com.faltenreich.diaguard.data.food.eaten.FoodEaten
 import com.faltenreich.diaguard.data.food.eaten.FoodEatenRepository
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.datetime.factory.DateTimeFactory
 import com.faltenreich.diaguard.food.eaten.list.FoodEatenListIntent
@@ -31,7 +31,7 @@ class FoodEatenListViewModelTest : TestSuite(foodModule()) {
     private val foodRepository: FoodRepository by inject()
     private val entryRepository: EntryRepository by inject()
     private val foodEatenRepository: FoodEatenRepository by inject()
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val dateTimeFactory: DateTimeFactory by inject()
 
     private lateinit var viewModel: FoodEatenListViewModel
@@ -84,7 +84,7 @@ class FoodEatenListViewModelTest : TestSuite(foodModule()) {
 
     @Test
     fun `push screen when creating entry`() = runTest {
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(FoodEatenListIntent.CreateEntry)
 
             val event = awaitItem()
@@ -95,7 +95,7 @@ class FoodEatenListViewModelTest : TestSuite(foodModule()) {
 
     @Test
     fun `push screen when opening entry`() = runTest {
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(FoodEatenListIntent.OpenEntry(entry))
 
             val event = awaitItem()

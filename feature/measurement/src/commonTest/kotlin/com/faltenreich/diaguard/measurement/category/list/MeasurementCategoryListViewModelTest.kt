@@ -3,8 +3,8 @@ package com.faltenreich.diaguard.measurement.category.list
 import app.cash.turbine.test
 import app.cash.turbine.turbineScope
 import com.faltenreich.diaguard.data.DatabaseKey
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.measurement.measurementModule
 import com.faltenreich.diaguard.startup.seed.ImportSeedUseCase
@@ -20,7 +20,7 @@ import kotlin.test.assertTrue
 class MeasurementCategoryListViewModelTest : TestSuite(measurementModule() + startupModule()) {
 
     private val importSeed: ImportSeedUseCase by inject()
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val viewModel: MeasurementCategoryListViewModel by inject()
 
     @BeforeTest
@@ -80,7 +80,7 @@ class MeasurementCategoryListViewModelTest : TestSuite(measurementModule() + sta
     fun `push screen when editing category`() = runTest {
         turbineScope {
             val state = viewModel.state.testIn(backgroundScope)
-            val navigation = navigation.events.testIn(backgroundScope)
+            val navigation = navigationEventBus.events.testIn(backgroundScope)
 
             val category = state.awaitItem().categories.first()
             viewModel.handleIntent(MeasurementCategoryListIntent.Edit(category))
@@ -93,7 +93,7 @@ class MeasurementCategoryListViewModelTest : TestSuite(measurementModule() + sta
 
     @Test
     fun `push screen when creating category`() = runTest {
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(MeasurementCategoryListIntent.Create(name = ""))
 
             val event = awaitItem()

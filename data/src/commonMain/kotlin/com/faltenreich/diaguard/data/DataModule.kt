@@ -44,7 +44,7 @@ import com.faltenreich.diaguard.data.measurement.value.MeasurementValueRepositor
 import com.faltenreich.diaguard.data.measurement.value.MeasurementValueSqlDelightDao
 import com.faltenreich.diaguard.data.measurement.value.MeasurementValueSqlDelightMapper
 import com.faltenreich.diaguard.data.measurement.value.MeasurementValueTintMapper
-import com.faltenreich.diaguard.data.navigation.Navigation
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.preference.PreferenceDao
 import com.faltenreich.diaguard.data.preference.PreferenceRepository
 import com.faltenreich.diaguard.data.seed.SeedBundleDao
@@ -223,7 +223,7 @@ fun dataModule() = module {
 
     factoryOf(::SeedRepository)
 
-    singleOf(::Navigation)
+    singleOf(::NavigationEventBus)
 }
 
 expect fun dataPlatformModule(): Module

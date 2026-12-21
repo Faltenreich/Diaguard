@@ -7,8 +7,8 @@ import com.faltenreich.diaguard.data.entry.tag.EntryTagRepository
 import com.faltenreich.diaguard.data.fake.FakeFactory
 import com.faltenreich.diaguard.data.food.FoodRepository
 import com.faltenreich.diaguard.data.measurement.value.MeasurementValueRepository
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.tag.Tag
 import com.faltenreich.diaguard.datetime.factory.DateTimeFactory
@@ -31,7 +31,7 @@ import kotlin.test.assertTrue
 
 class EntryFormViewModelTest : TestSuite(entryModule() + startupModule()) {
 
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val entryRepository: EntryTagRepository by inject()
     private val valueRepository: MeasurementValueRepository by inject()
     private val foodRepository: FoodRepository by inject()
@@ -149,7 +149,7 @@ class EntryFormViewModelTest : TestSuite(entryModule() + startupModule()) {
 
         turbineScope {
             val state = viewModel.state.testIn(backgroundScope)
-            val navigation = navigation.events.testIn(backgroundScope)
+            val navigation = navigationEventBus.events.testIn(backgroundScope)
 
             state.awaitItem()
 
@@ -188,7 +188,7 @@ class EntryFormViewModelTest : TestSuite(entryModule() + startupModule()) {
     fun `pop screen if deleting non-existing entry`() = runTest {
         viewModel = get(parameters = { parametersOf(null, null, null) })
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(EntryFormIntent.Delete(needsConfirmation = true))
             assertTrue(awaitItem() is NavigationEvent.NavigateBack)
         }
@@ -198,7 +198,7 @@ class EntryFormViewModelTest : TestSuite(entryModule() + startupModule()) {
     fun `open food search when selecting food`() = runTest {
         viewModel = get(parameters = { parametersOf(null, null, null) })
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(EntryFormIntent.SelectFood)
 
             val event = awaitItem()

@@ -2,8 +2,8 @@ package com.faltenreich.diaguard.measurement.property.form
 
 import app.cash.turbine.test
 import com.faltenreich.diaguard.data.measurement.property.MeasurementPropertyRepository
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.measurement.measurementModule
 import com.faltenreich.diaguard.startup.seed.ImportSeedUseCase
 import com.faltenreich.diaguard.startup.startupModule
@@ -19,10 +19,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
-class MeasurementPropertyFormDialogDialogViewModelTest : TestSuite(measurementModule() + startupModule()) {
+class MeasurementPropertyFormDialogDialogViewModelTest :
+    TestSuite(measurementModule() + startupModule()) {
 
     private val importSeed: ImportSeedUseCase by inject()
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val propertyRepository: MeasurementPropertyRepository by inject()
 
     private lateinit var viewModel: MeasurementPropertyFormViewModel
@@ -42,8 +43,14 @@ class MeasurementPropertyFormDialogDialogViewModelTest : TestSuite(measurementMo
             val state = awaitItem()
 
             assertEquals(expected = property.name, actual = state.property.name)
-            assertEquals(expected = property.aggregationStyle, actual = state.property.aggregationStyle)
-            assertEquals(expected = property.range.isHighlighted, actual = state.valueRange.isHighlighted)
+            assertEquals(
+                expected = property.aggregationStyle,
+                actual = state.property.aggregationStyle
+            )
+            assertEquals(
+                expected = property.range.isHighlighted,
+                actual = state.valueRange.isHighlighted
+            )
 
             assertEquals(property.unit, state.property.unit)
         }
@@ -54,7 +61,7 @@ class MeasurementPropertyFormDialogDialogViewModelTest : TestSuite(measurementMo
         val property = propertyRepository.getAll().first()
         viewModel = get(parameters = { parametersOf(property.category.id, property.id) })
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             val name = "test"
             val valueRange = MeasurementPropertyFormState.ValueRange(
                 minimum = "0.0",

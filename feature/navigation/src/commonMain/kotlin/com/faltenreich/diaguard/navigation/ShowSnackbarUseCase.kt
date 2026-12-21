@@ -1,10 +1,10 @@
 package com.faltenreich.diaguard.navigation
 
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
 
-class ShowSnackbarUseCase(private val navigation: Navigation) {
+class ShowSnackbarUseCase(private val navigationEventBus: NavigationEventBus) {
 
     suspend operator fun invoke(
         message: String,
@@ -14,7 +14,7 @@ class ShowSnackbarUseCase(private val navigation: Navigation) {
             if (actionLabel != null) SnackbarDuration.INDEFINITE
             else SnackbarDuration.SHORT,
     ) {
-        navigation.postEvent(
+        navigationEventBus.postEvent(
             NavigationEvent.ShowSnackbar(
                 message = message,
                 actionLabel = actionLabel,

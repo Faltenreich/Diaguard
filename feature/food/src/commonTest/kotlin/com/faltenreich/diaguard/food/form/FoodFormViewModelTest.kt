@@ -5,8 +5,8 @@ import app.cash.turbine.turbineScope
 import com.faltenreich.diaguard.data.fake.FakeFactory
 import com.faltenreich.diaguard.data.food.Food
 import com.faltenreich.diaguard.data.food.FoodRepository
-import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.food.foodModule
 import com.faltenreich.diaguard.food.nutrient.FoodNutrient
@@ -26,7 +26,7 @@ import kotlin.test.assertTrue
 
 class FoodFormViewModelTest : TestSuite(foodModule()) {
 
-    private val navigation: Navigation by inject()
+    private val navigationEventBus: NavigationEventBus by inject()
     private val foodRepository: FoodRepository by inject()
 
     private lateinit var viewModel: FoodFormViewModel
@@ -156,7 +156,7 @@ class FoodFormViewModelTest : TestSuite(foodModule()) {
             val nutrients = state.input.nutrients
             val per100g = "111"
 
-            FoodNutrient.entries.forEach{ nutrient ->
+            FoodNutrient.entries.forEach { nutrient ->
                 val data = nutrients
                     .first { it.nutrient == nutrient }
                     .copy(per100g = per100g)
@@ -189,7 +189,7 @@ class FoodFormViewModelTest : TestSuite(foodModule()) {
     fun `push screen when intending to open food eaten`() = runTest {
         viewModel = get(parameters = { parametersOf(food.id) })
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(FoodFormIntent.OpenFoodEaten(food))
 
             val event = awaitItem()
@@ -204,7 +204,7 @@ class FoodFormViewModelTest : TestSuite(foodModule()) {
 
         turbineScope {
             val state = viewModel.state.testIn(backgroundScope)
-            val events = navigation.events.testIn(backgroundScope)
+            val events = navigationEventBus.events.testIn(backgroundScope)
 
             val name = "update"
 
@@ -245,7 +245,7 @@ class FoodFormViewModelTest : TestSuite(foodModule()) {
     fun `pop screen when intending to delete food`() = runTest {
         viewModel = get(parameters = { parametersOf(food.id) })
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(FoodFormIntent.Delete(needsConfirmation = false))
 
             val event = awaitItem()
@@ -260,7 +260,7 @@ class FoodFormViewModelTest : TestSuite(foodModule()) {
 
         turbineScope {
             val state = viewModel.state.testIn(backgroundScope)
-            val navigation = navigation.events.testIn(backgroundScope)
+            val navigation = navigationEventBus.events.testIn(backgroundScope)
 
             viewModel.handleIntent(FoodFormIntent.Delete(needsConfirmation = true))
             navigation.ensureAllEventsConsumed()
@@ -273,7 +273,7 @@ class FoodFormViewModelTest : TestSuite(foodModule()) {
     fun `pop screen when intending to delete nothing`() = runTest {
         viewModel = get(parameters = { parametersOf(null) })
 
-        navigation.events.test {
+        navigationEventBus.events.test {
             viewModel.handleIntent(FoodFormIntent.Delete(needsConfirmation = false))
 
             val event = awaitItem()

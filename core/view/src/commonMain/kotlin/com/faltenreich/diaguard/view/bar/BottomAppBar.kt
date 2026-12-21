@@ -1,6 +1,12 @@
 package com.faltenreich.diaguard.view.bar
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.ic_menu
@@ -12,26 +18,29 @@ import androidx.compose.material3.BottomAppBar as Material3BottomBar
 
 @Composable
 fun BottomAppBar(
-    style: BottomAppBarStyle,
-    onMenuClick: () -> Unit,
+    actions: @Composable RowScope.() -> Unit,
+    modifier: Modifier = Modifier,
+    floatingActionButton: @Composable (() -> Unit)? = null,
 ) {
-    when (style) {
-        is BottomAppBarStyle.Hidden -> Unit
-        is BottomAppBarStyle.Visible -> {
-            Material3BottomBar(
-                actions = {
-                    BottomAppBarItem(
-                        painter = painterResource(Res.drawable.ic_menu),
-                        contentDescription = stringResource(Res.string.menu_open),
-                        onClick = onMenuClick,
-                    )
-                    style.actions()
-                },
-                floatingActionButton = { style.floatingActionButton() },
-                containerColor = AppTheme.colors.scheme.primary,
-                contentColor = AppTheme.colors.scheme.onPrimary,
+    var showMenu by rememberSaveable { mutableStateOf(false) }
+
+    Material3BottomBar(
+        actions = {
+            BottomAppBarItem(
+                painter = painterResource(Res.drawable.ic_menu),
+                contentDescription = stringResource(Res.string.menu_open),
+                onClick = { showMenu = true },
             )
-        }
+            actions()
+        },
+        modifier = modifier,
+        floatingActionButton = { if (floatingActionButton != null) floatingActionButton() else Unit },
+        containerColor = AppTheme.colors.scheme.primary,
+        contentColor = AppTheme.colors.scheme.onPrimary,
+    )
+
+    if (showMenu) {
+        // TODO
     }
 }
 
@@ -39,10 +48,7 @@ fun BottomAppBar(
 @Composable
 private fun Preview() {
     BottomAppBar(
-        style = BottomAppBarStyle.Visible(
-            actions = {},
-            floatingActionButton = {},
-        ),
-        onMenuClick = {},
+        actions = {},
+        floatingActionButton = {},
     )
 }

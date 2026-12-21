@@ -27,7 +27,6 @@ import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.main.menu.MainMenu
 import com.faltenreich.diaguard.system.notification.Shortcut
 import com.faltenreich.diaguard.timeline.TimelineScreen
-import com.faltenreich.diaguard.view.bar.ScaffoldSceneDecoratorStrategy
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
 import kotlinx.coroutines.launch
 
@@ -105,12 +104,7 @@ fun MainView(
     CompositionLocalProvider(LocalSharedViewModelStoreOwner provides viewModelStoreOwner) {
         NavDisplay(
             backStack = backStack,
-            sceneDecoratorStrategies = listOf(
-                ScaffoldSceneDecoratorStrategy(
-                    snackbarHostState = snackbarHostState,
-                    onShowMenu = { showMenu = true },
-                ),
-            ),
+            modifier = modifier,
             entryProvider = entryProvider {
                 entry<NavigationTarget.Dashboard> { DashboardScreen() }
                 entry<NavigationTarget.Timeline> { TimelineScreen() }

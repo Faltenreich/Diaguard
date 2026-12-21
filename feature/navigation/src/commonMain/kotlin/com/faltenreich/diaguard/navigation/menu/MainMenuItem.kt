@@ -1,4 +1,4 @@
-package com.faltenreich.diaguard.main.menu
+package com.faltenreich.diaguard.navigation.menu
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

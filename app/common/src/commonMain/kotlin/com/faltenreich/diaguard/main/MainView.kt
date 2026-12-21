@@ -1,8 +1,6 @@
 package com.faltenreich.diaguard.main
 
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -24,7 +22,6 @@ import com.faltenreich.diaguard.data.preference.color.isDark
 import com.faltenreich.diaguard.injection.LocalSharedViewModelStoreOwner
 import com.faltenreich.diaguard.injection.rememberViewModelStoreOwner
 import com.faltenreich.diaguard.injection.viewModel
-import com.faltenreich.diaguard.main.menu.MainMenu
 import com.faltenreich.diaguard.system.notification.Shortcut
 import com.faltenreich.diaguard.timeline.TimelineScreen
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
@@ -135,21 +132,6 @@ fun MainView(
                 */
             }
         )
-    }
-
-    if (showMenu) {
-        ModalBottomSheet(
-            onDismissRequest = { showMenu = false },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        ) {
-            MainMenu(
-                currentDestination = backStack.lastOrNull(),
-                onItemClick = { target, popHistory ->
-                    showMenu = false
-                    viewModel.dispatchIntent(MainIntent.NavigateTo(target, popHistory))
-                },
-            )
-        }
     }
 }
 

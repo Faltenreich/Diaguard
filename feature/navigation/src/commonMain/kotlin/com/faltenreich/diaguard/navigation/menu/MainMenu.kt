@@ -1,4 +1,4 @@
-package com.faltenreich.diaguard.main.menu
+package com.faltenreich.diaguard.navigation.menu
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding

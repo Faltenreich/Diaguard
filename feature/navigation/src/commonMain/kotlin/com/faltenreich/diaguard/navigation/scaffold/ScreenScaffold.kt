@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,16 +13,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.faltenreich.diaguard.navigation.menu.MainMenu
-import com.faltenreich.diaguard.resource.Res
-import com.faltenreich.diaguard.resource.app_name
 import com.faltenreich.diaguard.view.bar.BottomAppBar
-import com.faltenreich.diaguard.view.bar.TopAppBar
-import com.faltenreich.diaguard.view.bar.TopAppBarStyle
-import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ScreenScaffold(
     modifier: Modifier = Modifier,
+    topBar: @Composable () -> Unit = {},
     bottomAppBarActions: @Composable RowScope.() -> Unit = {},
     floatingActionButton: @Composable (() -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit,
@@ -49,14 +44,7 @@ fun ScreenScaffold(
 
     Scaffold(
         modifier = modifier,
-        topBar = {
-            TopAppBar(
-                style = TopAppBarStyle.CenterAligned {
-                    Text(stringResource(Res.string.app_name))
-                },
-                navigationIcon = {},
-            )
-        },
+        topBar = topBar,
         bottomBar = {
             BottomAppBar(
                 onMenuItemClick = { isMenuVisible = true },

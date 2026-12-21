@@ -12,6 +12,24 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.faltenreich.diaguard.view.theme.AppTheme
 
 @Composable
+fun TextTopAppBar(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    CenterAlignedTopAppBar(
+        title = { Text(text) },
+        modifier = modifier,
+        navigationIcon = {}, // TODO: Retrieve from NavBackStack
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = AppTheme.colors.scheme.primary,
+            navigationIconContentColor = AppTheme.colors.scheme.onPrimary,
+            titleContentColor = AppTheme.colors.scheme.onPrimary,
+            actionIconContentColor = AppTheme.colors.scheme.onPrimary,
+        ),
+    )
+}
+
+@Composable
 fun TopAppBar(
     style: TopAppBarStyle,
     navigationIcon: @Composable () -> Unit,
@@ -35,6 +53,7 @@ fun TopAppBar(
                     actionIconContentColor = AppTheme.colors.scheme.onPrimary,
                 ),
             )
+
             is TopAppBarStyle.Custom -> style.content()
         }
     }

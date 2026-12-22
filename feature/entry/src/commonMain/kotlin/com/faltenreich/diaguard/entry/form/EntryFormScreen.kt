@@ -15,12 +15,10 @@ import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.entry
 import com.faltenreich.diaguard.resource.entry_delete
 import com.faltenreich.diaguard.resource.ic_check
-import com.faltenreich.diaguard.resource.ic_clear
 import com.faltenreich.diaguard.resource.ic_delete
 import com.faltenreich.diaguard.resource.save
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
-import com.faltenreich.diaguard.view.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.core.parameter.parametersOf
@@ -40,14 +38,12 @@ fun EntryFormScreen(
     ),
     foodSelectionViewModel: FoodSelectionViewModel = sharedViewModel<FoodSelectionViewModel>(),
 ) {
-    val state = viewModel.collectState()
-    val hasError = viewModel.collectState()?.hasError == true
-
     LaunchedEffect(Unit) {
         foodSelectionViewModel.collectEvents { event ->
             when (event) {
-                is FoodSelectionEvent.Select ->
-                    viewModel.dispatchIntent(EntryFormIntent.AddFood(event.food))
+                is FoodSelectionEvent.Select -> viewModel.dispatchIntent(
+                    EntryFormIntent.AddFood(event.food)
+                )
             }
         }
     }
@@ -64,23 +60,14 @@ fun EntryFormScreen(
         },
         floatingActionButton = {
             TooltipFloatingActionButton(
-                painter = painterResource(
-                    if (hasError) Res.drawable.ic_clear
-                    else Res.drawable.ic_check
-                ),
+                painter = painterResource(Res.drawable.ic_check),
                 contentDescription = stringResource(Res.string.save),
                 onClick = { viewModel.dispatchIntent(EntryFormIntent.Submit) },
-                containerColor =
-                    if (hasError) AppTheme.colors.scheme.errorContainer
-                    else AppTheme.colors.scheme.onPrimary,
-                contentColor =
-                    if (hasError) AppTheme.colors.scheme.onErrorContainer
-                    else AppTheme.colors.scheme.primary,
             )
         },
     ) {
         EntryForm(
-            state = state,
+            state = viewModel.collectState(),
             onIntent = viewModel::dispatchIntent,
         )
     }

@@ -2,9 +2,11 @@ package com.faltenreich.diaguard.navigation.scaffold
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
@@ -33,10 +35,14 @@ fun ScreenScaffold(
     topBar: @Composable () -> Unit = {},
     bottomAppBarActions: @Composable RowScope.() -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
+    contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
     content: @Composable () -> Unit,
 ) {
     // FIXME: Does not animate
-    val menuState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
+    val menuState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
     var isMenuVisible by rememberSaveable { mutableStateOf(false) }
 
     if (isMenuVisible) {
@@ -70,6 +76,7 @@ fun ScreenScaffold(
                 floatingActionButton = floatingActionButton,
             )
         },
+        contentWindowInsets = contentWindowInsets,
     ) { padding ->
         Box(modifier = Modifier.padding(padding)) {
             content()

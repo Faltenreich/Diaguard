@@ -1,5 +1,6 @@
 package com.faltenreich.diaguard.timeline
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -58,6 +59,7 @@ fun TimelineScreen(
                 onClick = { viewModel.dispatchIntent(TimelineIntent.CreateEntry) },
             )
         },
+        contentWindowInsets = WindowInsets(),
     ) {
         Timeline(
             state = viewModel.collectState(),

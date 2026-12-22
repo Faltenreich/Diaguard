@@ -13,6 +13,8 @@ import androidx.navigation3.ui.NavDisplay
 import com.faltenreich.diaguard.backup.read.ReadBackupFormScreen
 import com.faltenreich.diaguard.backup.write.WriteBackupFormScreen
 import com.faltenreich.diaguard.dashboard.DashboardScreen
+import com.faltenreich.diaguard.data.navigation.NavigationEvent
+import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.navigation.NavigationTarget.Dashboard
 import com.faltenreich.diaguard.data.navigation.NavigationTarget.EntryForm
 import com.faltenreich.diaguard.data.navigation.NavigationTarget.EntrySearch
@@ -44,6 +46,7 @@ import com.faltenreich.diaguard.food.eaten.list.FoodEatenListScreen
 import com.faltenreich.diaguard.food.form.FoodFormScreen
 import com.faltenreich.diaguard.food.search.FoodSearchScreen
 import com.faltenreich.diaguard.injection.LocalSharedViewModelStoreOwner
+import com.faltenreich.diaguard.injection.inject
 import com.faltenreich.diaguard.injection.rememberViewModelStoreOwner
 import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.log.LogScreen
@@ -65,6 +68,7 @@ fun MainView(
     shortcut: Shortcut?,
     modifier: Modifier = Modifier,
     viewModel: MainViewModel = viewModel(),
+    navigationEventBus: NavigationEventBus = inject(),
 ) {
     val state = viewModel.collectState() ?: return
 
@@ -73,11 +77,11 @@ fun MainView(
     val navigation = rememberNavigation(startScreen)
 
     LaunchedEffect(Unit) {
-        viewModel.collectEvents { event ->
+        navigationEventBus.events.collect { event ->
             with(event) {
                 when (this) {
-                    is MainEvent.NavigateTo -> navigation.add(screen, clearHistory)
-                    is MainEvent.NavigateBack -> navigation.removeLastOrNull()
+                    is NavigationEvent.NavigateTo -> navigation.add(target, clearHistory)
+                    is NavigationEvent.NavigateBack -> navigation.removeLastOrNull()
                 }
             }
         }
@@ -85,13 +89,7 @@ fun MainView(
 
     LaunchedEffect(shortcut) {
         when (shortcut) {
-            Shortcut.CREATE_ENTRY -> viewModel.dispatchIntent(
-                MainIntent.NavigateTo(
-                    target = EntryForm(),
-                    popHistory = true,
-                ),
-            )
-
+            Shortcut.CREATE_ENTRY -> navigation.add(EntryForm(), clearHistory = true)
             null -> Unit
         }
     }

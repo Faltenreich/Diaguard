@@ -5,20 +5,12 @@ import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.preference.color.ColorSchemePreference
 import com.faltenreich.diaguard.data.preference.startscreen.StartScreen
 import com.faltenreich.diaguard.data.preference.startscreen.StartScreenPreference
-import com.faltenreich.diaguard.navigation.NavigateBackUseCase
-import com.faltenreich.diaguard.navigation.NavigateToUseCase
 import com.faltenreich.diaguard.preference.GetPreferenceUseCase
-import com.faltenreich.diaguard.view.window.WindowController
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.launch
 
 class MainViewModel(
     getPreference: GetPreferenceUseCase,
-    private val windowController: WindowController,
-    private val navigateTo: NavigateToUseCase,
-    private val navigateBack: NavigateBackUseCase,
-    private val getNavigationEvent: GetNavigationEventUseCase,
-) : ViewModel<MainState, MainIntent, MainEvent>() {
+) : ViewModel<MainState, Unit, Unit>() {
 
     override val state = combine(
         getPreference(StartScreenPreference),
@@ -32,21 +24,5 @@ class MainViewModel(
             },
             colorScheme = colorScheme,
         )
-    }
-
-    override suspend fun handleIntent(intent: MainIntent) = with(intent) {
-        when (this) {
-            is MainIntent.TintStatusBars ->
-                windowController.setIsAppearanceLightStatusBars(isAppearanceLightStatusBars)
-
-            is MainIntent.NavigateTo -> navigateTo(target, popHistory)
-            is MainIntent.NavigateBack -> navigateBack()
-        }
-    }
-
-    init {
-        scope.launch {
-            getNavigationEvent().collect(::postEvent)
-        }
     }
 }

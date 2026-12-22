@@ -13,7 +13,28 @@ import androidx.navigation3.ui.NavDisplay
 import com.faltenreich.diaguard.backup.read.ReadBackupFormScreen
 import com.faltenreich.diaguard.backup.write.WriteBackupFormScreen
 import com.faltenreich.diaguard.dashboard.DashboardScreen
-import com.faltenreich.diaguard.data.navigation.NavigationTarget
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.Dashboard
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.EntryForm
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.EntrySearch
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.ExportForm
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.ExportHistory
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.FoodEatenList
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.FoodForm
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.FoodPreferenceList
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.FoodSearch
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.LicenseList
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.Log
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.MeasurementCategoryForm
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.MeasurementCategoryList
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.MeasurementPropertyForm
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.MeasurementUnitList
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.OverviewPreferenceList
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.ReadBackupForm
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.Statistic
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.TagDetail
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.TagList
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.Timeline
+import com.faltenreich.diaguard.data.navigation.NavigationTarget.WriteBackupForm
 import com.faltenreich.diaguard.data.navigation.rememberNavigation
 import com.faltenreich.diaguard.data.preference.color.isDark
 import com.faltenreich.diaguard.entry.form.EntryFormScreen
@@ -94,7 +115,7 @@ fun MainView(
         when (shortcut) {
             Shortcut.CREATE_ENTRY -> viewModel.dispatchIntent(
                 MainIntent.NavigateTo(
-                    target = NavigationTarget.EntryForm(),
+                    target = EntryForm(),
                     popHistory = true,
                 ),
             )
@@ -109,36 +130,30 @@ fun MainView(
                 backStack = navigation,
                 modifier = modifier,
                 entryProvider = entryProvider {
-                    entry<NavigationTarget.Dashboard> { DashboardScreen() }
-                    entry<NavigationTarget.Timeline> { TimelineScreen() }
-                    entry<NavigationTarget.Log> { LogScreen() }
+                    entry<Dashboard> { DashboardScreen() }
+                    entry<Timeline> { TimelineScreen() }
+                    entry<Log> { LogScreen() }
 
-                    entry<NavigationTarget.EntryForm> { EntryFormScreen(it) }
-                    entry<NavigationTarget.EntrySearch> { EntrySearchScreen(it) }
-                    entry<NavigationTarget.FoodForm> { FoodFormScreen(it) }
-                    entry<NavigationTarget.FoodSearch> { FoodSearchScreen(it) }
-                    entry<NavigationTarget.FoodEatenList> { FoodEatenListScreen(it) }
-                    entry<NavigationTarget.FoodPreferenceList> { FoodPreferenceListScreen() }
-                    entry<NavigationTarget.Statistic> { StatisticScreen() }
-                    entry<NavigationTarget.ExportForm> { ExportFormScreen() }
-                    entry<NavigationTarget.ExportHistory> { ExportHistoryScreen() }
+                    entry<EntryForm> { EntryFormScreen(it) }
+                    entry<EntrySearch> { EntrySearchScreen(it) }
+                    entry<FoodForm> { FoodFormScreen(it) }
+                    entry<FoodSearch> { FoodSearchScreen(it) }
+                    entry<FoodEatenList> { FoodEatenListScreen(it) }
+                    entry<FoodPreferenceList> { FoodPreferenceListScreen() }
+                    entry<Statistic> { StatisticScreen() }
+                    entry<ExportForm> { ExportFormScreen() }
+                    entry<ExportHistory> { ExportHistoryScreen() }
 
-                    entry<NavigationTarget.OverviewPreferenceList> { OverviewPreferenceListScreen() }
-                    entry<NavigationTarget.WriteBackupForm> { WriteBackupFormScreen() }
-                    entry<NavigationTarget.ReadBackupForm> { ReadBackupFormScreen() }
-                    entry<NavigationTarget.MeasurementCategoryList> { MeasurementCategoryListScreen() }
-                    entry<NavigationTarget.MeasurementCategoryForm> {
-                        MeasurementCategoryFormScreen(it)
-                    }
-                    entry<NavigationTarget.MeasurementPropertyForm> {
-                        MeasurementPropertyFormScreen(it)
-                    }
-                    entry<NavigationTarget.MeasurementUnitList> {
-                        MeasurementUnitListScreen(it)
-                    }
-                    entry<NavigationTarget.TagList> { TagListScreen() }
-                    entry<NavigationTarget.TagDetail> { TagDetailScreen(it) }
-                    entry<NavigationTarget.LicenseList> { LicenseListScreen() }
+                    entry<OverviewPreferenceList> { OverviewPreferenceListScreen() }
+                    entry<WriteBackupForm> { WriteBackupFormScreen() }
+                    entry<ReadBackupForm> { ReadBackupFormScreen() }
+                    entry<MeasurementCategoryList> { MeasurementCategoryListScreen() }
+                    entry<MeasurementCategoryForm> { MeasurementCategoryFormScreen(it) }
+                    entry<MeasurementPropertyForm> { MeasurementPropertyFormScreen(it) }
+                    entry<MeasurementUnitList> { MeasurementUnitListScreen(it) }
+                    entry<TagList> { TagListScreen() }
+                    entry<TagDetail> { TagDetailScreen(it) }
+                    entry<LicenseList> { LicenseListScreen() }
                 }
             )
         }

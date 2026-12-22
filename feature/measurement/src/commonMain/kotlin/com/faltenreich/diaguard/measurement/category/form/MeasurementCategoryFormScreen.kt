@@ -30,8 +30,10 @@ context(navigation: Navigation)
 fun MeasurementCategoryFormScreen(
     key: NavigationTarget.MeasurementCategoryForm,
     modifier: Modifier = Modifier,
+    viewModel: MeasurementCategoryFormViewModel = viewModel<MeasurementCategoryFormViewModel> {
+        parametersOf(key.categoryId)
+    }
 ) {
-    val viewModel = viewModel<MeasurementCategoryFormViewModel> { parametersOf(key.categoryId) }
     val state = viewModel.collectState()
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }

@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.localization.Localization
 import com.faltenreich.diaguard.navigation.bar.ScreenTopAppBar
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
@@ -37,13 +38,13 @@ fun MeasurementCategoryFormScreen(
     val state = viewModel.collectState()
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
-    val errorMessage = stringResource(Res.string.error_unknown) // TODO: Fetch lazy
+    val localization = Localization.current
 
     LaunchedEffect(Unit) {
         viewModel.collectEvents { event ->
             when (event) {
                 is MeasurementCategoryFormEvent.ShowError -> scope.launch {
-                    snackbarHostState.showSnackbar(errorMessage)
+                    snackbarHostState.showSnackbar(localization.getString(Res.string.error_unknown))
                 }
             }
         }

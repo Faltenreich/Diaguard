@@ -13,7 +13,16 @@ interface Localization {
 
     fun getStringArray(resource: StringArrayResource): List<String>
 
-    fun getPluralString(resource: PluralStringResource, quantity: Int, vararg formatArgs: Any): String
+    fun getPluralString(
+        resource: PluralStringResource,
+        quantity: Int,
+        vararg formatArgs: Any,
+    ): String
 
     fun getFile(path: String): String
+
+    companion object {
+
+        val current: Localization = ComposeLocalization()
+    }
 }

@@ -17,6 +17,7 @@ import com.faltenreich.diaguard.data.preference.color.isDark
 import com.faltenreich.diaguard.injection.LocalSharedViewModelStoreOwner
 import com.faltenreich.diaguard.injection.rememberViewModelStoreOwner
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.log.LogScreen
 import com.faltenreich.diaguard.system.notification.Shortcut
 import com.faltenreich.diaguard.timeline.TimelineScreen
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
@@ -91,9 +92,8 @@ fun MainView(
                 entryProvider = entryProvider {
                     entry<NavigationTarget.Dashboard> { DashboardScreen() }
                     entry<NavigationTarget.Timeline> { TimelineScreen() }
+                    entry<NavigationTarget.Log> { LogScreen() }
                     /*
-                    screen<NavigationTarget.Log>()
-
                     screen<NavigationTarget.EntryForm>()
                     screen<NavigationTarget.EntrySearch>()
                     screen<NavigationTarget.FoodForm>()

@@ -88,7 +88,7 @@ fun FoodSearchScreen(
         },
     ) {
         FoodSearch(
-            state = viewModel.collectState(),
+            state = state,
             onSelect = { food ->
                 when (viewModel.mode) {
                     FoodSearchMode.STROLL -> viewModel.dispatchIntent(FoodSearchIntent.OpenFood(food))

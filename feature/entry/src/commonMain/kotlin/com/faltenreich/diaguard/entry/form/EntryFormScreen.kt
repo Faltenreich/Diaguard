@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.bar.ScreenTopAppBar
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.entry
@@ -14,7 +15,6 @@ import com.faltenreich.diaguard.resource.ic_clear
 import com.faltenreich.diaguard.resource.ic_delete
 import com.faltenreich.diaguard.resource.save
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
-import com.faltenreich.diaguard.view.bar.TopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import com.faltenreich.diaguard.view.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
@@ -40,7 +40,7 @@ fun EntryFormScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TopAppBar(text = stringResource(Res.string.entry)) },
+        topBar = { ScreenTopAppBar(title = stringResource(Res.string.entry)) },
         bottomAppBarActions = {
             BottomAppBarItem(
                 painter = painterResource(Res.drawable.ic_delete),

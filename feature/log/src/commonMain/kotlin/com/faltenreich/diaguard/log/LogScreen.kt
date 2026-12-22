@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.bar.ScreenTopAppBar
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.date_picker_open
@@ -13,7 +14,6 @@ import com.faltenreich.diaguard.resource.ic_date
 import com.faltenreich.diaguard.resource.ic_search
 import com.faltenreich.diaguard.resource.search_open
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
-import com.faltenreich.diaguard.view.bar.TopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -28,7 +28,7 @@ fun LogScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TopAppBar(text = state?.monthLocalized ?: "") },
+        topBar = { ScreenTopAppBar(title = state?.monthLocalized ?: "") },
         bottomAppBarActions = {
             BottomAppBarItem(
                 painter = painterResource(Res.drawable.ic_search),

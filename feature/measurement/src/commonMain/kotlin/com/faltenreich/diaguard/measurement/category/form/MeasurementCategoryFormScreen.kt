@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.bar.ScreenTopAppBar
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.ic_check
@@ -13,7 +14,6 @@ import com.faltenreich.diaguard.resource.measurement_category
 import com.faltenreich.diaguard.resource.measurement_category_delete
 import com.faltenreich.diaguard.resource.save
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
-import com.faltenreich.diaguard.view.bar.TopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -30,7 +30,7 @@ fun MeasurementCategoryFormScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TopAppBar(text = stringResource(Res.string.measurement_category)) },
+        topBar = { ScreenTopAppBar(title = stringResource(Res.string.measurement_category)) },
         bottomAppBarActions = {
             BottomAppBarItem(
                 painter = painterResource(Res.drawable.ic_delete),

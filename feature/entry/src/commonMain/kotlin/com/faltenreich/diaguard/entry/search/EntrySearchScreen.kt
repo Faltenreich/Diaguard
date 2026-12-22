@@ -9,10 +9,10 @@ import androidx.compose.ui.Modifier
 import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.bar.ScreenTopAppBar
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.entry_search
-import com.faltenreich.diaguard.view.bar.TopAppBar
 import org.jetbrains.compose.resources.stringResource
 import org.koin.core.parameter.parametersOf
 
@@ -30,7 +30,7 @@ fun EntrySearchScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TopAppBar(text = stringResource(Res.string.entry_search)) },
+        topBar = { ScreenTopAppBar(title = stringResource(Res.string.entry_search)) },
         bottomAppBarActions = {
             EntrySearchField(
                 query = query,

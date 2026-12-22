@@ -4,10 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.bar.ScreenTopAppBar
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.preferences
-import com.faltenreich.diaguard.view.bar.TopAppBar
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -20,7 +20,7 @@ fun OverviewPreferenceListScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TopAppBar(text = stringResource(Res.string.preferences)) },
+        topBar = { ScreenTopAppBar(title = stringResource(Res.string.preferences)) },
     ) {
         OverviewPreferenceList(
             state = state,

@@ -9,6 +9,7 @@ import com.faltenreich.diaguard.injection.sharedViewModel
 import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.measurement.unit.list.MeasurementUnitSelectionEvent
 import com.faltenreich.diaguard.measurement.unit.list.MeasurementUnitSelectionViewModel
+import com.faltenreich.diaguard.navigation.bar.ScreenTopAppBar
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.ic_check
@@ -17,7 +18,6 @@ import com.faltenreich.diaguard.resource.measurement_property
 import com.faltenreich.diaguard.resource.measurement_property_delete
 import com.faltenreich.diaguard.resource.save
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
-import com.faltenreich.diaguard.view.bar.TopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -37,7 +37,7 @@ fun MeasurementPropertyFormScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TopAppBar(text = stringResource(Res.string.measurement_property)) },
+        topBar = { ScreenTopAppBar(title = stringResource(Res.string.measurement_property)) },
         bottomAppBarActions = {
             BottomAppBarItem(
                 painter = painterResource(Res.drawable.ic_delete),

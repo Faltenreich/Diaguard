@@ -16,13 +16,13 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.faltenreich.diaguard.data.navigation.Navigation
+import com.faltenreich.diaguard.navigation.bar.ScreenTopAppBar
 import com.faltenreich.diaguard.navigation.menu.MainMenu
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.ic_menu
 import com.faltenreich.diaguard.resource.menu_open
 import com.faltenreich.diaguard.view.bar.BottomAppBar
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
-import com.faltenreich.diaguard.view.bar.TopAppBar
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -82,7 +82,7 @@ fun ScreenScaffold(
 private fun Preview() {
     context(Navigation(SnapshotStateList())) {
         ScreenScaffold(
-            topBar = { TopAppBar("TopAppBar") },
+            topBar = { ScreenTopAppBar(title = "TopAppBar") },
             bottomAppBarActions = {},
             floatingActionButton = {},
             content = {},

@@ -10,6 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
+import com.faltenreich.diaguard.backup.read.ReadBackupFormScreen
+import com.faltenreich.diaguard.backup.write.WriteBackupFormScreen
 import com.faltenreich.diaguard.dashboard.DashboardScreen
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.navigation.rememberNavigation
@@ -25,9 +27,17 @@ import com.faltenreich.diaguard.injection.LocalSharedViewModelStoreOwner
 import com.faltenreich.diaguard.injection.rememberViewModelStoreOwner
 import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.log.LogScreen
+import com.faltenreich.diaguard.measurement.category.form.MeasurementCategoryFormScreen
+import com.faltenreich.diaguard.measurement.category.list.MeasurementCategoryListScreen
+import com.faltenreich.diaguard.measurement.property.form.MeasurementPropertyFormScreen
+import com.faltenreich.diaguard.measurement.unit.list.MeasurementUnitListScreen
 import com.faltenreich.diaguard.preference.food.FoodPreferenceListScreen
+import com.faltenreich.diaguard.preference.license.LicenseListScreen
+import com.faltenreich.diaguard.preference.overview.OverviewPreferenceListScreen
 import com.faltenreich.diaguard.statistic.StatisticScreen
 import com.faltenreich.diaguard.system.notification.Shortcut
+import com.faltenreich.diaguard.tag.detail.TagDetailScreen
+import com.faltenreich.diaguard.tag.list.TagListScreen
 import com.faltenreich.diaguard.timeline.TimelineScreen
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
 import kotlinx.coroutines.launch
@@ -112,18 +122,23 @@ fun MainView(
                     entry<NavigationTarget.Statistic> { StatisticScreen() }
                     entry<NavigationTarget.ExportForm> { ExportFormScreen() }
                     entry<NavigationTarget.ExportHistory> { ExportHistoryScreen() }
-                    /*
-                    screen<NavigationTarget.OverviewPreferenceList>()
-                    screen<NavigationTarget.WriteBackupForm>()
-                    screen<NavigationTarget.ReadBackupForm>()
-                    screen<NavigationTarget.MeasurementCategoryList>()
-                    screen<NavigationTarget.MeasurementCategoryForm>()
-                    screen<NavigationTarget.MeasurementPropertyForm>()
-                    screen<NavigationTarget.MeasurementUnitList>()
-                    screen<NavigationTarget.TagList>()
-                    screen<NavigationTarget.TagDetail>()
-                    screen<NavigationTarget.LicenseList>()
-                    */
+
+                    entry<NavigationTarget.OverviewPreferenceList> { OverviewPreferenceListScreen() }
+                    entry<NavigationTarget.WriteBackupForm> { WriteBackupFormScreen() }
+                    entry<NavigationTarget.ReadBackupForm> { ReadBackupFormScreen() }
+                    entry<NavigationTarget.MeasurementCategoryList> { MeasurementCategoryListScreen() }
+                    entry<NavigationTarget.MeasurementCategoryForm> {
+                        MeasurementCategoryFormScreen(it)
+                    }
+                    entry<NavigationTarget.MeasurementPropertyForm> {
+                        MeasurementPropertyFormScreen(it)
+                    }
+                    entry<NavigationTarget.MeasurementUnitList> {
+                        MeasurementUnitListScreen(it)
+                    }
+                    entry<NavigationTarget.TagList> { TagListScreen() }
+                    entry<NavigationTarget.TagDetail> { TagDetailScreen(it) }
+                    entry<NavigationTarget.LicenseList> { LicenseListScreen() }
                 }
             )
         }

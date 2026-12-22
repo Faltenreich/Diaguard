@@ -1,49 +1,40 @@
 package com.faltenreich.diaguard.measurement.category.list
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.faltenreich.diaguard.data.navigation.Screen
+import androidx.compose.ui.Modifier
+import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.ic_add
 import com.faltenreich.diaguard.resource.measurement_categories
 import com.faltenreich.diaguard.resource.measurement_category_new
-import com.faltenreich.diaguard.view.bar.BottomAppBarStyle
-import com.faltenreich.diaguard.view.bar.TopAppBarStyle
+import com.faltenreich.diaguard.view.bar.TextTopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
-import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-@Serializable
-data object MeasurementCategoryListScreen : Screen {
+@Composable
+context(navigation: Navigation)
+fun MeasurementCategoryListScreen(
+    modifier: Modifier = Modifier,
+) {
+    val viewModel = viewModel<MeasurementCategoryListViewModel>()
+    val state = viewModel.collectState()
 
-    @Composable
-    override fun TopAppBar(): TopAppBarStyle {
-        return TopAppBarStyle.CenterAligned {
-            Text(stringResource(Res.string.measurement_categories))
-        }
-    }
-
-    @Composable
-    override fun BottomAppBar(): BottomAppBarStyle {
-        val viewModel = viewModel<MeasurementCategoryListViewModel>()
-        return BottomAppBarStyle.Visible(
-            floatingActionButton = {
-                TooltipFloatingActionButton(
-                    painter = painterResource(Res.drawable.ic_add),
-                    contentDescription = stringResource(Res.string.measurement_category_new),
-                    onClick = { viewModel.dispatchIntent(MeasurementCategoryListIntent.OpenFormDialog) },
-                )
-            }
-        )
-    }
-
-    @Composable
-    override fun Content() {
-        val viewModel = viewModel<MeasurementCategoryListViewModel>()
+    ScreenScaffold(
+        modifier = modifier,
+        topBar = { TextTopAppBar(text = stringResource(Res.string.measurement_categories)) },
+        floatingActionButton = {
+            TooltipFloatingActionButton(
+                painter = painterResource(Res.drawable.ic_add),
+                contentDescription = stringResource(Res.string.measurement_category_new),
+                onClick = { viewModel.dispatchIntent(MeasurementCategoryListIntent.OpenFormDialog) },
+            )
+        },
+    ) {
         MeasurementCategoryList(
-            state = viewModel.collectState(),
+            state = state,
             onIntent = viewModel::dispatchIntent,
         )
     }

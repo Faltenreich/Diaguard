@@ -1,30 +1,26 @@
 package com.faltenreich.diaguard.preference.license
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.faltenreich.diaguard.data.navigation.Screen
+import androidx.compose.ui.Modifier
+import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.licenses
-import com.faltenreich.diaguard.view.bar.TopAppBarStyle
-import kotlinx.serialization.Serializable
+import com.faltenreich.diaguard.view.bar.TextTopAppBar
 import org.jetbrains.compose.resources.stringResource
 
-@Serializable
-data object LicenseListScreen : Screen {
+@Composable
+context(navigation: Navigation)
+fun LicenseListScreen(
+    modifier: Modifier = Modifier,
+) {
+    val viewModel = viewModel<LicenseListViewModel>()
 
-    @Composable
-    override fun TopAppBar(): TopAppBarStyle {
-        return TopAppBarStyle.CenterAligned {
-            Text(stringResource(Res.string.licenses))
-        }
-    }
-
-    @Composable
-    override fun Content() {
-        val viewModel = viewModel<LicenseListViewModel>()
-        LicenseList(
-            onIntent = viewModel::dispatchIntent,
-        )
+    ScreenScaffold(
+        modifier = modifier,
+        topBar = { TextTopAppBar(text = stringResource(Res.string.licenses)) },
+    ) {
+        LicenseList(onIntent = viewModel::dispatchIntent)
     }
 }

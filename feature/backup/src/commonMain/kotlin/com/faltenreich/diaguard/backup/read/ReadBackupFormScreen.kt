@@ -1,30 +1,29 @@
 package com.faltenreich.diaguard.backup.read
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.faltenreich.diaguard.data.navigation.Screen
+import androidx.compose.ui.Modifier
+import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.backup_read
-import com.faltenreich.diaguard.view.bar.TopAppBarStyle
-import kotlinx.serialization.Serializable
+import com.faltenreich.diaguard.view.bar.TextTopAppBar
 import org.jetbrains.compose.resources.stringResource
 
-@Serializable
-data object ReadBackupFormScreen : Screen {
+@Composable
+context(navigation: Navigation)
+fun ReadBackupFormScreen(
+    modifier: Modifier = Modifier,
+) {
+    val viewModel = viewModel<ReadBackupFormViewModel>()
+    val state = viewModel.collectState()
 
-    @Composable
-    override fun TopAppBar(): TopAppBarStyle {
-        return TopAppBarStyle.CenterAligned {
-            Text(stringResource(Res.string.backup_read))
-        }
-    }
-
-    @Composable
-    override fun Content() {
-        val viewModel = viewModel<ReadBackupFormViewModel>()
+    ScreenScaffold(
+        modifier = modifier,
+        topBar = { TextTopAppBar(text = stringResource(Res.string.backup_read)) },
+    ) {
         ReadBackupForm(
-            state = viewModel.collectState(),
+            state = state,
             onIntent = viewModel::dispatchIntent,
         )
     }

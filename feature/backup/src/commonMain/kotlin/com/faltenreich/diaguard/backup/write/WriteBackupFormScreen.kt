@@ -1,30 +1,29 @@
 package com.faltenreich.diaguard.backup.write
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.faltenreich.diaguard.data.navigation.Screen
+import androidx.compose.ui.Modifier
+import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.backup_write
-import com.faltenreich.diaguard.view.bar.TopAppBarStyle
-import kotlinx.serialization.Serializable
+import com.faltenreich.diaguard.view.bar.TextTopAppBar
 import org.jetbrains.compose.resources.stringResource
 
-@Serializable
-data object WriteBackupFormScreen : Screen {
+@Composable
+context(navigation: Navigation)
+fun WriteBackupFormScreen(
+    modifier: Modifier = Modifier,
+) {
+    val viewModel = viewModel<WriteBackupFormViewModel>()
+    val state = viewModel.collectState()
 
-    @Composable
-    override fun TopAppBar(): TopAppBarStyle {
-        return TopAppBarStyle.CenterAligned {
-            Text(stringResource(Res.string.backup_write))
-        }
-    }
-
-    @Composable
-    override fun Content() {
-        val viewModel = viewModel<WriteBackupFormViewModel>()
+    ScreenScaffold(
+        modifier = modifier,
+        topBar = { TextTopAppBar(text = stringResource(Res.string.backup_write)) },
+    ) {
         WriteBackupForm(
-            state = viewModel.collectState(),
+            state = state,
             onIntent = viewModel::dispatchIntent,
         )
     }

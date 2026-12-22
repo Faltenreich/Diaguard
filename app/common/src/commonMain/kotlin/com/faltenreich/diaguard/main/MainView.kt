@@ -14,6 +14,7 @@ import com.faltenreich.diaguard.dashboard.DashboardScreen
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.navigation.rememberNavigation
 import com.faltenreich.diaguard.data.preference.color.isDark
+import com.faltenreich.diaguard.entry.form.EntryFormScreen
 import com.faltenreich.diaguard.injection.LocalSharedViewModelStoreOwner
 import com.faltenreich.diaguard.injection.rememberViewModelStoreOwner
 import com.faltenreich.diaguard.injection.viewModel
@@ -93,6 +94,8 @@ fun MainView(
                     entry<NavigationTarget.Dashboard> { DashboardScreen() }
                     entry<NavigationTarget.Timeline> { TimelineScreen() }
                     entry<NavigationTarget.Log> { LogScreen() }
+
+                    entry<NavigationTarget.EntryForm> { EntryFormScreen(it) }
                     /*
                     screen<NavigationTarget.EntryForm>()
                     screen<NavigationTarget.EntrySearch>()

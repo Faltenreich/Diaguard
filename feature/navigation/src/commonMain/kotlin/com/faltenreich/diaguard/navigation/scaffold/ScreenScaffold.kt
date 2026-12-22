@@ -59,6 +59,14 @@ fun ScreenScaffold(
         }
     }
 
+    /* TODO: Switch status bar content color depending on appearance
+    LaunchedEffect(state.topAppBarStyle) {
+        val isAppearanceLightStatusBars =
+            state.topAppBarStyle is TopAppBarStyle.Hidden && !isDarkMode
+        viewModel.dispatchIntent(MainIntent.TintStatusBars(isAppearanceLightStatusBars))
+    }
+    */
+
     Scaffold(
         modifier = modifier,
         topBar = topBar ?: {},

@@ -36,7 +36,6 @@ import com.faltenreich.diaguard.data.navigation.NavigationTarget.TagList
 import com.faltenreich.diaguard.data.navigation.NavigationTarget.Timeline
 import com.faltenreich.diaguard.data.navigation.NavigationTarget.WriteBackupForm
 import com.faltenreich.diaguard.data.navigation.rememberNavigation
-import com.faltenreich.diaguard.data.preference.color.isDark
 import com.faltenreich.diaguard.entry.form.EntryFormScreen
 import com.faltenreich.diaguard.entry.search.EntrySearchScreen
 import com.faltenreich.diaguard.export.form.ExportFormScreen
@@ -100,17 +99,6 @@ fun MainView(
         }
     }
 
-    val isDarkMode = state.colorScheme.isDark()
-    /* TODO
-    LaunchedEffect(state.topAppBarStyle) {
-        val isAppearanceLightStatusBars =
-            state.topAppBarStyle is TopAppBarStyle.Hidden && !isDarkMode
-        viewModel.dispatchIntent(MainIntent.TintStatusBars(isAppearanceLightStatusBars))
-    }
-    */
-
-    val viewModelStoreOwner = rememberViewModelStoreOwner()
-
     LaunchedEffect(shortcut) {
         when (shortcut) {
             Shortcut.CREATE_ENTRY -> viewModel.dispatchIntent(
@@ -124,7 +112,7 @@ fun MainView(
         }
     }
 
-    CompositionLocalProvider(LocalSharedViewModelStoreOwner provides viewModelStoreOwner) {
+    CompositionLocalProvider(LocalSharedViewModelStoreOwner provides rememberViewModelStoreOwner()) {
         with(navigation) {
             NavDisplay(
                 backStack = navigation,
@@ -136,11 +124,14 @@ fun MainView(
 
                     entry<EntryForm> { EntryFormScreen(it) }
                     entry<EntrySearch> { EntrySearchScreen(it) }
+
                     entry<FoodForm> { FoodFormScreen(it) }
                     entry<FoodSearch> { FoodSearchScreen(it) }
                     entry<FoodEatenList> { FoodEatenListScreen(it) }
                     entry<FoodPreferenceList> { FoodPreferenceListScreen() }
+
                     entry<Statistic> { StatisticScreen() }
+
                     entry<ExportForm> { ExportFormScreen() }
                     entry<ExportHistory> { ExportHistoryScreen() }
 

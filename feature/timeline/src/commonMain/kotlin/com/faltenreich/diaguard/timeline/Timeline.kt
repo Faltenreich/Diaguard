@@ -35,9 +35,7 @@ fun Timeline(
     state ?: return
 
     Column(modifier = modifier) {
-        Box(
-            modifier = Modifier.weight(1f),
-        ) {
+        Box(modifier = Modifier.weight(1f)) {
             TimelineCanvas(
                 state = state,
                 scrollOffset = scrollOffset,

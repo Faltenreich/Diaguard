@@ -22,7 +22,7 @@ import com.faltenreich.diaguard.resource.ic_menu
 import com.faltenreich.diaguard.resource.menu_open
 import com.faltenreich.diaguard.view.bar.BottomAppBar
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
-import com.faltenreich.diaguard.view.bar.TextTopAppBar
+import com.faltenreich.diaguard.view.bar.TopAppBar
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -82,7 +82,7 @@ fun ScreenScaffold(
 private fun Preview() {
     context(Navigation(SnapshotStateList())) {
         ScreenScaffold(
-            topBar = { TextTopAppBar("TopAppBar") },
+            topBar = { TopAppBar("TopAppBar") },
             bottomAppBarActions = {},
             floatingActionButton = {},
             content = {},

@@ -9,7 +9,7 @@ import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.ic_add
 import com.faltenreich.diaguard.resource.measurement_categories
 import com.faltenreich.diaguard.resource.measurement_category_new
-import com.faltenreich.diaguard.view.bar.TextTopAppBar
+import com.faltenreich.diaguard.view.bar.TopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -24,7 +24,7 @@ fun MeasurementCategoryListScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TextTopAppBar(text = stringResource(Res.string.measurement_categories)) },
+        topBar = { TopAppBar(text = stringResource(Res.string.measurement_categories)) },
         floatingActionButton = {
             TooltipFloatingActionButton(
                 painter = painterResource(Res.drawable.ic_add),

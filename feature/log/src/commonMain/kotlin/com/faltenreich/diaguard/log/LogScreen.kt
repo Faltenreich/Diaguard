@@ -13,7 +13,7 @@ import com.faltenreich.diaguard.resource.ic_date
 import com.faltenreich.diaguard.resource.ic_search
 import com.faltenreich.diaguard.resource.search_open
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
-import com.faltenreich.diaguard.view.bar.TextTopAppBar
+import com.faltenreich.diaguard.view.bar.TopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -28,7 +28,7 @@ fun LogScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TextTopAppBar(text = state?.monthLocalized ?: "") },
+        topBar = { TopAppBar(text = state?.monthLocalized ?: "") },
         bottomAppBarActions = {
             BottomAppBarItem(
                 painter = painterResource(Res.drawable.ic_search),

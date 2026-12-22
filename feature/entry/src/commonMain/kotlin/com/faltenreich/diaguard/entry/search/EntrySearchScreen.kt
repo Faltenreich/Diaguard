@@ -12,7 +12,7 @@ import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.entry_search
-import com.faltenreich.diaguard.view.bar.TextTopAppBar
+import com.faltenreich.diaguard.view.bar.TopAppBar
 import org.jetbrains.compose.resources.stringResource
 import org.koin.core.parameter.parametersOf
 
@@ -30,7 +30,7 @@ fun EntrySearchScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TextTopAppBar(text = stringResource(Res.string.entry_search)) },
+        topBar = { TopAppBar(text = stringResource(Res.string.entry_search)) },
         bottomAppBarActions = {
             EntrySearchField(
                 query = query,

@@ -12,7 +12,7 @@ import com.faltenreich.diaguard.resource.ic_add
 import com.faltenreich.diaguard.resource.ic_search
 import com.faltenreich.diaguard.resource.search_open
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
-import com.faltenreich.diaguard.view.bar.TextTopAppBar
+import com.faltenreich.diaguard.view.bar.TopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -25,7 +25,7 @@ fun DashboardScreen(
 ) {
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TextTopAppBar(text = stringResource(Res.string.app_name)) },
+        topBar = { TopAppBar(text = stringResource(Res.string.app_name)) },
         bottomAppBarActions = {
             BottomAppBarItem(
                 painter = painterResource(Res.drawable.ic_search),

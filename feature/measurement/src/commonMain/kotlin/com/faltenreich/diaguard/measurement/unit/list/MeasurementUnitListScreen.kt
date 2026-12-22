@@ -11,7 +11,7 @@ import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.ic_add
 import com.faltenreich.diaguard.resource.measurement_unit_new
 import com.faltenreich.diaguard.resource.measurement_units
-import com.faltenreich.diaguard.view.bar.TextTopAppBar
+import com.faltenreich.diaguard.view.bar.TopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -33,7 +33,7 @@ fun MeasurementUnitListScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TextTopAppBar(text = stringResource(Res.string.measurement_units)) },
+        topBar = { TopAppBar(text = stringResource(Res.string.measurement_units)) },
         floatingActionButton = {
             TooltipFloatingActionButton(
                 painter = painterResource(Res.drawable.ic_add),

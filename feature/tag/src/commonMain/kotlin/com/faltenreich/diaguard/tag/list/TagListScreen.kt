@@ -9,7 +9,7 @@ import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.ic_add
 import com.faltenreich.diaguard.resource.tag_new
 import com.faltenreich.diaguard.resource.tags
-import com.faltenreich.diaguard.view.bar.TextTopAppBar
+import com.faltenreich.diaguard.view.bar.TopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -24,7 +24,7 @@ fun TagListScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TextTopAppBar(text = stringResource(Res.string.tags)) },
+        topBar = { TopAppBar(text = stringResource(Res.string.tags)) },
         floatingActionButton = {
             TooltipFloatingActionButton(
                 painter = painterResource(Res.drawable.ic_add),

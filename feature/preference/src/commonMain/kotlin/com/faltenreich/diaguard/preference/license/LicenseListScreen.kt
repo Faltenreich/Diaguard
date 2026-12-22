@@ -7,7 +7,7 @@ import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.licenses
-import com.faltenreich.diaguard.view.bar.TextTopAppBar
+import com.faltenreich.diaguard.view.bar.TopAppBar
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -19,7 +19,7 @@ fun LicenseListScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TextTopAppBar(text = stringResource(Res.string.licenses)) },
+        topBar = { TopAppBar(text = stringResource(Res.string.licenses)) },
     ) {
         LicenseList(onIntent = viewModel::dispatchIntent)
     }

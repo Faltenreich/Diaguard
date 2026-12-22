@@ -7,7 +7,7 @@ import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.backup_read
-import com.faltenreich.diaguard.view.bar.TextTopAppBar
+import com.faltenreich.diaguard.view.bar.TopAppBar
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -20,7 +20,7 @@ fun ReadBackupFormScreen(
 
     ScreenScaffold(
         modifier = modifier,
-        topBar = { TextTopAppBar(text = stringResource(Res.string.backup_read)) },
+        topBar = { TopAppBar(text = stringResource(Res.string.backup_read)) },
     ) {
         ReadBackupForm(
             state = state,

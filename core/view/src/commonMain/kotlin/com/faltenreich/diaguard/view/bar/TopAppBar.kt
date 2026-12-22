@@ -16,8 +16,19 @@ fun TextTopAppBar(
     text: String,
     modifier: Modifier = Modifier,
 ) {
-    CenterAlignedTopAppBar(
+    TextTopAppBar(
         title = { Text(text) },
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun TextTopAppBar(
+    title: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    CenterAlignedTopAppBar(
+        title = title,
         modifier = modifier,
         navigationIcon = {}, // TODO: Retrieve from NavBackStack
         colors = TopAppBarDefaults.topAppBarColors(

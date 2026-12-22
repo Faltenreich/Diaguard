@@ -13,6 +13,7 @@ import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.entry_new_description
 import com.faltenreich.diaguard.resource.food_eaten
 import com.faltenreich.diaguard.resource.ic_add
+import com.faltenreich.diaguard.view.bar.TextTopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import com.faltenreich.diaguard.view.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
@@ -31,14 +32,17 @@ fun FoodEatenListScreen(
     ScreenScaffold(
         modifier = modifier,
         topBar = {
-            // TODO: Include in TextTopAppBar
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(Res.string.food_eaten))
-                Text(
-                    text = viewModel.food.name,
-                    style = AppTheme.typography.bodySmall,
-                )
-            }
+            TextTopAppBar(
+                title = {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(stringResource(Res.string.food_eaten))
+                        Text(
+                            text = viewModel.food.name,
+                            style = AppTheme.typography.bodySmall,
+                        )
+                    }
+                },
+            )
         },
         floatingActionButton = {
             TooltipFloatingActionButton(

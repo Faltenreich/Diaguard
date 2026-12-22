@@ -9,7 +9,7 @@ import com.faltenreich.diaguard.preference.SetPreferenceUseCase
 import com.faltenreich.diaguard.system.web.OpenUrlUseCase
 import kotlinx.coroutines.flow.combine
 
-internal class FoodPreferenceListViewModel(
+class FoodPreferenceListViewModel(
     getPreference: GetPreferenceUseCase,
     private val setPreference: SetPreferenceUseCase,
     private val openUrl: OpenUrlUseCase,
@@ -26,10 +26,13 @@ internal class FoodPreferenceListViewModel(
         when (intent) {
             is FoodPreferenceListIntent.SetShowCustomFood ->
                 setPreference(ShowCustomFoodPreference, intent.showCustomFood)
+
             is FoodPreferenceListIntent.SetShowCommonFood ->
                 setPreference(ShowCommonFoodPreference, intent.showCommonFood)
+
             is FoodPreferenceListIntent.SetShowBrandedFood ->
                 setPreference(ShowBrandedFoodPreference, intent.showBrandedFood)
+
             is FoodPreferenceListIntent.OpenUrl ->
                 openUrl(intent.url)
         }

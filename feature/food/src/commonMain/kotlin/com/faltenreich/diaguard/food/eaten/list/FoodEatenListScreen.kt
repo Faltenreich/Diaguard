@@ -4,28 +4,34 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import com.faltenreich.diaguard.data.navigation.Screen
+import androidx.compose.ui.Modifier
+import com.faltenreich.diaguard.data.navigation.Navigation
+import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.entry_new_description
 import com.faltenreich.diaguard.resource.food_eaten
 import com.faltenreich.diaguard.resource.ic_add
-import com.faltenreich.diaguard.view.bar.BottomAppBarStyle
-import com.faltenreich.diaguard.view.bar.TopAppBarStyle
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import com.faltenreich.diaguard.view.theme.AppTheme
-import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.core.parameter.parametersOf
 
-@Serializable
-data class FoodEatenListScreen(private val foodId: Long) : Screen {
+@Composable
+context(navigation: Navigation)
+fun FoodEatenListScreen(
+    key: NavigationTarget.FoodEatenList,
+    modifier: Modifier = Modifier,
+    viewModel: FoodEatenListViewModel = viewModel<FoodEatenListViewModel> { parametersOf(key.foodId) },
+) {
+    val state = viewModel.collectState()
 
-    @Composable
-    override fun TopAppBar(): TopAppBarStyle {
-        val viewModel = viewModel<FoodEatenListViewModel> { parametersOf(foodId) }
-        return TopAppBarStyle.CenterAligned {
+    ScreenScaffold(
+        modifier = modifier,
+        topBar = {
+            // TODO: Include in TextTopAppBar
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(stringResource(Res.string.food_eaten))
                 Text(
@@ -33,28 +39,17 @@ data class FoodEatenListScreen(private val foodId: Long) : Screen {
                     style = AppTheme.typography.bodySmall,
                 )
             }
-        }
-    }
-
-    @Composable
-    override fun BottomAppBar(): BottomAppBarStyle {
-        val viewModel = viewModel<FoodEatenListViewModel> { parametersOf(foodId) }
-        return BottomAppBarStyle.Visible(
-            floatingActionButton = {
-                TooltipFloatingActionButton(
-                    painter = painterResource(Res.drawable.ic_add),
-                    contentDescription = stringResource(Res.string.entry_new_description),
-                    onClick = { viewModel.dispatchIntent(FoodEatenListIntent.CreateEntry) },
-                )
-            },
-        )
-    }
-
-    @Composable
-    override fun Content() {
-        val viewModel = viewModel<FoodEatenListViewModel> { parametersOf(foodId) }
+        },
+        floatingActionButton = {
+            TooltipFloatingActionButton(
+                painter = painterResource(Res.drawable.ic_add),
+                contentDescription = stringResource(Res.string.entry_new_description),
+                onClick = { viewModel.dispatchIntent(FoodEatenListIntent.CreateEntry) },
+            )
+        },
+    ) {
         FoodEatenList(
-            state = viewModel.collectState(),
+            state = state,
             onIntent = viewModel::dispatchIntent,
         )
     }

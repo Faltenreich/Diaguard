@@ -15,10 +15,15 @@ import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.navigation.rememberNavigation
 import com.faltenreich.diaguard.data.preference.color.isDark
 import com.faltenreich.diaguard.entry.form.EntryFormScreen
+import com.faltenreich.diaguard.entry.search.EntrySearchScreen
+import com.faltenreich.diaguard.food.eaten.list.FoodEatenListScreen
+import com.faltenreich.diaguard.food.form.FoodFormScreen
+import com.faltenreich.diaguard.food.search.FoodSearchScreen
 import com.faltenreich.diaguard.injection.LocalSharedViewModelStoreOwner
 import com.faltenreich.diaguard.injection.rememberViewModelStoreOwner
 import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.log.LogScreen
+import com.faltenreich.diaguard.preference.food.FoodPreferenceListScreen
 import com.faltenreich.diaguard.system.notification.Shortcut
 import com.faltenreich.diaguard.timeline.TimelineScreen
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
@@ -96,14 +101,12 @@ fun MainView(
                     entry<NavigationTarget.Log> { LogScreen() }
 
                     entry<NavigationTarget.EntryForm> { EntryFormScreen(it) }
+                    entry<NavigationTarget.EntrySearch> { EntrySearchScreen(it) }
+                    entry<NavigationTarget.FoodForm> { FoodFormScreen(it) }
+                    entry<NavigationTarget.FoodSearch> { FoodSearchScreen(it) }
+                    entry<NavigationTarget.FoodEatenList> { FoodEatenListScreen(it) }
+                    entry<NavigationTarget.FoodPreferenceList> { FoodPreferenceListScreen() }
                     /*
-                    screen<NavigationTarget.EntryForm>()
-                    screen<NavigationTarget.EntrySearch>()
-                    screen<NavigationTarget.FoodForm>()
-                    screen<NavigationTarget.FoodSearch>()
-                    screen<NavigationTarget.FoodEatenList>()
-                    screen<NavigationTarget.FoodPreferenceList>()
-
                     screen<NavigationTarget.Statistic>()
                     screen<NavigationTarget.ExportForm>()
                     screen<NavigationTarget.ExportHistory>()

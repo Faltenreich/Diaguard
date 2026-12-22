@@ -1,6 +1,6 @@
 package com.faltenreich.diaguard.preference.food
 
-internal sealed interface FoodPreferenceListIntent {
+sealed interface FoodPreferenceListIntent {
 
     data class SetShowCustomFood(val showCustomFood: Boolean) : FoodPreferenceListIntent
 

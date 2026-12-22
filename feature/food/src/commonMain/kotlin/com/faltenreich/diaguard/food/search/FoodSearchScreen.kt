@@ -16,40 +16,41 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.faltenreich.diaguard.data.navigation.Screen
+import com.faltenreich.diaguard.data.navigation.Navigation
+import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.injection.sharedViewModel
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.food_new
 import com.faltenreich.diaguard.resource.food_preferences_open
 import com.faltenreich.diaguard.resource.ic_add
 import com.faltenreich.diaguard.resource.ic_preferences
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
-import com.faltenreich.diaguard.view.bar.BottomAppBarStyle
-import com.faltenreich.diaguard.view.bar.TopAppBarStyle
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
 import com.faltenreich.diaguard.view.theme.AppTheme
-import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.core.parameter.parametersOf
 
-@Serializable
-data class FoodSearchScreen(private val modeOrdinal: Int) :
-    Screen {
+@Composable
+context(navigation: Navigation)
+fun FoodSearchScreen(
+    key: NavigationTarget.FoodSearch,
+    modifier: Modifier = Modifier,
+    viewModel: FoodSearchViewModel = viewModel<FoodSearchViewModel>(
+        parameters = {
+            parametersOf(FoodSearchMode.entries.first { it.ordinal == key.mode.ordinal })
+        },
+    ),
+    selectionViewModel: FoodSelectionViewModel = sharedViewModel<FoodSelectionViewModel>(),
+) {
+    val state = viewModel.collectState()
+    var query by remember(state) { mutableStateOf(state?.query ?: "") }
 
-    constructor(mode: FoodSearchMode) : this(modeOrdinal = mode.ordinal)
-
-    @Composable
-    override fun TopAppBar(): TopAppBarStyle {
-        val viewModel = viewModel<FoodSearchViewModel>(
-            parameters = {
-                parametersOf(FoodSearchMode.entries.first { it.ordinal == modeOrdinal })
-            },
-        )
-        val state = viewModel.collectState()
-        var query by remember(state) { mutableStateOf(state?.query ?: "") }
-        return TopAppBarStyle.Custom {
+    ScreenScaffold(
+        modifier = modifier,
+        topBar = {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -70,43 +71,22 @@ data class FoodSearchScreen(private val modeOrdinal: Int) :
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-        }
-    }
-
-    @Composable
-    override fun BottomAppBar(): BottomAppBarStyle {
-        val viewModel = viewModel<FoodSearchViewModel>(
-            parameters = {
-                parametersOf(FoodSearchMode.entries.first { it.ordinal == modeOrdinal })
-            },
-        )
-        return BottomAppBarStyle.Visible(
-            actions = {
-                BottomAppBarItem(
-                    painter = painterResource(Res.drawable.ic_preferences),
-                    contentDescription = stringResource(Res.string.food_preferences_open),
-                    onClick = { viewModel.dispatchIntent(FoodSearchIntent.OpenPreferences) },
-                )
-            },
-            floatingActionButton = {
-                TooltipFloatingActionButton(
-                    painter = painterResource(Res.drawable.ic_add),
-                    contentDescription = stringResource(Res.string.food_new),
-                    onClick = { viewModel.dispatchIntent(FoodSearchIntent.Create) },
-                )
-            }
-        )
-    }
-
-    @Composable
-    override fun Content() {
-        val viewModel = viewModel<FoodSearchViewModel>(
-            parameters = {
-                parametersOf(FoodSearchMode.entries.first { it.ordinal == modeOrdinal })
-            },
-        )
-        val selectionViewModel = sharedViewModel<FoodSelectionViewModel>()
-
+        },
+        bottomAppBarActions = {
+            BottomAppBarItem(
+                painter = painterResource(Res.drawable.ic_preferences),
+                contentDescription = stringResource(Res.string.food_preferences_open),
+                onClick = { viewModel.dispatchIntent(FoodSearchIntent.OpenPreferences) },
+            )
+        },
+        floatingActionButton = {
+            TooltipFloatingActionButton(
+                painter = painterResource(Res.drawable.ic_add),
+                contentDescription = stringResource(Res.string.food_new),
+                onClick = { viewModel.dispatchIntent(FoodSearchIntent.Create) },
+            )
+        },
+    ) {
         FoodSearch(
             state = viewModel.collectState(),
             onSelect = { food ->

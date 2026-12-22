@@ -9,5 +9,4 @@ fun navigationModule() = module {
 
     factoryOf(::NavigateToUseCase)
     factoryOf(::NavigateBackUseCase)
-    factoryOf(::ShowSnackbarUseCase)
 }

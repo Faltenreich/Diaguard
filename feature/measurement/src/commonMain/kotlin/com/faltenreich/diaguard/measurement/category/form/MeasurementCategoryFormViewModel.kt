@@ -6,7 +6,6 @@ import com.faltenreich.diaguard.data.measurement.property.MeasurementProperty
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.data.preference.color.ColorSchemePreference
 import com.faltenreich.diaguard.injection.inject
-import com.faltenreich.diaguard.localization.Localization
 import com.faltenreich.diaguard.measurement.category.usecase.DeleteMeasurementCategoryUseCase
 import com.faltenreich.diaguard.measurement.category.usecase.GetMeasurementCategoryByIdUseCase
 import com.faltenreich.diaguard.measurement.category.usecase.StoreMeasurementCategoryUseCase
@@ -14,10 +13,7 @@ import com.faltenreich.diaguard.measurement.property.usecase.GetMeasurementPrope
 import com.faltenreich.diaguard.measurement.property.usecase.StoreMeasurementPropertyUseCase
 import com.faltenreich.diaguard.navigation.NavigateBackUseCase
 import com.faltenreich.diaguard.navigation.NavigateToUseCase
-import com.faltenreich.diaguard.navigation.ShowSnackbarUseCase
 import com.faltenreich.diaguard.preference.GetPreferenceUseCase
-import com.faltenreich.diaguard.resource.Res
-import com.faltenreich.diaguard.resource.error_unknown
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
@@ -32,9 +28,7 @@ class MeasurementCategoryFormViewModel(
     private val deleteCategory: DeleteMeasurementCategoryUseCase = inject(),
     private val navigateTo: NavigateToUseCase = inject(),
     private val navigateBack: NavigateBackUseCase = inject(),
-    private val showSnackbar: ShowSnackbarUseCase = inject(),
-    private val localization: Localization = inject(),
-) : ViewModel<MeasurementCategoryFormState, MeasurementCategoryFormIntent, Unit>() {
+) : ViewModel<MeasurementCategoryFormState, MeasurementCategoryFormIntent, MeasurementCategoryFormEvent>() {
 
     private val category: MeasurementCategory.Local = checkNotNull(getCategoryBdId(categoryId))
     private val name = MutableStateFlow(category.name)
@@ -60,50 +54,62 @@ class MeasurementCategoryFormViewModel(
         when (intent) {
             is MeasurementCategoryFormIntent.SetName ->
                 name.update { intent.name }
+
             is MeasurementCategoryFormIntent.SetIcon ->
                 icon.update { intent.icon }
+
             is MeasurementCategoryFormIntent.SetIsActive ->
                 isActive.update { intent.isActive }
+
             is MeasurementCategoryFormIntent.DecrementSortIndex ->
                 decrementSortIndex(intent.property, intent.inProperties)
+
             is MeasurementCategoryFormIntent.IncrementSortIndex ->
                 incrementSortIndex(intent.property, intent.inProperties)
+
             is MeasurementCategoryFormIntent.EditProperty ->
                 editProperty(intent.property)
+
             is MeasurementCategoryFormIntent.AddProperty ->
                 navigateTo(NavigationTarget.MeasurementPropertyForm(categoryId = category.id))
+
             is MeasurementCategoryFormIntent.Store ->
                 updateCategory()
+
             is MeasurementCategoryFormIntent.Delete ->
                 deleteCategory(intent.needsConfirmation)
+
             is MeasurementCategoryFormIntent.OpenDeleteDialog ->
                 deleteDialog.update { MeasurementCategoryFormState.DeleteDialog }
+
             is MeasurementCategoryFormIntent.CloseDeleteDialog ->
                 deleteDialog.update { null }
+
             is MeasurementCategoryFormIntent.OpenAlertDialog ->
                 alertDialog.update { MeasurementCategoryFormState.AlertDialog }
+
             is MeasurementCategoryFormIntent.CloseAlertDialog ->
                 alertDialog.update { null }
         }
     }
 
-    private suspend fun decrementSortIndex(
+    private fun decrementSortIndex(
         property: MeasurementProperty.Local,
         inProperties: List<MeasurementProperty.Local>,
     ) {
         val previous = inProperties.lastOrNull { it.sortIndex < property.sortIndex } ?: run {
-            showSnackbar(localization.getString(Res.string.error_unknown))
+            postEvent(MeasurementCategoryFormEvent.ShowError)
             return
         }
         swapSortIndexes(first = property, second = previous)
     }
 
-    private suspend fun incrementSortIndex(
+    private fun incrementSortIndex(
         property: MeasurementProperty.Local,
         inProperties: List<MeasurementProperty.Local>,
     ) {
         val next = inProperties.firstOrNull { it.sortIndex > property.sortIndex } ?: run {
-            showSnackbar(localization.getString(Res.string.error_unknown))
+            postEvent(MeasurementCategoryFormEvent.ShowError)
             return
         }
         swapSortIndexes(first = property, second = next)

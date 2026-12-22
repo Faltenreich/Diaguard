@@ -8,10 +8,13 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.SheetValue
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
@@ -35,8 +38,10 @@ fun ScreenScaffold(
     modifier: Modifier = Modifier,
     bottomAppBarActions: @Composable RowScope.() -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     content: @Composable () -> Unit,
 ) {
+
     // FIXME: Does not animate
     val menuState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -83,6 +88,7 @@ fun ScreenScaffold(
                 floatingActionButton = floatingActionButton,
             )
         },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         contentWindowInsets = if (topBar != null) ScaffoldDefaults.contentWindowInsets else WindowInsets(),
     ) { padding ->
         Box(modifier = Modifier.padding(padding)) {

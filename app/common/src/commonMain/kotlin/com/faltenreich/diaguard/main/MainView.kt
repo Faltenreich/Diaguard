@@ -1,11 +1,9 @@
 package com.faltenreich.diaguard.main
 
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.entryProvider
@@ -59,8 +57,6 @@ import com.faltenreich.diaguard.system.notification.Shortcut
 import com.faltenreich.diaguard.tag.detail.TagDetailScreen
 import com.faltenreich.diaguard.tag.list.TagListScreen
 import com.faltenreich.diaguard.timeline.TimelineScreen
-import com.faltenreich.diaguard.view.bar.SnackbarDuration
-import kotlinx.coroutines.launch
 
 @Composable
 fun MainView(
@@ -69,12 +65,10 @@ fun MainView(
     viewModel: MainViewModel = viewModel(),
 ) {
     val state = viewModel.collectState() ?: return
-    val scope = rememberCoroutineScope()
 
     // Avoid recomposing Scaffold on changing preference
     val startScreen = remember { state.startScreen }
     val navigation = rememberNavigation(startScreen)
-    val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
         viewModel.collectEvents { event ->
@@ -82,18 +76,6 @@ fun MainView(
                 when (this) {
                     is MainEvent.NavigateTo -> navigation.add(screen, clearHistory)
                     is MainEvent.NavigateBack -> navigation.removeLastOrNull()
-                    is MainEvent.ShowSnackbar -> scope.launch {
-                        snackbarHostState.showSnackbar(
-                            message = message,
-                            actionLabel = actionLabel,
-                            withDismissAction = withDismissAction,
-                            duration = when (duration) {
-                                SnackbarDuration.SHORT -> androidx.compose.material3.SnackbarDuration.Short
-                                SnackbarDuration.LONG -> androidx.compose.material3.SnackbarDuration.Long
-                                SnackbarDuration.INDEFINITE -> androidx.compose.material3.SnackbarDuration.Indefinite
-                            }
-                        )
-                    }
                 }
             }
         }

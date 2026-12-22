@@ -1,58 +1,49 @@
 package com.faltenreich.diaguard.export.form
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.faltenreich.diaguard.data.navigation.Screen
+import androidx.compose.ui.Modifier
+import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.injection.viewModel
+import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.export
 import com.faltenreich.diaguard.resource.export_history_open
 import com.faltenreich.diaguard.resource.ic_check
 import com.faltenreich.diaguard.resource.ic_history
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
-import com.faltenreich.diaguard.view.bar.BottomAppBarStyle
-import com.faltenreich.diaguard.view.bar.TopAppBarStyle
+import com.faltenreich.diaguard.view.bar.TextTopAppBar
 import com.faltenreich.diaguard.view.button.TooltipFloatingActionButton
-import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-@Serializable
-data object ExportFormScreen : Screen {
+@Composable
+context(navigation: Navigation)
+fun ExportFormScreen(
+    modifier: Modifier = Modifier,
+) {
+    val viewModel = viewModel<ExportFormViewModel>()
+    val state = viewModel.collectState()
 
-    @Composable
-    override fun TopAppBar(): TopAppBarStyle {
-        return TopAppBarStyle.CenterAligned {
-            Text(stringResource(Res.string.export))
-        }
-    }
-
-    @Composable
-    override fun BottomAppBar(): BottomAppBarStyle {
-        val viewModel = viewModel<ExportFormViewModel>()
-        return BottomAppBarStyle.Visible(
-            actions = {
-                BottomAppBarItem(
-                    painter = painterResource(Res.drawable.ic_history),
-                    contentDescription = stringResource(Res.string.export_history_open),
-                    onClick = { viewModel.dispatchIntent(ExportFormIntent.OpenHistory) },
-                )
-            },
-            floatingActionButton = {
-                TooltipFloatingActionButton(
-                    painter = painterResource(Res.drawable.ic_check),
-                    contentDescription = stringResource(Res.string.export),
-                    onClick = { viewModel.submit() },
-                )
-            }
-        )
-    }
-
-    @Composable
-    override fun Content() {
-        val viewModel = viewModel<ExportFormViewModel>()
+    ScreenScaffold(
+        modifier = modifier,
+        topBar = { TextTopAppBar(text = stringResource(Res.string.export)) },
+        bottomAppBarActions = {
+            BottomAppBarItem(
+                painter = painterResource(Res.drawable.ic_history),
+                contentDescription = stringResource(Res.string.export_history_open),
+                onClick = { viewModel.dispatchIntent(ExportFormIntent.OpenHistory) },
+            )
+        },
+        floatingActionButton = {
+            TooltipFloatingActionButton(
+                painter = painterResource(Res.drawable.ic_check),
+                contentDescription = stringResource(Res.string.export),
+                onClick = { viewModel.submit() },
+            )
+        },
+    ) {
         ExportForm(
-            state = viewModel.collectState(),
+            state = state,
             onIntent = viewModel::dispatchIntent,
         )
     }

@@ -16,6 +16,8 @@ import com.faltenreich.diaguard.data.navigation.rememberNavigation
 import com.faltenreich.diaguard.data.preference.color.isDark
 import com.faltenreich.diaguard.entry.form.EntryFormScreen
 import com.faltenreich.diaguard.entry.search.EntrySearchScreen
+import com.faltenreich.diaguard.export.form.ExportFormScreen
+import com.faltenreich.diaguard.export.history.ExportHistoryScreen
 import com.faltenreich.diaguard.food.eaten.list.FoodEatenListScreen
 import com.faltenreich.diaguard.food.form.FoodFormScreen
 import com.faltenreich.diaguard.food.search.FoodSearchScreen
@@ -24,6 +26,7 @@ import com.faltenreich.diaguard.injection.rememberViewModelStoreOwner
 import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.log.LogScreen
 import com.faltenreich.diaguard.preference.food.FoodPreferenceListScreen
+import com.faltenreich.diaguard.statistic.StatisticScreen
 import com.faltenreich.diaguard.system.notification.Shortcut
 import com.faltenreich.diaguard.timeline.TimelineScreen
 import com.faltenreich.diaguard.view.bar.SnackbarDuration
@@ -106,11 +109,10 @@ fun MainView(
                     entry<NavigationTarget.FoodSearch> { FoodSearchScreen(it) }
                     entry<NavigationTarget.FoodEatenList> { FoodEatenListScreen(it) }
                     entry<NavigationTarget.FoodPreferenceList> { FoodPreferenceListScreen() }
+                    entry<NavigationTarget.Statistic> { StatisticScreen() }
+                    entry<NavigationTarget.ExportForm> { ExportFormScreen() }
+                    entry<NavigationTarget.ExportHistory> { ExportHistoryScreen() }
                     /*
-                    screen<NavigationTarget.Statistic>()
-                    screen<NavigationTarget.ExportForm>()
-                    screen<NavigationTarget.ExportHistory>()
-
                     screen<NavigationTarget.OverviewPreferenceList>()
                     screen<NavigationTarget.WriteBackupForm>()
                     screen<NavigationTarget.ReadBackupForm>()

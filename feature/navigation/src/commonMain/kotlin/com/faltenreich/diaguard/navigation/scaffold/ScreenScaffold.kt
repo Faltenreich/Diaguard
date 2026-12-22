@@ -31,11 +31,10 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 context(navigation: Navigation)
 fun ScreenScaffold(
+    topBar: @Composable (() -> Unit)?,
     modifier: Modifier = Modifier,
-    topBar: @Composable () -> Unit = {},
     bottomAppBarActions: @Composable RowScope.() -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
-    contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
     content: @Composable () -> Unit,
 ) {
     // FIXME: Does not animate
@@ -62,7 +61,7 @@ fun ScreenScaffold(
 
     Scaffold(
         modifier = modifier,
-        topBar = topBar,
+        topBar = topBar ?: {},
         bottomBar = {
             BottomAppBar(
                 actions = {
@@ -76,7 +75,7 @@ fun ScreenScaffold(
                 floatingActionButton = floatingActionButton,
             )
         },
-        contentWindowInsets = contentWindowInsets,
+        contentWindowInsets = if (topBar != null) ScaffoldDefaults.contentWindowInsets else WindowInsets(),
     ) { padding ->
         Box(modifier = Modifier.padding(padding)) {
             content()

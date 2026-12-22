@@ -1,9 +1,13 @@
 package com.faltenreich.diaguard.entry.form
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
+import com.faltenreich.diaguard.food.search.FoodSelectionEvent
+import com.faltenreich.diaguard.food.search.FoodSelectionViewModel
+import com.faltenreich.diaguard.injection.sharedViewModel
 import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.navigation.bar.ScreenTopAppBar
 import com.faltenreich.diaguard.navigation.scaffold.ScreenScaffold
@@ -34,9 +38,19 @@ fun EntryFormScreen(
                 key.foodId.takeIf { it >= 0 })
         },
     ),
+    foodSelectionViewModel: FoodSelectionViewModel = sharedViewModel<FoodSelectionViewModel>(),
 ) {
     val state = viewModel.collectState()
     val hasError = viewModel.collectState()?.hasError == true
+
+    LaunchedEffect(Unit) {
+        foodSelectionViewModel.collectEvents { event ->
+            when (event) {
+                is FoodSelectionEvent.Select ->
+                    viewModel.dispatchIntent(EntryFormIntent.AddFood(event.food))
+            }
+        }
+    }
 
     ScreenScaffold(
         modifier = modifier,

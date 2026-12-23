@@ -46,6 +46,7 @@ fun Log(
 
     var dayHeaderHeight by remember { mutableStateOf(0) }
 
+    // FIXME: Starts with wrong day and flickering
     LaunchedEffect(
         listState.firstVisibleItemScrollOffset,
         listState.layoutInfo.visibleItemsInfo,

@@ -96,6 +96,7 @@ fun MainView(
 
     CompositionLocalProvider(LocalSharedViewModelStoreOwner provides rememberViewModelStoreOwner()) {
         with(navigation) {
+            // TODO: Tone down transition, e.g. bars of same color fade into each other
             NavDisplay(
                 backStack = navigation,
                 modifier = modifier,

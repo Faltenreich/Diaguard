@@ -1,13 +1,14 @@
 package com.faltenreich.diaguard.export
 
 import app.cash.turbine.test
+import com.faltenreich.diaguard.data.export.ExportSettings
 import com.faltenreich.diaguard.data.export.ExportType
+import com.faltenreich.diaguard.data.export.PdfLayout
 import com.faltenreich.diaguard.data.measurement.category.MeasurementCategoryRepository
+import com.faltenreich.diaguard.data.measurement.property.MeasurementPropertyRepository
 import com.faltenreich.diaguard.datetime.factory.DateTimeFactory
 import com.faltenreich.diaguard.export.form.ExportFormIntent
-import com.faltenreich.diaguard.export.form.ExportFormState
 import com.faltenreich.diaguard.export.form.ExportFormViewModel
-import com.faltenreich.diaguard.data.export.PdfLayout
 import com.faltenreich.diaguard.startup.seed.ImportSeedUseCase
 import com.faltenreich.diaguard.startup.startupModule
 import com.faltenreich.diaguard.test.TestSuite
@@ -25,6 +26,7 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     private val importSeed: ImportSeedUseCase by inject()
     private val dateTimeFactory: DateTimeFactory by inject()
     private val categoryRepository: MeasurementCategoryRepository by inject()
+    private val propertyRepository: MeasurementPropertyRepository by inject()
 
     private val viewModel: ExportFormViewModel by inject()
 
@@ -39,7 +41,7 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
         viewModel.state.test {
             assertEquals(
                 expected = ExportType.PDF,
-                actual = awaitItem().type.selection,
+                actual = awaitItem().settings.exportType,
             )
         }
     }
@@ -49,8 +51,8 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
         viewModel.state.test {
             val today = dateTimeFactory.today()
             assertEquals(
-                expected = today .. today,
-                actual = awaitItem().date.dateRange,
+                expected = today..today,
+                actual = awaitItem().dateRange,
             )
         }
     }
@@ -60,7 +62,7 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
         viewModel.state.test {
             assertEquals(
                 expected = PdfLayout.TABLE,
-                actual = awaitItem().layout.selection,
+                actual = awaitItem().settings.pdfLayout,
             )
         }
     }
@@ -70,7 +72,7 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
         viewModel.state.test {
             assertEquals(
                 expected = true,
-                actual = awaitItem().date.includeCalendarWeek,
+                actual = awaitItem().settings.includeCalendarWeek,
             )
         }
     }
@@ -80,7 +82,7 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
         viewModel.state.test {
             assertEquals(
                 expected = true,
-                actual = awaitItem().date.includeDateOfExport,
+                actual = awaitItem().settings.includeDateOfExport,
             )
         }
     }
@@ -90,7 +92,7 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
         viewModel.state.test {
             assertEquals(
                 expected = true,
-                actual = awaitItem().layout.includePageNumber,
+                actual = awaitItem().settings.includePageNumber,
             )
         }
     }
@@ -100,7 +102,7 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
         viewModel.state.test {
             assertEquals(
                 expected = true,
-                actual = awaitItem().content.includeNotes,
+                actual = awaitItem().settings.includeNotes,
             )
         }
     }
@@ -110,7 +112,7 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
         viewModel.state.test {
             assertEquals(
                 expected = true,
-                actual = awaitItem().content.includeTags,
+                actual = awaitItem().settings.includeTags,
             )
         }
     }
@@ -120,7 +122,7 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
         viewModel.state.test {
             assertEquals(
                 expected = true,
-                actual = awaitItem().layout.includeDaysWithoutEntries,
+                actual = awaitItem().settings.includeDaysWithoutEntries,
             )
         }
     }
@@ -128,16 +130,23 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     @Test
     fun `launch with all categories enabled`() = runTest {
         val categories = categoryRepository.observeAll().first()
+        val properties = propertyRepository.observeAll().first()
         val exportCategories = categories.map { category ->
-            ExportFormState.Content.Category(
+            ExportSettings.Category(
                 category = category,
                 isExported = true,
+                properties = properties.filter { it.category == category }.map { property ->
+                    ExportSettings.Category.Property(
+                        property = property,
+                        isExported = true,
+                    )
+                },
             )
         }
         viewModel.state.test {
             assertContentEquals(
                 expected = exportCategories,
-                actual = awaitItem().content.categories,
+                actual = awaitItem().settings.categories,
             )
         }
     }
@@ -145,12 +154,13 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     @Test
     fun `update state when intending to select type`() = runTest {
         val type = ExportType.CSV
-        viewModel.handleIntent(ExportFormIntent.SelectType(type))
+        val settings = viewModel.state.first().settings
+        viewModel.handleIntent(ExportFormIntent.SetSettings(settings.copy(exportType = type)))
 
         viewModel.state.test {
             assertEquals(
                 expected = type,
-                actual = awaitItem().type.selection,
+                actual = awaitItem().settings.exportType,
             )
         }
     }
@@ -158,12 +168,13 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     @Test
     fun `update state when intending to select layout`() = runTest {
         val layout = PdfLayout.LOG
-        viewModel.handleIntent(ExportFormIntent.SelectLayout(layout))
+        val settings = viewModel.state.first().settings
+        viewModel.handleIntent(ExportFormIntent.SetSettings(settings.copy(pdfLayout = layout)))
 
         viewModel.state.test {
             assertEquals(
                 expected = layout,
-                actual = awaitItem().layout.selection,
+                actual = awaitItem().settings.pdfLayout,
             )
         }
     }
@@ -171,12 +182,13 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     @Test
     fun `update state when intending to set includeCalendarWeek`() = runTest {
         val includeCalendarWeek = false
-        viewModel.handleIntent(ExportFormIntent.SetIncludeCalendarWeek(includeCalendarWeek))
+        val settings = viewModel.state.first().settings
+        viewModel.handleIntent(ExportFormIntent.SetSettings(settings.copy(includeCalendarWeek = includeCalendarWeek)))
 
         viewModel.state.test {
             assertEquals(
                 expected = includeCalendarWeek,
-                actual = awaitItem().date.includeCalendarWeek,
+                actual = awaitItem().settings.includeCalendarWeek,
             )
         }
     }
@@ -184,12 +196,13 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     @Test
     fun `update state when intending to set includeDateOfExport`() = runTest {
         val includeDateOfExport = false
-        viewModel.handleIntent(ExportFormIntent.SetIncludeDateOfExport(includeDateOfExport))
+        val settings = viewModel.state.first().settings
+        viewModel.handleIntent(ExportFormIntent.SetSettings(settings.copy(includeDateOfExport = includeDateOfExport)))
 
         viewModel.state.test {
             assertEquals(
                 expected = includeDateOfExport,
-                actual = awaitItem().date.includeDateOfExport,
+                actual = awaitItem().settings.includeDateOfExport,
             )
         }
     }
@@ -197,12 +210,13 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     @Test
     fun `update state when intending to set includePageNumber`() = runTest {
         val includePageNumber = false
-        viewModel.handleIntent(ExportFormIntent.SetIncludePageNumber(includePageNumber))
+        val settings = viewModel.state.first().settings
+        viewModel.handleIntent(ExportFormIntent.SetSettings(settings.copy(includePageNumber = includePageNumber)))
 
         viewModel.state.test {
             assertEquals(
                 expected = includePageNumber,
-                actual = awaitItem().layout.includePageNumber,
+                actual = awaitItem().settings.includePageNumber,
             )
         }
     }
@@ -210,12 +224,13 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     @Test
     fun `update state when intending to set includeNotes`() = runTest {
         val includeNotes = false
-        viewModel.handleIntent(ExportFormIntent.SetIncludeNotes(includeNotes))
+        val settings = viewModel.state.first().settings
+        viewModel.handleIntent(ExportFormIntent.SetSettings(settings.copy(includeNotes = includeNotes)))
 
         viewModel.state.test {
             assertEquals(
                 expected = includeNotes,
-                actual = awaitItem().content.includeNotes,
+                actual = awaitItem().settings.includeNotes,
             )
         }
     }
@@ -223,12 +238,13 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     @Test
     fun `update state when intending to set includeTags`() = runTest {
         val includeTags = false
-        viewModel.handleIntent(ExportFormIntent.SetIncludeTags(includeTags))
+        val settings = viewModel.state.first().settings
+        viewModel.handleIntent(ExportFormIntent.SetSettings(settings.copy(includeTags = includeTags)))
 
         viewModel.state.test {
             assertEquals(
                 expected = includeTags,
-                actual = awaitItem().content.includeTags,
+                actual = awaitItem().settings.includeTags,
             )
         }
     }
@@ -236,12 +252,13 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     @Test
     fun `update state when intending to set includeDaysWithoutEntries`() = runTest {
         val includeDaysWithoutEntries = false
-        viewModel.handleIntent(ExportFormIntent.SetIncludeDaysWithoutEntries(includeDaysWithoutEntries))
+        val settings = viewModel.state.first().settings
+        viewModel.handleIntent(ExportFormIntent.SetSettings(settings.copy(includeDaysWithoutEntries = includeDaysWithoutEntries)))
 
         viewModel.state.test {
             assertEquals(
                 expected = includeDaysWithoutEntries,
-                actual = awaitItem().layout.includeDaysWithoutEntries,
+                actual = awaitItem().settings.includeDaysWithoutEntries,
             )
         }
     }
@@ -249,12 +266,12 @@ class ExportFormDialogDialogViewModelTest : TestSuite(exportModule() + startupMo
     @Test
     fun `update state when intending to set category exported`() = runTest {
         viewModel.state.test {
-            val before = awaitItem().content.categories
+            val before = awaitItem().settings.categories
             val change = before.first().copy(isExported = false)
 
             viewModel.dispatchIntent(ExportFormIntent.SetCategory(change))
 
-            val after = awaitItem().content.categories
+            val after = awaitItem().settings.categories
             assertTrue(before != after)
 
             val update = before.map { if (it.category == change.category) change else it }

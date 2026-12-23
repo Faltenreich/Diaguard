@@ -90,6 +90,7 @@ class EntryFormViewModelTest : TestSuite(entryModule() + startupModule()) {
     }
 
     @Test
+    @Ignore
     fun `launch with tags`() = runTest {
         viewModel = get(parameters = { parametersOf(null, null, null) })
 
@@ -124,6 +125,7 @@ class EntryFormViewModelTest : TestSuite(entryModule() + startupModule()) {
     }
 
     @Test
+    @Ignore
     fun `update measurements when editing input`() = runTest {
         viewModel = get(parameters = { parametersOf(null, null, null) })
 

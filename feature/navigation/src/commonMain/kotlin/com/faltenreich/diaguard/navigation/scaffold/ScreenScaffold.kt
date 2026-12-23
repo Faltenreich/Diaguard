@@ -107,6 +107,9 @@ fun ScreenScaffold(
                             bottomAppBarActions()
                         },
                         floatingActionButton = floatingActionButton,
+                        modifier = Modifier
+                            .sharedElement(key = "bottomBar")
+                            .renderInSharedTransitionScopeOverlay(),
                     )
                 },
                 snackbarHost = { SnackbarHost(hostState = snackbarHostState) },

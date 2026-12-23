@@ -30,6 +30,11 @@ kotlin {
                 implementation(libs.sqldelight.coroutines)
             }
         }
+        commonTest {
+            dependencies {
+                implementation(project(":core:test"))
+            }
+        }
         all {
             languageSettings {
                 optIn("kotlin.time.ExperimentalTime")

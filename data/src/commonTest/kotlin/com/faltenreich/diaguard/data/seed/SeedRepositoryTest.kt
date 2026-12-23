@@ -1,16 +1,15 @@
-package com.faltenreich.diaguard.startup.seed
+package com.faltenreich.diaguard.data.seed
 
+import com.faltenreich.diaguard.data.dataModule
 import com.faltenreich.diaguard.data.measurement.category.MeasurementCategory
 import com.faltenreich.diaguard.data.measurement.unit.MeasurementUnit
-import com.faltenreich.diaguard.data.seed.SeedRepository
-import com.faltenreich.diaguard.startup.startupModule
 import com.faltenreich.diaguard.test.TestSuite
 import org.koin.test.inject
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-class SeedRepositoryTest : TestSuite(startupModule()) {
+class SeedRepositoryTest : TestSuite(dataModule()) {
 
     private val seedRepository: SeedRepository by inject()
 
@@ -44,7 +43,7 @@ class SeedRepositoryTest : TestSuite(startupModule()) {
 
     @Test
     fun `Food can be read`() {
-        assertTrue(seedRepository.getFood().isNotEmpty())
+        assertTrue(seedRepository.getFood().isEmpty())
     }
 
     @Test

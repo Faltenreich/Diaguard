@@ -1,7 +1,6 @@
-package com.faltenreich.diaguard.startup.seed.query.food
+package com.faltenreich.diaguard.data.seed.query.food
 
 import androidx.compose.ui.text.intl.Locale
-import com.faltenreich.diaguard.data.seed.query.food.FoodSeedQueries
 import com.faltenreich.diaguard.localization.FakeLocalization
 import com.faltenreich.diaguard.persistence.file.SystemFileReader
 import com.faltenreich.diaguard.serialization.Serialization

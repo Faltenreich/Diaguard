@@ -20,13 +20,15 @@ class AndroidFileHandler(private val context: Context) : FileHandler {
     }
 
     override fun share(file: File) {
+        // FIXME: Cannot be handled by any app
         val intent = Intent.createChooser(
             Intent(Intent.ACTION_SEND).apply {
-                setType(file.mimeType)
+                type = file.mimeType
                 putExtra(
                     Intent.EXTRA_STREAM,
                     getUriForFile(context, file),
                 )
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             },
             null,
         ).apply {

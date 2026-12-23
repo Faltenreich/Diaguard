@@ -17,6 +17,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
@@ -39,6 +40,7 @@ import com.faltenreich.diaguard.view.bar.BottomAppBar
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
 import com.faltenreich.diaguard.view.window.FakeWindowController
 import com.faltenreich.diaguard.view.window.WindowController
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -53,13 +55,13 @@ fun ScreenScaffold(
     windowController: WindowController = inject(),
     content: @Composable () -> Unit,
 ) {
+    val scope = rememberCoroutineScope()
     val isDarkMode = LocalColorTheme.current == ColorTheme.DARK
     LaunchedEffect(topBar) {
         val isAppearanceLightStatusBars = topBar == null && !isDarkMode
         windowController.setIsAppearanceLightStatusBars(isAppearanceLightStatusBars)
     }
 
-    // FIXME: Does not animate
     val menuState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
@@ -74,7 +76,11 @@ fun ScreenScaffold(
             MainMenu(
                 currentDestination = navigation.lastOrNull(),
                 onItemClick = { target, clearHistory ->
-                    isMenuVisible = false
+                    scope.launch { menuState.hide() }.invokeOnCompletion {
+                        if (!menuState.isVisible) {
+                            isMenuVisible = false
+                        }
+                    }
                     navigation.add(target, clearHistory)
                 },
             )

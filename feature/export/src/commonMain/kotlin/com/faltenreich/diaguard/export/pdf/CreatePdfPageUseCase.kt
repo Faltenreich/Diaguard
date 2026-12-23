@@ -69,10 +69,10 @@ internal class CreatePdfPageUseCase(
         }
 
         val page = PdfPage(document, size, viewport)
-        header?.let { (header, position) ->
+        header?.let { [header, position] ->
             header.drawOn(page, position)
         }
-        footer?.let { (footer, position) ->
+        footer?.let { [footer, position] ->
             footer.drawOn(page, position)
         }
 

@@ -26,7 +26,7 @@ class GetTimelineTimeStateUseCase(
         val xMin = 0
         val xMax = DateTimeConstants.HOURS_PER_DAY
         val xStep = STEP
-        val xRange = xMin .. xMax
+        val xRange = xMin..xMax
         val xAxis = xRange step xStep
         val xAxisLabelCount = xRange.last / xAxis.step
 
@@ -39,8 +39,8 @@ class GetTimelineTimeStateUseCase(
             val xOfFirstHour = xOffset % widthPerHour
             val xOfLastHour = xOfFirstHour + (xAxisLabelCount * widthPerHour)
             // Paint one additional hour per side to support cut-off labels
-            val (xStart, xEnd) = xOfFirstHour - widthPerHour to xOfLastHour + widthPerHour
-            val xOfHours = xStart .. xEnd step widthPerHour
+            val [xStart, xEnd] = xOfFirstHour - widthPerHour to xOfLastHour + widthPerHour
+            val xOfHours = xStart..xEnd step widthPerHour
 
             xOfHours.map { xOfLabel ->
                 val xAbsolute = -(xOffset - xOfLabel)

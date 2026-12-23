@@ -37,10 +37,6 @@ internal class TagSqlDelightDao(
         return queries.getAll(mapper::map).asFlow().mapToList(dispatcher)
     }
 
-    override fun observeByQuery(query: String): Flow<List<Tag.Local>> {
-        return queries.getByQuery(query, mapper::map).asFlow().mapToList(dispatcher)
-    }
-
     override fun getByName(name: String): Tag.Local? {
         return queries.getByName(name, mapper::map).executeAsOneOrNull()
     }

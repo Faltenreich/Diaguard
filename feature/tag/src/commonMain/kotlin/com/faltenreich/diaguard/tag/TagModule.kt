@@ -30,5 +30,5 @@ fun tagModule() = module {
     factoryOf(::DeleteTagUseCase)
 
     viewModelOf(::TagListViewModel)
-    viewModel { (tagId: Long) -> TagDetailViewModel(tagId = tagId) }
+    viewModel { [tagId: Long] -> TagDetailViewModel(tagId = tagId) }
 }

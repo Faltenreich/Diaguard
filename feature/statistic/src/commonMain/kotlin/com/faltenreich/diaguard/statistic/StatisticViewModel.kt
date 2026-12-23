@@ -44,7 +44,7 @@ class StatisticViewModel(
     private val dateRangeType = MutableStateFlow(StatisticDateRangeType.WEEK)
     private val dateRange = MutableStateFlow(
         getToday().let { date ->
-            dateTimeFactory.dateAtStartOf(date, DateUnit.WEEK) ..
+            dateTimeFactory.dateAtStartOf(date, DateUnit.WEEK)..
                 dateTimeFactory.dateAtEndOf(date, DateUnit.WEEK)
         }
     )
@@ -60,7 +60,7 @@ class StatisticViewModel(
         property,
     ) { _, dateRange, category, property ->
         Triple(dateRange, category, property)
-    }.flatMapLatest { (dateRange, category, property) ->
+    }.flatMapLatest { [dateRange, category, property] ->
         val dateRangeState = StatisticDateRangeState(
             type = dateRangeType.value,
             dateRange = dateRange,
@@ -70,15 +70,18 @@ class StatisticViewModel(
                     val week = dateTimeFormatter.formatWeek(dateRange.start)
                     "$label $week"
                 }
+
                 StatisticDateRangeType.MONTH -> dateTimeFormatter.formatMonth(
                     month = dateRange.start.month,
                     abbreviated = false,
                 )
+
                 StatisticDateRangeType.QUARTER -> {
                     val label = localization.getString(Res.string.quarter)
                     val quarter = dateTimeFormatter.formatQuarter(dateRange.start)
                     "$label $quarter"
                 }
+
                 StatisticDateRangeType.YEAR -> dateTimeFormatter.formatYear(dateRange.start)
             },
             subtitle = dateTimeFormatter.formatDateRange(dateRange),
@@ -131,6 +134,7 @@ class StatisticViewModel(
                         properties.update { emptyList() }
                         property.update { null }
                     }
+
                     else -> {
                         getProperties(category).collectLatest { properties ->
                             this@StatisticViewModel.properties.update { properties }
@@ -173,13 +177,21 @@ class StatisticViewModel(
             val start = when (dateRangeType.value) {
                 StatisticDateRangeType.WEEK -> dateTimeFactory.dateAtStartOf(date, DateUnit.WEEK)
                 StatisticDateRangeType.MONTH -> dateTimeFactory.dateAtStartOf(date, DateUnit.MONTH)
-                StatisticDateRangeType.QUARTER -> dateTimeFactory.dateAtStartOf(date, DateUnit.QUARTER)
+                StatisticDateRangeType.QUARTER -> dateTimeFactory.dateAtStartOf(
+                    date,
+                    DateUnit.QUARTER
+                )
+
                 StatisticDateRangeType.YEAR -> dateTimeFactory.dateAtStartOf(date, DateUnit.YEAR)
             }
             val end = when (dateRangeType.value) {
                 StatisticDateRangeType.WEEK -> dateTimeFactory.dateAtEndOf(date, DateUnit.WEEK)
                 StatisticDateRangeType.MONTH -> dateTimeFactory.dateAtEndOf(date, DateUnit.MONTH)
-                StatisticDateRangeType.QUARTER -> dateTimeFactory.dateAtEndOf(date, DateUnit.QUARTER)
+                StatisticDateRangeType.QUARTER -> dateTimeFactory.dateAtEndOf(
+                    date,
+                    DateUnit.QUARTER
+                )
+
                 StatisticDateRangeType.YEAR -> dateTimeFactory.dateAtEndOf(date, DateUnit.YEAR)
             }
             dateRange.copy(start = start, endInclusive = end)

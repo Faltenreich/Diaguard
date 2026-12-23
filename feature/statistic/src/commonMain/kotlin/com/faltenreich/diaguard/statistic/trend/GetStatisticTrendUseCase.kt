@@ -66,7 +66,7 @@ class GetStatisticTrendUseCase(
                 getAverageValue(property, intervalDateRange).map { intervalDateRange to it }
             }
         ) { averagesByInterval ->
-            averagesByInterval.map { (intervalDateRange, average) ->
+            averagesByInterval.map { [intervalDateRange, average] ->
                 StatisticTrendState.Interval(
                     dateRange = intervalDateRange,
                     label = getLabel(intervalDateRange, dateRangeType),
@@ -83,7 +83,8 @@ class GetStatisticTrendUseCase(
                 )
             }
         }.map { days ->
-            val targetValue = property.range.target ?: MeasurementValueRange.BLOOD_SUGAR_TARGET_DEFAULT
+            val targetValue =
+                property.range.target ?: MeasurementValueRange.BLOOD_SUGAR_TARGET_DEFAULT
             val maximumValue = days.mapNotNull { it.average?.value }.maxOrNull()
             val maximumValueDefault = targetValue * 2
             StatisticTrendState(
@@ -114,13 +115,16 @@ class GetStatisticTrendUseCase(
                 date = dateRange.start,
                 abbreviated = true,
             )
+
             StatisticDateRangeType.MONTH -> dateTimeFormatter.formatWeek(
                 date = dateRange.start,
             )
+
             StatisticDateRangeType.QUARTER -> dateTimeFormatter.formatMonth(
                 month = dateRange.start.month,
                 abbreviated = false,
             )
+
             StatisticDateRangeType.YEAR -> dateTimeFormatter.formatMonth(
                 month = dateRange.start.month,
                 abbreviated = true,

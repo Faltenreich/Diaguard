@@ -45,10 +45,6 @@ class TagRepository internal constructor(
         return dao.observeAll()
     }
 
-    fun observeByQuery(query: String): Flow<List<Tag.Local>> {
-        return dao.observeByQuery(query)
-    }
-
     fun getByName(name: String): Tag.Local? {
         return dao.getByName(name)
     }

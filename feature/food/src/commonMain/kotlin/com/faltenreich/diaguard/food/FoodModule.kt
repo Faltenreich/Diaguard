@@ -35,8 +35,8 @@ fun foodModule() = module {
     factoryOf(::SearchFoodUseCase)
     factoryOf(::GetFoodEatenForFoodUseCase)
 
-    viewModel { (mode: FoodSearchMode) -> FoodSearchViewModel(mode) }
+    viewModel { [mode: FoodSearchMode] -> FoodSearchViewModel(mode) }
     viewModelOf(::FoodSelectionViewModel)
-    viewModel { (foodId: Long?) -> FoodFormViewModel(foodId) }
-    viewModel { (foodId: Long) -> FoodEatenListViewModel(foodId) }
+    viewModel { [foodId: Long?] -> FoodFormViewModel(foodId) }
+    viewModel { [foodId: Long] -> FoodEatenListViewModel(foodId) }
 }

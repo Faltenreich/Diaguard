@@ -11,10 +11,7 @@ class GetTagSuggestionsUseCase {
     ): List<Tag> {
         return tags
             .filterNot { tag -> selection.any { it.name == tag.name } }
-            .filter { tag ->
-                if (query.isNotBlank()) tag.name.contains(query)
-                else true
-            }
+            .filter { tag -> query.isBlank() || tag.name.contains(query) }
             .take(LIMIT)
     }
 

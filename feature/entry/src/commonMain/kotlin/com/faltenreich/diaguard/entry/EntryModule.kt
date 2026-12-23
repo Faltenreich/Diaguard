@@ -72,8 +72,8 @@ fun entryModule() = module {
     factoryOf(::DeleteEntryUseCase)
     factoryOf(::SearchEntriesUseCase)
 
-    viewModel { (entryId: Long?, dateTimeIsoString: String?, foodId: Long?) ->
+    viewModel { [entryId: Long?, dateTimeIsoString: String?, foodId: Long?] ->
         EntryFormViewModel(entryId, dateTimeIsoString, foodId)
     }
-    viewModel { (query: String) -> EntrySearchViewModel(query) }
+    viewModel { [query: String] -> EntrySearchViewModel(query) }
 }

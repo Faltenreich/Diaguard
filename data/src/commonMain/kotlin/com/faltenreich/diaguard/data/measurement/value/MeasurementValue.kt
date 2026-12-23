@@ -5,7 +5,6 @@ import com.faltenreich.diaguard.data.DatabaseEntity
 import com.faltenreich.diaguard.data.DatabaseKey
 import com.faltenreich.diaguard.data.entry.Entry
 import com.faltenreich.diaguard.data.measurement.property.MeasurementProperty
-import com.faltenreich.diaguard.data.measurement.unit.MeasurementUnit
 import com.faltenreich.diaguard.datetime.DateTime
 
 /**
@@ -63,7 +62,7 @@ sealed interface MeasurementValue {
     data class Localized(
         /**
          * [MeasurementValue.value] to display to user,
-         * converted via [MeasurementUnit.factor] of [MeasurementProperty.Local.unit],
+         * converted via [MeasurementProperty.Local.valueFactor] of [MeasurementProperty.Local.unit],
          * formatted according to current [Locale]
          */
         val value: String,

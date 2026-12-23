@@ -47,21 +47,22 @@ class GetTimelineChartStateUseCase(private val mapValue: MeasurementValueMapper)
             val widthPerDay = dimensions.chart.size.width
             val widthPerHour = widthPerDay / stepCount
             val widthPerMinute = widthPerHour / DateTimeConstants.MINUTES_PER_HOUR
-            val offsetInMinutes = time.initialDateTime.until(dateTime, TimeUnit.MINUTE).inWholeMinutes
+            val offsetInMinutes =
+                time.initialDateTime.until(dateTime, TimeUnit.MINUTE).inWholeMinutes
             val offsetOfDateTime = (offsetInMinutes / xAxisStep) * widthPerMinute
             value to dimensions.chart.topLeft.x + dimensions.scroll + offsetOfDateTime
         }
 
         val valueMin = Y_AXIS_MIN
         val valueMax = valuesWithXCoordinate
-            .partition { (_, x) -> x in rectangle.left .. rectangle.right }
-            .let { (visible, invisible) ->
+            .partition { [_, x] -> x in rectangle.left..rectangle.right }
+            .let { [visible, invisible] ->
                 // Scroll either to maximum value in viewport, nearest neighbour or Y_AXIS_MAX_MIN
-                val valueMaxValueVisible = visible.maxOfOrNull { (value, _) -> value.value } ?: 0.0
+                val valueMaxValueVisible = visible.maxOfOrNull { [value, _] -> value.value } ?: 0.0
                 val valueNearestValueInvisible = listOfNotNull(
-                    invisible.filter { (_, x) -> x < rectangle.left }.maxByOrNull { (_, x) -> x },
-                    invisible.filter { (_, x) -> x > rectangle.right }.minByOrNull { (_, x) -> x },
-                ).maxByOrNull { (value, _) -> value.value }?.let { (value, x) ->
+                    invisible.filter { [_, x] -> x < rectangle.left }.maxByOrNull { [_, x] -> x },
+                    invisible.filter { [_, x] -> x > rectangle.right }.minByOrNull { [_, x] -> x },
+                ).maxByOrNull { [value, _] -> value.value }?.let { [value, x] ->
                     // Transition to nearest neighbour via its distance to viewport
                     val valueMaxDistance =
                         if (x < rectangle.left) rectangle.left - x
@@ -73,7 +74,7 @@ class GetTimelineChartStateUseCase(private val mapValue: MeasurementValueMapper)
             }
         val valueStep = Y_AXIS_VALUE_STEP
         val valueMaxPadded = ceil((valueMax + valueStep) / valueStep) * valueStep
-        val valueAxis = valueMin.toInt() .. valueMaxPadded.toInt() step valueStep.toInt()
+        val valueAxis = valueMin.toInt()..valueMaxPadded.toInt() step valueStep.toInt()
 
         val heightPerSection = (rectangle.size.height / (valueAxis.last() / valueStep)).toInt()
         val labels = valueAxis
@@ -95,8 +96,9 @@ class GetTimelineChartStateUseCase(private val mapValue: MeasurementValueMapper)
                 )
             }
 
-        val items = valuesWithXCoordinate.map { (value, x) ->
-            val percentage = (value.value - valueAxis.first()) / (valueAxis.last() - valueAxis.first())
+        val items = valuesWithXCoordinate.map { [value, x] ->
+            val percentage =
+                (value.value - valueAxis.first()) / (valueAxis.last() - valueAxis.first())
             val y = dimensions.chart.topLeft.y +
                 dimensions.chart.size.height -
                 (percentage.toFloat() * dimensions.chart.size.height)
@@ -111,13 +113,33 @@ class GetTimelineChartStateUseCase(private val mapValue: MeasurementValueMapper)
         val valueHigh = property.range.high?.takeIf { property.range.isHighlighted }
         valueHigh?.let {
             val yHighFraction = (valueHigh - valueMin).toFloat() / (valueMax - valueMin).toFloat()
-            colorStops.add(TimelineChartState.ColorStop(1 - yHighFraction, TimelineChartState.ColorStop.Type.HIGH))
-            colorStops.add(TimelineChartState.ColorStop(1 - yHighFraction, TimelineChartState.ColorStop.Type.NORMAL))
+            colorStops.add(
+                TimelineChartState.ColorStop(
+                    1 - yHighFraction,
+                    TimelineChartState.ColorStop.Type.HIGH
+                )
+            )
+            colorStops.add(
+                TimelineChartState.ColorStop(
+                    1 - yHighFraction,
+                    TimelineChartState.ColorStop.Type.NORMAL
+                )
+            )
         }
         valueLow?.let {
             val yLowFraction = (valueLow - valueMin).toFloat() / (valueMax - valueMin).toFloat()
-            colorStops.add(TimelineChartState.ColorStop(1 - yLowFraction, TimelineChartState.ColorStop.Type.NORMAL))
-            colorStops.add(TimelineChartState.ColorStop(1 - yLowFraction, TimelineChartState.ColorStop.Type.LOW))
+            colorStops.add(
+                TimelineChartState.ColorStop(
+                    1 - yLowFraction,
+                    TimelineChartState.ColorStop.Type.NORMAL
+                )
+            )
+            colorStops.add(
+                TimelineChartState.ColorStop(
+                    1 - yLowFraction,
+                    TimelineChartState.ColorStop.Type.LOW
+                )
+            )
         }
         if (colorStops.isEmpty()) {
             colorStops.add(TimelineChartState.ColorStop(0f, TimelineChartState.ColorStop.Type.NONE))

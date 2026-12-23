@@ -144,7 +144,7 @@ class FoodRepository internal constructor(
                 }
             }
             // FIXME: Compensate delta of response from FoodApi
-            return dao.observeByQuery(query, showCommonFood, showCustomFood, showBrandedFood, page)
+            dao.observeByQuery(query, showCommonFood, showCustomFood, showBrandedFood, page)
         }
     }
 

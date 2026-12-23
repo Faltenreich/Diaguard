@@ -40,7 +40,7 @@ class TapTimelineCanvasUseCase(private val mapEntryListItemState: MapEntryListIt
                         ?: return@mapNotNull null
                     property to intersection
                 }
-                .maxByOrNull { (_, intersection) -> intersection }
+                .maxByOrNull { [_, intersection] -> intersection }
                 ?.first
 
             when (property) {
@@ -52,13 +52,14 @@ class TapTimelineCanvasUseCase(private val mapEntryListItemState: MapEntryListIt
                                 ?: return@mapNotNull null
                             value to intersection
                         }
-                        .maxByOrNull { (_, intersection) -> intersection }
+                        .maxByOrNull { [_, intersection] -> intersection }
                         ?.first
                     when (value) {
                         null -> TapTimelineCanvasResult.None
                         else -> TapTimelineCanvasResult.Table(value.values.map { it.toEntryListItemState() })
                     }
                 }
+
                 else -> TapTimelineCanvasResult.Icon(property.property)
             }
 

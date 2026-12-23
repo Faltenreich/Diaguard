@@ -9,6 +9,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlin.coroutines.suspendCoroutine
@@ -26,7 +27,7 @@ class AndroidPermissionManager : PermissionManager {
         this.activityResultLauncher = activity.registerForActivityResult(
             ActivityResultContracts.RequestMultiplePermissions(),
         ) { permissions ->
-            val result = permissions.mapNotNull { (code, isGranted) ->
+            val result = permissions.mapNotNull { [code, isGranted] ->
                 Permission.fromCode(code)?.let { permission ->
                     if (isGranted) PermissionResult.Granted
                     else {
@@ -62,7 +63,7 @@ class AndroidPermissionManager : PermissionManager {
     override suspend fun requestPermission(permission: Permission): PermissionResult {
         val code = permission.code ?: return PermissionResult.Granted
         return mutex.withLock {
-            suspendCoroutine { continuation ->
+            suspendCancellableCoroutine { continuation ->
                 callback = { result ->
                     callback = null
                     continuation.resumeWith(Result.success(result))

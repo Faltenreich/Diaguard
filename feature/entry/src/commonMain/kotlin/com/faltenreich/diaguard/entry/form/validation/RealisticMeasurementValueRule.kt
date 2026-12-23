@@ -17,10 +17,10 @@ class RealisticMeasurementValueRule(
     override fun check(input: MeasurementPropertyInputState): ValidationResult<MeasurementPropertyInputState> {
         val property = input.property
         val value = mapValue(input.input, property)
-        val (minimumValue, maximumValue) = input.property.range.minimum to input.property.range.maximum
+        val [minimumValue, maximumValue] = input.property.range.minimum to input.property.range.maximum
         return when (value) {
             null -> ValidationResult.Success(input)
-            in minimumValue ..< maximumValue -> ValidationResult.Success(input)
+            in minimumValue..<maximumValue -> ValidationResult.Success(input)
             else -> ValidationResult.Failure(
                 data = input,
                 error = localization.getString(

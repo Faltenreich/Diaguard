@@ -75,7 +75,7 @@ class GetTimelineTableStateUseCase(
                         val valuesForMeasurements = values
                             .filter { it.property == property }
                             .groupBy { it.entry.dateTime.normalized(time) }
-                            .map { (dateTime, values) ->
+                            .map { [dateTime, values] ->
                                 val sum = values.sumOf { it.value }
                                 val value = when (property.aggregationStyle) {
                                     MeasurementAggregationStyle.CUMULATIVE -> sum
@@ -91,7 +91,7 @@ class GetTimelineTableStateUseCase(
                         val valuesForFoodEaten = foodEaten
                             .takeIf { property.key == DatabaseKey.MeasurementProperty.MEAL }
                             ?.groupBy { it.entry.dateTime.normalized(time) }
-                            ?.map { (dateTime, foodEaten) ->
+                            ?.map { [dateTime, foodEaten] ->
                                 val carbohydrates = foodEaten.sumOf(FoodEaten::carbohydrates)
                                 IntermediateValue(
                                     dateTime = dateTime,
@@ -103,7 +103,7 @@ class GetTimelineTableStateUseCase(
 
                         val valuesMerged = (valuesForMeasurements + valuesForFoodEaten)
                             .groupBy { it.dateTime }
-                            .map { (dateTime, values) ->
+                            .map { [dateTime, values] ->
                                 val sum = values.sumOf { it.value }
                                 val value = when (property.aggregationStyle) {
                                     MeasurementAggregationStyle.CUMULATIVE -> sum

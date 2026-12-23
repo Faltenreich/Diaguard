@@ -15,7 +15,7 @@ internal class SharedPreferences(context: Context) : KeyValueStore {
         return defaultSharedPreferences.all.isNotEmpty()
     }
 
-    override fun <T: Any> read(kClass: KClass<T>, key: String): Flow<T?> {
+    override fun <T : Any> read(kClass: KClass<T>, key: String): Flow<T?> {
         val value = when (kClass) {
             Boolean::class -> defaultSharedPreferences.getBoolean(key, false)
             Int::class -> defaultSharedPreferences.getInt(key, -1).takeIf { it >= 0 }
@@ -28,7 +28,7 @@ internal class SharedPreferences(context: Context) : KeyValueStore {
         return flowOf(value as? T)
     }
 
-    override suspend fun <T: Any> write(kClass: KClass<T>, key: String, value: T) {
+    override suspend fun <T : Any> write(kClass: KClass<T>, key: String, value: T) {
         defaultSharedPreferences.edit(commit = true) {
             when (kClass::class) {
                 Boolean::class -> putBoolean(key, value as Boolean)
@@ -36,7 +36,7 @@ internal class SharedPreferences(context: Context) : KeyValueStore {
                 Long::class -> putLong(key, value as Long)
                 Float::class -> putFloat(key, value as Float)
                 String::class -> putString(key, value as String)
-                else -> IllegalArgumentException("Unsupported type: ${kClass.simpleName}")
+                else -> throw IllegalArgumentException("Unsupported type: ${kClass.simpleName}")
             }
         }
     }

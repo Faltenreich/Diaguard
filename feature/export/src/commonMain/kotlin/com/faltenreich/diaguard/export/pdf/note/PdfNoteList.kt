@@ -8,7 +8,7 @@ import com.faltenreich.diaguard.persistence.pdf.PdfSize
 
 internal class PdfNoteList(
     private val timeWidth: Float,
-    private val contentWidth: Float,
+    contentWidth: Float,
     private val rows: List<Row>,
 ) : PdfDrawable {
 

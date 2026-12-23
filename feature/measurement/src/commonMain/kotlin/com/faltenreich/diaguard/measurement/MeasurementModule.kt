@@ -54,8 +54,8 @@ fun measurementModule() = module {
     factoryOf(::StoreMeasurementUnitUseCase)
 
     viewModelOf(::MeasurementCategoryListViewModel)
-    viewModel { (categoryId: Long) -> MeasurementCategoryFormViewModel(categoryId) }
-    viewModel { (categoryId: Long, propertyId: Long?) -> MeasurementPropertyFormViewModel(categoryId, propertyId) }
-    viewModel { (mode: MeasurementUnitListMode) -> MeasurementUnitListViewModel(mode) }
+    viewModel { [categoryId: Long] -> MeasurementCategoryFormViewModel(categoryId) }
+    viewModel { [categoryId: Long, propertyId: Long?] -> MeasurementPropertyFormViewModel(categoryId, propertyId) }
+    viewModel { [mode: MeasurementUnitListMode] -> MeasurementUnitListViewModel(mode) }
     viewModelOf(::MeasurementUnitSelectionViewModel)
 }

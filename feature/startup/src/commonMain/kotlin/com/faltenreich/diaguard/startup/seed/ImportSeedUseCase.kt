@@ -47,7 +47,7 @@ class ImportSeedUseCase(
                     .firstOrNull(MeasurementUnitSuggestion.Seed::isDefault)
                     ?: error("Property contains no units: $property ")
                 val propertyUnit = unitsBySeed
-                    .firstOrNull { (seed, _) -> seed.key == propertyUnitSuggestion.unit }?.second
+                    .firstOrNull { [seed, _] -> seed.key == propertyUnitSuggestion.unit }?.second
                     ?: error("Property contains unknown unit: $property")
 
                 property.category = propertyCategory
@@ -59,7 +59,7 @@ class ImportSeedUseCase(
 
                 property.unitSuggestions.forEach { unitSuggestion ->
                     val unit = unitsBySeed
-                        .firstOrNull { (seed, _) -> seed.key == unitSuggestion.unit }?.second
+                        .firstOrNull { [seed, _] -> seed.key == unitSuggestion.unit }?.second
                         ?: error("Unit suggestion contains unknown unit: $property")
                     unitSuggestionRepository.create(
                         unitSuggestion = unitSuggestion,

@@ -26,7 +26,7 @@ fun DropdownTextMenu(
         ),
         modifier = modifier,
     ) {
-        items.forEach { (label, onClick) ->
+        items.forEach { [label, onClick] ->
             DropdownMenuItem(
                 text = { Text(label) },
                 onClick = {

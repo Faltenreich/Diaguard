@@ -17,8 +17,6 @@ internal interface TagDao {
 
     fun observeAll(): Flow<List<Tag.Local>>
 
-    fun observeByQuery(query: String): Flow<List<Tag.Local>>
-
     fun getByName(name: String): Tag.Local?
 
     fun update(

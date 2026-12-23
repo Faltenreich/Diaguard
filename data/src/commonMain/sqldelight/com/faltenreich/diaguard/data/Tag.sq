@@ -18,9 +18,6 @@ SELECT * FROM Tag WHERE id = ?;
 getAll:
 SELECT * FROM Tag ORDER BY name COLLATE NOCASE ASC;
 
-getByQuery:
-SELECT * FROM Tag WHERE name LIKE ('%' || :query || '%');
-
 getByName:
 SELECT * FROM Tag WHERE name = ? LIMIT 1;
 

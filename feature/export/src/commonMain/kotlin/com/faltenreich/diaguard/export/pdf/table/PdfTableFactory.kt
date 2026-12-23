@@ -43,7 +43,7 @@ internal class PdfTableFactory(
                         PdfTableCategories.Category(
                             properties = category.properties
                                 .filter { it.isExported }
-                                .map { (property, _) ->
+                                .map { [property, _] ->
                                     val categoryName = property.category.name
                                     val labelText = listOfNotNull(
                                         categoryName,

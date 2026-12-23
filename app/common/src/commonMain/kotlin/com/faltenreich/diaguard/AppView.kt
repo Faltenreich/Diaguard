@@ -25,6 +25,7 @@ fun AppView(
     val state = viewModel.collectState() ?: return
     val colorTheme = state.colorScheme.asTheme()
 
+    // TODO: Move logic into MainView(Model)
     AppTheme(isDarkColorScheme = colorTheme == ColorTheme.DARK) {
         CompositionLocalProvider(LocalColorTheme provides colorTheme) {
             Surface(modifier = modifier.fillMaxSize().keyboardPadding()) {

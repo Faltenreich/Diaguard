@@ -1,5 +1,6 @@
 package com.faltenreich.diaguard.main
 
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -62,6 +63,7 @@ import com.faltenreich.diaguard.system.notification.Shortcut
 import com.faltenreich.diaguard.tag.detail.TagDetailScreen
 import com.faltenreich.diaguard.tag.list.TagListScreen
 import com.faltenreich.diaguard.timeline.TimelineScreen
+import com.faltenreich.diaguard.view.animation.LocalSharedTransitionScope
 
 @Composable
 fun MainView(
@@ -94,46 +96,50 @@ fun MainView(
         }
     }
 
-    CompositionLocalProvider(LocalSharedViewModelStoreOwner provides rememberViewModelStoreOwner()) {
-        with(navigation) {
-            // TODO: Tone down transition, e.g. bars of same color fade into each other
-            NavDisplay(
-                backStack = navigation,
-                modifier = modifier,
-                entryDecorators = listOf(
-                    rememberSaveableStateHolderNavEntryDecorator(),
-                    rememberViewModelStoreNavEntryDecorator(),
-                ),
-                entryProvider = entryProvider {
-                    entry<Dashboard> { DashboardScreen() }
-                    entry<Timeline> { TimelineScreen() }
-                    entry<Log> { LogScreen() }
+    SharedTransitionLayout {
+        CompositionLocalProvider(LocalSharedTransitionScope provides this) {
+            CompositionLocalProvider(LocalSharedViewModelStoreOwner provides rememberViewModelStoreOwner()) {
+                with(navigation) {
+                    // TODO: Tone down transition, e.g. bars of same color fade into each other
+                    NavDisplay(
+                        backStack = navigation,
+                        modifier = modifier,
+                        entryDecorators = listOf(
+                            rememberSaveableStateHolderNavEntryDecorator(),
+                            rememberViewModelStoreNavEntryDecorator(),
+                        ),
+                        entryProvider = entryProvider {
+                            entry<Dashboard> { DashboardScreen() }
+                            entry<Timeline> { TimelineScreen() }
+                            entry<Log> { LogScreen() }
 
-                    entry<EntryForm> { EntryFormScreen(it) }
-                    entry<EntrySearch> { EntrySearchScreen(it) }
+                            entry<EntryForm> { EntryFormScreen(it) }
+                            entry<EntrySearch> { EntrySearchScreen(it) }
 
-                    entry<FoodForm> { FoodFormScreen(it) }
-                    entry<FoodSearch> { FoodSearchScreen(it) }
-                    entry<FoodEatenList> { FoodEatenListScreen(it) }
-                    entry<FoodPreferenceList> { FoodPreferenceListScreen() }
+                            entry<FoodForm> { FoodFormScreen(it) }
+                            entry<FoodSearch> { FoodSearchScreen(it) }
+                            entry<FoodEatenList> { FoodEatenListScreen(it) }
+                            entry<FoodPreferenceList> { FoodPreferenceListScreen() }
 
-                    entry<Statistic> { StatisticScreen() }
+                            entry<Statistic> { StatisticScreen() }
 
-                    entry<ExportForm> { ExportFormScreen() }
-                    entry<ExportHistory> { ExportHistoryScreen() }
+                            entry<ExportForm> { ExportFormScreen() }
+                            entry<ExportHistory> { ExportHistoryScreen() }
 
-                    entry<OverviewPreferenceList> { OverviewPreferenceListScreen() }
-                    entry<WriteBackupForm> { WriteBackupFormScreen() }
-                    entry<ReadBackupForm> { ReadBackupFormScreen() }
-                    entry<MeasurementCategoryList> { MeasurementCategoryListScreen() }
-                    entry<MeasurementCategoryForm> { MeasurementCategoryFormScreen(it) }
-                    entry<MeasurementPropertyForm> { MeasurementPropertyFormScreen(it) }
-                    entry<MeasurementUnitList> { MeasurementUnitListScreen(it) }
-                    entry<TagList> { TagListScreen() }
-                    entry<TagDetail> { TagDetailScreen(it) }
-                    entry<LicenseList> { LicenseListScreen() }
+                            entry<OverviewPreferenceList> { OverviewPreferenceListScreen() }
+                            entry<WriteBackupForm> { WriteBackupFormScreen() }
+                            entry<ReadBackupForm> { ReadBackupFormScreen() }
+                            entry<MeasurementCategoryList> { MeasurementCategoryListScreen() }
+                            entry<MeasurementCategoryForm> { MeasurementCategoryFormScreen(it) }
+                            entry<MeasurementPropertyForm> { MeasurementPropertyFormScreen(it) }
+                            entry<MeasurementUnitList> { MeasurementUnitListScreen(it) }
+                            entry<TagList> { TagListScreen() }
+                            entry<TagDetail> { TagDetailScreen(it) }
+                            entry<LicenseList> { LicenseListScreen() }
+                        }
+                    )
                 }
-            )
+            }
         }
     }
 }

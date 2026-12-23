@@ -12,6 +12,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.faltenreich.diaguard.data.navigation.Navigation
 import com.faltenreich.diaguard.data.preference.color.ColorTheme
 import com.faltenreich.diaguard.data.preference.color.LocalColorTheme
@@ -30,6 +32,9 @@ import com.faltenreich.diaguard.navigation.menu.MainMenu
 import com.faltenreich.diaguard.resource.Res
 import com.faltenreich.diaguard.resource.ic_menu
 import com.faltenreich.diaguard.resource.menu_open
+import com.faltenreich.diaguard.view.animation.LocalAnimatedVisibilityScope
+import com.faltenreich.diaguard.view.animation.LocalSharedTransitionScope
+import com.faltenreich.diaguard.view.animation.sharedElement
 import com.faltenreich.diaguard.view.bar.BottomAppBar
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
 import com.faltenreich.diaguard.view.window.FakeWindowController
@@ -76,27 +81,41 @@ fun ScreenScaffold(
         }
     }
 
-    Scaffold(
-        modifier = modifier,
-        topBar = topBar ?: {},
-        bottomBar = {
-            BottomAppBar(
-                actions = {
-                    BottomAppBarItem(
-                        painter = painterResource(Res.drawable.ic_menu),
-                        contentDescription = stringResource(Res.string.menu_open),
-                        onClick = { isMenuVisible = true },
-                    )
-                    bottomAppBarActions()
+    with(LocalSharedTransitionScope.current) {
+        CompositionLocalProvider(LocalAnimatedVisibilityScope provides LocalNavAnimatedContentScope.current) {
+            Scaffold(
+                modifier = modifier,
+                topBar = {
+                    if (topBar != null) {
+                        Box(
+                            modifier = Modifier
+                                .sharedElement(key = "topBar")
+                                .renderInSharedTransitionScopeOverlay(),
+                        ) {
+                            topBar()
+                        }
+                    }
                 },
-                floatingActionButton = floatingActionButton,
-            )
-        },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        contentWindowInsets = if (topBar != null) ScaffoldDefaults.contentWindowInsets else WindowInsets(),
-    ) { padding ->
-        Box(modifier = Modifier.padding(padding)) {
-            content()
+                bottomBar = {
+                    BottomAppBar(
+                        actions = {
+                            BottomAppBarItem(
+                                painter = painterResource(Res.drawable.ic_menu),
+                                contentDescription = stringResource(Res.string.menu_open),
+                                onClick = { isMenuVisible = true },
+                            )
+                            bottomAppBarActions()
+                        },
+                        floatingActionButton = floatingActionButton,
+                    )
+                },
+                snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+                contentWindowInsets = if (topBar != null) ScaffoldDefaults.contentWindowInsets else WindowInsets(),
+            ) { padding ->
+                Box(modifier = Modifier.padding(padding)) {
+                    content()
+                }
+            }
         }
     }
 }

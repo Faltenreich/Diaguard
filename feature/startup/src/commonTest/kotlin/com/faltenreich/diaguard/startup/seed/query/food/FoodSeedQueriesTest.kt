@@ -24,7 +24,7 @@ class FoodSeedQueriesTest {
         val queries = getQueries(locale = Locale("de"))
         val seed = queries.getAll()
         assertTrue(seed.isNotEmpty())
-        assertEquals(seed[1].name, "Agavensirup")
+        assertEquals("Agavensirup", seed[1].name)
     }
 
     @Test
@@ -32,7 +32,7 @@ class FoodSeedQueriesTest {
         val queries = getQueries(locale = Locale("fr"))
         val seed = queries.getAll()
         assertTrue(seed.isNotEmpty())
-        assertEquals(seed[1].name, "Sirop d'agave")
+        assertEquals("Sirop d'agave", seed[1].name)
     }
 
     @Test
@@ -40,7 +40,7 @@ class FoodSeedQueriesTest {
         val queries = getQueries(locale = Locale("it"))
         val seed = queries.getAll()
         assertTrue(seed.isNotEmpty())
-        assertEquals(seed[1].name, "Sciroppo di agave")
+        assertEquals("Sciroppo di agave", seed[1].name)
     }
 
     @Test
@@ -48,6 +48,6 @@ class FoodSeedQueriesTest {
         val queries = getQueries(locale = Locale("en"))
         val seed = queries.getAll()
         assertTrue(seed.isNotEmpty())
-        assertEquals(seed[1].name, "Agave syrup")
+        assertEquals("Agave syrup", seed[1].name)
     }
 }

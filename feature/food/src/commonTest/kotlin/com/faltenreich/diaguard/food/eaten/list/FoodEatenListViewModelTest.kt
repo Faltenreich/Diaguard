@@ -1,4 +1,4 @@
-package com.faltenreich.diaguard.food.eaten
+package com.faltenreich.diaguard.food.eaten.list
 
 import app.cash.turbine.test
 import com.faltenreich.diaguard.data.entry.Entry
@@ -12,9 +12,6 @@ import com.faltenreich.diaguard.data.navigation.NavigationEvent
 import com.faltenreich.diaguard.data.navigation.NavigationEventBus
 import com.faltenreich.diaguard.data.navigation.NavigationTarget
 import com.faltenreich.diaguard.datetime.factory.DateTimeFactory
-import com.faltenreich.diaguard.food.eaten.list.FoodEatenListIntent
-import com.faltenreich.diaguard.food.eaten.list.FoodEatenListState
-import com.faltenreich.diaguard.food.eaten.list.FoodEatenListViewModel
 import com.faltenreich.diaguard.food.foodModule
 import com.faltenreich.diaguard.test.TestSuite
 import kotlinx.coroutines.test.runTest

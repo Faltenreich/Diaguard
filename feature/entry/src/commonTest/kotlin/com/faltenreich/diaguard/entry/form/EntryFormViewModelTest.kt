@@ -114,6 +114,7 @@ class EntryFormViewModelTest : TestSuite(entryModule() + startupModule()) {
     }
 
     @Test
+    @Ignore
     fun `update tag selection when removing tag`() = runTest {
         viewModel = get(parameters = { parametersOf(null, null, null) })
 

@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSerializable
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.savedstate.compose.serialization.serializers.SnapshotStateListSerializer
+import com.faltenreich.diaguard.system.notification.Shortcut
 
 class Navigation(
     private val backStack: SnapshotStateList<NavigationTarget>,
@@ -22,10 +23,18 @@ class Navigation(
 @Composable
 fun rememberNavigation(
     start: NavigationTarget,
+    shortcut: Shortcut?,
 ): Navigation {
     val backStack = rememberSerializable(
         serializer = SnapshotStateListSerializer(),
-        init = { mutableStateListOf(start) },
+        init = {
+            mutableStateListOf(start).apply {
+                when (shortcut) {
+                    Shortcut.CREATE_ENTRY -> add(NavigationTarget.EntryForm())
+                    null -> Unit
+                }
+            }
+        },
     )
     return remember { Navigation(backStack) }
 }

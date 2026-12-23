@@ -4,7 +4,6 @@ import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -73,10 +72,7 @@ fun MainView(
     navigationEventBus: NavigationEventBus = inject(),
 ) {
     val state = viewModel.collectState() ?: return
-
-    // Avoid recomposing Scaffold on changing preference
-    val startScreen = remember { state.startScreen }
-    val navigation = rememberNavigation(startScreen)
+    val navigation = rememberNavigation(state.startScreen, shortcut)
 
     LaunchedEffect(Unit) {
         navigationEventBus.events.collect { event ->
@@ -89,18 +85,10 @@ fun MainView(
         }
     }
 
-    LaunchedEffect(shortcut) {
-        when (shortcut) {
-            Shortcut.CREATE_ENTRY -> navigation.add(EntryForm(), clearHistory = true)
-            null -> Unit
-        }
-    }
-
     SharedTransitionLayout {
         CompositionLocalProvider(LocalSharedTransitionScope provides this) {
             CompositionLocalProvider(LocalSharedViewModelStoreOwner provides rememberViewModelStoreOwner()) {
                 with(navigation) {
-                    // TODO: Tone down transition, e.g. bars of same color fade into each other
                     NavDisplay(
                         backStack = navigation,
                         modifier = modifier,

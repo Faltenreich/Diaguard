@@ -1,14 +1,20 @@
 package com.faltenreich.diaguard.architecture.viewmodel
 
+import com.faltenreich.diaguard.test.TestSuite
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
+import org.koin.dsl.module
 import kotlin.test.BeforeTest
 import kotlin.test.Ignore
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class ViewModelTest : TestSuite() {
+class ViewModelTest : TestSuite(
+    module { single<CoroutineDispatcher> { StandardTestDispatcher() } },
+) {
 
     private lateinit var viewModel: TestViewModel
 

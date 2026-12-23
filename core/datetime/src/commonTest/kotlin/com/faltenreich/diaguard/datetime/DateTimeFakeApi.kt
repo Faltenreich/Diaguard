@@ -1,8 +1,10 @@
 package com.faltenreich.diaguard.datetime
 
+import com.faltenreich.diaguard.datetime.format.DateFormatStyle
+
 class DateTimeFakeApi(private val is24HourFormat: Boolean = true) : DateTimePlatformApi {
 
-    override fun formatDate(date: Date): String {
+    override fun formatDate(date: Date, style: DateFormatStyle): String {
         return date.toString()
     }
 

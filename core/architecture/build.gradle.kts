@@ -18,6 +18,11 @@ kotlin {
                 implementation(libs.koin.compose.viewmodel)
                 implementation(libs.koin.viewmodel)
             }
+            commonTest {
+                dependencies {
+                    implementation(project(":core:test"))
+                }
+            }
             all {
                 languageSettings {
                     optIn("kotlinx.coroutines.ExperimentalCoroutinesApi")

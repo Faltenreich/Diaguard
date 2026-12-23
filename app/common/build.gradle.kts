@@ -6,6 +6,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
+                implementation(project(":core:persistence"))
                 implementation(project(":core:system"))
                 implementation(project(":feature:backup"))
                 implementation(project(":feature:dashboard"))

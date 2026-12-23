@@ -12,6 +12,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,6 +22,9 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.faltenreich.diaguard.data.navigation.Navigation
+import com.faltenreich.diaguard.data.preference.color.ColorTheme
+import com.faltenreich.diaguard.data.preference.color.LocalColorTheme
+import com.faltenreich.diaguard.injection.inject
 import com.faltenreich.diaguard.navigation.bar.ScreenTopAppBar
 import com.faltenreich.diaguard.navigation.menu.MainMenu
 import com.faltenreich.diaguard.resource.Res
@@ -28,6 +32,8 @@ import com.faltenreich.diaguard.resource.ic_menu
 import com.faltenreich.diaguard.resource.menu_open
 import com.faltenreich.diaguard.view.bar.BottomAppBar
 import com.faltenreich.diaguard.view.bar.BottomAppBarItem
+import com.faltenreich.diaguard.view.window.FakeWindowController
+import com.faltenreich.diaguard.view.window.WindowController
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -39,8 +45,14 @@ fun ScreenScaffold(
     bottomAppBarActions: @Composable RowScope.() -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    windowController: WindowController = inject(),
     content: @Composable () -> Unit,
 ) {
+    val isDarkMode = LocalColorTheme.current == ColorTheme.DARK
+    LaunchedEffect(topBar) {
+        val isAppearanceLightStatusBars = topBar == null && !isDarkMode
+        windowController.setIsAppearanceLightStatusBars(isAppearanceLightStatusBars)
+    }
 
     // FIXME: Does not animate
     val menuState = rememberBottomSheetState(
@@ -63,14 +75,6 @@ fun ScreenScaffold(
             )
         }
     }
-
-    /* TODO: Switch status bar content color depending on appearance
-    LaunchedEffect(state.topAppBarStyle) {
-        val isAppearanceLightStatusBars =
-            state.topAppBarStyle is TopAppBarStyle.Hidden && !isDarkMode
-        viewModel.dispatchIntent(MainIntent.TintStatusBars(isAppearanceLightStatusBars))
-    }
-    */
 
     Scaffold(
         modifier = modifier,
@@ -106,6 +110,7 @@ private fun Preview() {
             bottomAppBarActions = {},
             floatingActionButton = {},
             content = {},
+            windowController = FakeWindowController(),
         )
     }
 }

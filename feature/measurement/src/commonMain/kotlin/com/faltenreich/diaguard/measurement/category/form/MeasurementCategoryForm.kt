@@ -21,7 +21,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.faltenreich.diaguard.data.preference.color.ColorScheme
-import com.faltenreich.diaguard.data.preference.color.isDark
+import com.faltenreich.diaguard.data.preference.color.ColorTheme
+import com.faltenreich.diaguard.data.preference.color.asTheme
 import com.faltenreich.diaguard.data.preview.PreviewScaffold
 import com.faltenreich.diaguard.measurement.category.icon.MeasurementCategoryIcon
 import com.faltenreich.diaguard.measurement.property.list.MeasurementPropertyList
@@ -126,7 +127,7 @@ fun MeasurementCategoryForm(
                     showEmojiPicker = false
                     onIntent(MeasurementCategoryFormIntent.SetIcon(icon))
                 },
-                isDarkColorScheme = state.colorScheme.isDark(),
+                isDarkColorScheme = state.colorScheme.asTheme() == ColorTheme.DARK,
                 // Workaround: Fixes nested scroll
                 modifier = if (sheetState.currentValue == SheetValue.Expanded) {
                     Modifier.verticalScroll(rememberScrollState())

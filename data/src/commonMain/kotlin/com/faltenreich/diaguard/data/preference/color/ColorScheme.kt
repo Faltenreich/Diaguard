@@ -11,10 +11,10 @@ enum class ColorScheme(val stableId: Int) {
 }
 
 @Composable
-fun ColorScheme?.isDark(): Boolean {
+fun ColorScheme?.asTheme(): ColorTheme {
     return when (this) {
-        ColorScheme.SYSTEM, null -> isSystemInDarkTheme()
-        ColorScheme.LIGHT -> false
-        ColorScheme.DARK -> true
+        ColorScheme.SYSTEM, null -> if (isSystemInDarkTheme()) ColorTheme.DARK else ColorTheme.LIGHT
+        ColorScheme.LIGHT -> ColorTheme.LIGHT
+        ColorScheme.DARK -> ColorTheme.DARK
     }
 }

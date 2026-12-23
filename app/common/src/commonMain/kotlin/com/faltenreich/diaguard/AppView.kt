@@ -3,9 +3,12 @@ package com.faltenreich.diaguard
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.faltenreich.diaguard.data.preference.color.isDark
+import com.faltenreich.diaguard.data.preference.color.ColorTheme
+import com.faltenreich.diaguard.data.preference.color.LocalColorTheme
+import com.faltenreich.diaguard.data.preference.color.asTheme
 import com.faltenreich.diaguard.injection.viewModel
 import com.faltenreich.diaguard.main.MainView
 import com.faltenreich.diaguard.startup.StartupView
@@ -20,12 +23,15 @@ fun AppView(
     viewModel: AppViewModel = viewModel(),
 ) {
     val state = viewModel.collectState() ?: return
+    val colorTheme = state.colorScheme.asTheme()
 
-    AppTheme(isDarkColorScheme = state.colorScheme.isDark()) {
-        Surface(modifier = modifier.fillMaxSize().keyboardPadding()) {
-            when (state) {
-                is AppState.FirstStart -> StartupView()
-                is AppState.SubsequentStart -> MainView(shortcut)
+    AppTheme(isDarkColorScheme = colorTheme == ColorTheme.DARK) {
+        CompositionLocalProvider(LocalColorTheme provides colorTheme) {
+            Surface(modifier = modifier.fillMaxSize().keyboardPadding()) {
+                when (state) {
+                    is AppState.FirstStart -> StartupView()
+                    is AppState.SubsequentStart -> MainView(shortcut)
+                }
             }
         }
     }

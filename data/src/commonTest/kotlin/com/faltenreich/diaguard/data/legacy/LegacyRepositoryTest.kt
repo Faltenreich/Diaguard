@@ -1,14 +1,13 @@
-package com.faltenreich.diaguard.startup.legacy
+package com.faltenreich.diaguard.data.legacy
 
-import com.faltenreich.diaguard.data.legacy.LegacyRepository
-import com.faltenreich.diaguard.startup.startupModule
+import com.faltenreich.diaguard.data.dataModule
 import com.faltenreich.diaguard.test.TestSuite
 import kotlinx.coroutines.test.runTest
 import org.koin.test.inject
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
-class LegacyRepositoryTest : TestSuite(startupModule()) {
+class LegacyRepositoryTest : TestSuite(dataModule()) {
 
     private val repository: LegacyRepository by inject()
 

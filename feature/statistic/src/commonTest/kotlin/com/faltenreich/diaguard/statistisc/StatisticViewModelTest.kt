@@ -32,6 +32,7 @@ class StatisticViewModelTest : TestSuite(statisticModule() + startupModule()) {
                 expected = state.category?.categories?.first(),
                 actual = state.category?.selection,
             )
+            cancelAndIgnoreRemainingEvents()
         }
     }
 

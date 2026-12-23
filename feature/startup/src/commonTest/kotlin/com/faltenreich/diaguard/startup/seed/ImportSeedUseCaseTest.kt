@@ -1,7 +1,7 @@
-package com.faltenreich.diaguard.startup.legacy
+package com.faltenreich.diaguard.startup.seed
 
 import com.faltenreich.diaguard.data.entry.EntryRepository
-import com.faltenreich.diaguard.startup.seed.ImportSeedUseCase
+import com.faltenreich.diaguard.startup.legacy.ImportLegacyUseCase
 import com.faltenreich.diaguard.startup.startupModule
 import com.faltenreich.diaguard.test.TestSuite
 import kotlinx.coroutines.flow.first
@@ -10,7 +10,7 @@ import org.koin.test.inject
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
-class ImportLegacyUseCaseTest : TestSuite(startupModule()) {
+class ImportSeedUseCaseTest : TestSuite(startupModule()) {
 
     private val importSeed: ImportSeedUseCase by inject()
     private val entryRepository: EntryRepository by inject()

@@ -38,6 +38,7 @@ internal fun ExportHistoryListItem(
     modifier: Modifier = Modifier,
 ) {
     var showMenu by remember { mutableStateOf(false) }
+    val fileType = stringResource(file.type.title)
 
     FormRow(
         icon = {
@@ -49,9 +50,10 @@ internal fun ExportHistoryListItem(
                     tint = file.type.color,
                 )
                 Text(
-                    text = stringResource(file.type.title),
-                    modifier = Modifier.padding(bottom = AppTheme.dimensions.padding.P_1),
+                    text = fileType.lowercase(),
+                    modifier = Modifier.padding(bottom = AppTheme.dimensions.padding.P_1_5),
                     style = AppTheme.typography.labelSmall,
+                    color = AppTheme.colors.onBackgroundDark,
                 )
             }
         },
@@ -60,7 +62,7 @@ internal fun ExportHistoryListItem(
         },
     ) {
         Text(
-            text = file.dateTime ?: "", // TODO
+            text = file.dateTime ?: fileType,
             modifier = Modifier.weight(1f),
         )
         IconButton(onClick = { showMenu = true }) {

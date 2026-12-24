@@ -26,7 +26,7 @@ internal class PdfTimelineChart(
     private val xAxisLine = PdfLine(vector = PdfPosition(x = 0f, y = height))
     private val padding = PdfSpacing.P_16.points
 
-    private val maxValue = max(values?.maxOf { it.value.toFloat() + 50f } ?: 0f, 210f)
+    private val maxValue = max(values?.maxOfOrNull { it.value.toFloat() + 50f } ?: 0f, 210f)
     private val minValue = 0f
 
     override fun getSize(): PdfSize {

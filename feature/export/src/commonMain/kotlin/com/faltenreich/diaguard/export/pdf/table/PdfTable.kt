@@ -6,12 +6,12 @@ import com.faltenreich.diaguard.persistence.pdf.PdfPosition
 import com.faltenreich.diaguard.persistence.pdf.PdfSize
 
 internal class PdfTable(
-    private val date: PdfDrawable,
+    private val date: PdfDrawable?,
     private val categories: PdfDrawable,
     private val notes: PdfDrawable,
 ) : PdfDrawable {
 
-    private val dateSize = date.getSize()
+    private val dateSize = date?.getSize() ?: PdfSize.Zero
     private val categoriesSize = categories.getSize()
     private val notesSize = notes.getSize()
 
@@ -23,7 +23,7 @@ internal class PdfTable(
     }
 
     override fun drawOn(page: PdfPage, position: PdfPosition) {
-        date.drawOn(page, position)
+        date?.drawOn(page, position)
         categories.drawOn(page, position.copy(y = position.y + dateSize.height))
         notes.drawOn(page, position.copy(y = position.y + dateSize.height + categoriesSize.height))
     }

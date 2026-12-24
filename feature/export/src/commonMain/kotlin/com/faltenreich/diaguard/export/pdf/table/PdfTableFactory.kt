@@ -27,14 +27,14 @@ internal class PdfTableFactory(
 ) {
 
     fun create(
-        date: Date,
+        date: Date?,
         width: Float,
         entries: List<Entry.Local>,
         categories: List<ExportSettings.Category>,
         decimalPlaces: Int,
     ): PdfDrawable {
         return PdfTable(
-            date = dateFactory.create(date, width, withHours = true),
+            date = date?.let { dateFactory.create(date, width, withHours = true) },
             categories = PdfTableCategories(
                 width = width,
                 categories = categories

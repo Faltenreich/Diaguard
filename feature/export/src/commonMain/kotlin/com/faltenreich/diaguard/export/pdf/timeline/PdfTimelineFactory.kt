@@ -30,7 +30,7 @@ internal class PdfTimelineFactory(
                 }.takeIf { categories.any { it.category.isBloodSugar } }
             ),
             table = tableFactory.create(
-                date = date, // TODO: Hide redundant date
+                date = null,
                 width = width,
                 entries = entries,
                 categories = categories.filterNot { it.category.isBloodSugar },

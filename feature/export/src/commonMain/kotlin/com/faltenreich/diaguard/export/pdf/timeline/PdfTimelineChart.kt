@@ -1,6 +1,7 @@
 package com.faltenreich.diaguard.export.pdf.timeline
 
 import com.faltenreich.diaguard.data.measurement.value.MeasurementValue
+import com.faltenreich.diaguard.datetime.DateTime
 import com.faltenreich.diaguard.datetime.DateTimeConstants
 import com.faltenreich.diaguard.datetime.Time
 import com.faltenreich.diaguard.export.pdf.PdfCell
@@ -19,6 +20,7 @@ import kotlin.math.round
 
 internal class PdfTimelineChart(
     private val width: Float,
+    private val chart: Chart,
     private val values: List<MeasurementValue.Local>?,
 ) : PdfDrawable {
 
@@ -31,6 +33,42 @@ internal class PdfTimelineChart(
         Y_AXIS_VALUE_MAXIMUM_DEFAULT,
     )
     private val minValue = 0f
+
+    data class Chart(
+        val minValue: Float,
+        val maxValue: Float,
+        val yAxis: YAxis,
+        val xAxis: XAxis,
+        val values: List<Value>,
+    ) {
+
+        data class YAxis(
+            val items: List<Item>,
+        ) {
+
+            data class Item(
+                val value: Float,
+                val text: PdfDrawable,
+                val line: PdfDrawable,
+            )
+        }
+
+        data class XAxis(
+            val items: List<Item>,
+        ) {
+
+            data class Item(
+                val hour: Int,
+                val line: PdfDrawable,
+            )
+        }
+
+        data class Value(
+            val value: Float,
+            val dateTime: DateTime,
+            val drawable: PdfDrawable,
+        )
+    }
 
     override fun getSize(): PdfSize {
         return if (values != null) PdfSize(width, height) else PdfSize.Zero

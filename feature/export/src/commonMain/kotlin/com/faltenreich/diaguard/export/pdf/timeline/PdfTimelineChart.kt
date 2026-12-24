@@ -26,7 +26,10 @@ internal class PdfTimelineChart(
     private val xAxisLine = PdfLine(vector = PdfPosition(x = 0f, y = height))
     private val padding = PdfSpacing.P_16.points
 
-    private val maxValue = max(values?.maxOfOrNull { it.value.toFloat() + 50f } ?: 0f, 210f)
+    private val maxValue = max(
+        values?.maxOfOrNull { it.value.toFloat() + Y_AXIS_VALUE_MAXIMUM_OFFSET } ?: 0f,
+        Y_AXIS_VALUE_MAXIMUM_DEFAULT,
+    )
     private val minValue = 0f
 
     override fun getSize(): PdfSize {
@@ -62,7 +65,7 @@ internal class PdfTimelineChart(
                 x = x + labelSize.width + padding,
                 y = y,
             )
-            val line = PdfLine(vector = PdfPosition(x = width - linePosition.x, y = 0f))
+            val line = PdfLine(vector = PdfPosition(x = width - labelSize.width - padding, y = 0f))
             line.drawOn(page, linePosition)
 
             value += step
@@ -108,6 +111,8 @@ internal class PdfTimelineChart(
 
         const val Y_AXIS_LABEL_COUNT = 6
         const val Y_AXIS_WIDTH = 100f
+        const val Y_AXIS_VALUE_MAXIMUM_OFFSET = 50f
+        const val Y_AXIS_VALUE_MAXIMUM_DEFAULT = 210f
 
         const val X_AXIS_LABEL_COUNT = 12
 

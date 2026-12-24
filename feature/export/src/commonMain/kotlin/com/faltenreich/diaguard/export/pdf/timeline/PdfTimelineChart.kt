@@ -4,19 +4,13 @@ import com.faltenreich.diaguard.data.measurement.value.MeasurementValue
 import com.faltenreich.diaguard.datetime.DateTime
 import com.faltenreich.diaguard.datetime.DateTimeConstants
 import com.faltenreich.diaguard.datetime.Time
-import com.faltenreich.diaguard.export.pdf.PdfCell
-import com.faltenreich.diaguard.export.pdf.PdfLine
 import com.faltenreich.diaguard.export.pdf.PdfPoint
 import com.faltenreich.diaguard.export.pdf.PdfSpacing
-import com.faltenreich.diaguard.export.pdf.PdfText
 import com.faltenreich.diaguard.persistence.pdf.PdfDrawable
 import com.faltenreich.diaguard.persistence.pdf.PdfPage
-import com.faltenreich.diaguard.persistence.pdf.PdfPaint
 import com.faltenreich.diaguard.persistence.pdf.PdfPosition
 import com.faltenreich.diaguard.persistence.pdf.PdfSize
 import com.faltenreich.diaguard.view.theme.color.Colors
-import kotlin.math.max
-import kotlin.math.round
 
 internal class PdfTimelineChart(
     private val width: Float,
@@ -27,12 +21,6 @@ internal class PdfTimelineChart(
 
     private val height = HEIGHT
     private val padding = PdfSpacing.P_16.points
-
-    private val maxValue = max(
-        values?.maxOfOrNull { it.value.toFloat() + Y_AXIS_VALUE_MAXIMUM_OFFSET } ?: 0f,
-        Y_AXIS_VALUE_MAXIMUM_DEFAULT,
-    )
-    private val minValue = 0f
 
     data class Chart(
         val minValue: Float,
@@ -76,6 +64,8 @@ internal class PdfTimelineChart(
 
     // TODO: Calculate and format axis and values before
     override fun drawOn(page: PdfPage, position: PdfPosition) {
+        if (chart.values.isEmpty()) return
+
         val values = values ?: return
         drawYAxis(page, position)
         val position = position.copy(x = position.x + Y_AXIS_WIDTH)
@@ -84,29 +74,24 @@ internal class PdfTimelineChart(
     }
 
     private fun drawYAxis(page: PdfPage, position: PdfPosition) {
-        val step = ((maxValue - minValue) / Y_AXIS_LABEL_COUNT).let { round((it + 10f) / 10) * 10 }
-        var value = step
-        while (value <= maxValue) {
-            val x = position.x
-            val y = getYForValue(value, position)
+        val items = chart.yAxis.items
 
-            // TODO: Format value via MeasurementValueMapper
-            val label = PdfCell(PdfText(value.toInt().toString(), PdfPaint.label))
-            val labelSize = label.getSize()
+        items.forEach { item ->
+            val x = position.x
+            val y = getYForValue(item.value, position)
+
+            val labelSize = item.text.getSize()
             val labelPosition = PdfPosition(
                 x = x,
                 y = y - labelSize.height / 2,
             )
-            label.drawOn(page, labelPosition)
+            item.text.drawOn(page, labelPosition)
 
             val linePosition = PdfPosition(
                 x = x + labelSize.width + padding,
                 y = y,
             )
-            val line = PdfLine(vector = PdfPosition(x = width - labelSize.width - padding, y = 0f))
-            line.drawOn(page, linePosition)
-
-            value += step
+            item.line.drawOn(page, linePosition)
         }
     }
 
@@ -141,18 +126,13 @@ internal class PdfTimelineChart(
     }
 
     private fun getYForValue(value: Float, at: PdfPosition): Float {
-        return at.y + height - (value / maxValue) * height
+        return at.y + height - (value / chart.maxValue) * height
     }
 
     private companion object {
 
         const val HEIGHT = 200f
-
-        const val Y_AXIS_LABEL_COUNT = 6
         const val Y_AXIS_WIDTH = 100f
-        const val Y_AXIS_VALUE_MAXIMUM_OFFSET = 50f
-        const val Y_AXIS_VALUE_MAXIMUM_DEFAULT = 210f
-
         private const val POINT_RADIUS = 5f
     }
 }

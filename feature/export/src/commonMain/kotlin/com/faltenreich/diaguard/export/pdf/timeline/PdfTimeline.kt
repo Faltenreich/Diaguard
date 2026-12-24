@@ -7,13 +7,13 @@ import com.faltenreich.diaguard.persistence.pdf.PdfSize
 
 internal class PdfTimeline(
     private val date: PdfDrawable,
-    private val chart: PdfDrawable?,
+    private val chart: PdfDrawable,
     private val table: PdfDrawable,
     private val notes: PdfDrawable,
 ) : PdfDrawable {
 
     private val dateSize = date.getSize()
-    private val chartSize = chart?.getSize() ?: PdfSize.Zero
+    private val chartSize = chart.getSize()
     private val tableSize = table.getSize()
     private val notesSize = notes.getSize()
 
@@ -30,7 +30,7 @@ internal class PdfTimeline(
         date.drawOn(page, position)
         y += dateSize.height
 
-        chart?.drawOn(page, position.copy(y = y))
+        chart.drawOn(page, position.copy(y = y))
         y += chartSize.height
 
         table.drawOn(page, position.copy(y = y))

@@ -68,27 +68,23 @@ internal class PdfTimelineFactory(
 
         return PdfTimeline(
             date = dateFactory.create(date, width, withHours = true),
-            chart = if (bloodSugar.isNotEmpty()) {
-                PdfTimelineChart(
-                    width = width,
-                    chart = PdfTimelineChart.Chart(
-                        minValue = minValue,
-                        maxValue = maxValue,
-                        yAxis = PdfTimelineChart.Chart.YAxis(items = yAxisItems),
-                        xAxis = PdfTimelineChart.Chart.XAxis(items = xAxisItems),
-                        values = bloodSugar.map { value ->
-                            PdfTimelineChart.Chart.Value(
-                                value = value.value.toFloat(),
-                                dateTime = value.entry.dateTime,
-                                drawable = PdfPoint(Colors.Green, POINT_RADIUS)
-                            )
-                        },
-                    ),
-                    values = bloodSugar,
-                )
-            } else {
-                null
-            },
+            chart = PdfTimelineChart(
+                width = width,
+                chart = PdfTimelineChart.Chart(
+                    minValue = minValue,
+                    maxValue = maxValue,
+                    yAxis = PdfTimelineChart.Chart.YAxis(items = yAxisItems),
+                    xAxis = PdfTimelineChart.Chart.XAxis(items = xAxisItems),
+                    values = bloodSugar.map { value ->
+                        PdfTimelineChart.Chart.Value(
+                            value = value.value.toFloat(),
+                            dateTime = value.entry.dateTime,
+                            drawable = PdfPoint(Colors.Green, POINT_RADIUS)
+                        )
+                    },
+                ),
+                values = bloodSugar,
+            ),
             table = tableFactory.create(
                 date = null,
                 width = width,

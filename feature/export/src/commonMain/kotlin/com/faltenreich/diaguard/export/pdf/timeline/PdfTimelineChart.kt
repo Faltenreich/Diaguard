@@ -3,7 +3,6 @@ package com.faltenreich.diaguard.export.pdf.timeline
 import com.faltenreich.diaguard.datetime.DateTime
 import com.faltenreich.diaguard.datetime.DateTimeConstants
 import com.faltenreich.diaguard.datetime.Time
-import com.faltenreich.diaguard.export.pdf.PdfSpacing
 import com.faltenreich.diaguard.persistence.pdf.PdfDrawable
 import com.faltenreich.diaguard.persistence.pdf.PdfPage
 import com.faltenreich.diaguard.persistence.pdf.PdfPosition
@@ -11,11 +10,9 @@ import com.faltenreich.diaguard.persistence.pdf.PdfSize
 
 internal class PdfTimelineChart(
     private val width: Float,
+    private val height: Float,
     private val chart: Chart,
 ) : PdfDrawable {
-
-    private val height = HEIGHT
-    private val padding = PdfSpacing.P_16.points
 
     data class Chart(
         val minValue: Float,
@@ -26,6 +23,8 @@ internal class PdfTimelineChart(
     ) {
 
         data class YAxis(
+            val width: Float,
+            val padding: Float,
             val items: List<Item>,
         ) {
 
@@ -41,7 +40,6 @@ internal class PdfTimelineChart(
         ) {
 
             data class Item(
-                val hour: Int,
                 val line: PdfDrawable,
             )
         }
@@ -60,7 +58,7 @@ internal class PdfTimelineChart(
     override fun drawOn(page: PdfPage, position: PdfPosition) {
         if (chart.values.isEmpty()) return
         drawYAxis(page, position)
-        val position = position.copy(x = position.x + Y_AXIS_WIDTH)
+        val position = position.copy(x = position.x + chart.yAxis.width)
         drawXAxis(page, position)
         drawValues(page, position)
     }
@@ -71,17 +69,12 @@ internal class PdfTimelineChart(
             val y = getYForValue(item.value, position)
 
             val labelSize = item.text.getSize()
-            val labelPosition = PdfPosition(
-                x = x,
-                y = y - labelSize.height / 2,
-            )
-            item.text.drawOn(page, labelPosition)
+            item.text.drawOn(page, PdfPosition(x = x, y = y - labelSize.height / 2))
 
-            val linePosition = PdfPosition(
-                x = x + labelSize.width + padding,
-                y = y,
+            item.line.drawOn(
+                page,
+                PdfPosition(x = x + labelSize.width + chart.yAxis.padding, y = y),
             )
-            item.line.drawOn(page, linePosition)
         }
     }
 
@@ -115,11 +108,5 @@ internal class PdfTimelineChart(
 
     private fun getYForValue(value: Float, at: PdfPosition): Float {
         return at.y + height - (value / chart.maxValue) * height
-    }
-
-    private companion object {
-
-        const val HEIGHT = 200f
-        const val Y_AXIS_WIDTH = 100f
     }
 }

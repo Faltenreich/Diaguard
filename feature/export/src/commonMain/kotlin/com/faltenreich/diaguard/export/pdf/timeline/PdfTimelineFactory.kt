@@ -59,21 +59,23 @@ internal class PdfTimelineFactory(
         val height = HEIGHT
         val labelCount = X_AXIS_LABEL_COUNT
         val xAxisLine = PdfLine(vector = PdfPosition(x = 0f, y = height))
-        val xAxisItems = (0..labelCount).map { index ->
-            PdfTimelineChart.Chart.XAxis.Item(
-                hour = index, // TODO: Fix
-                line = xAxisLine,
-            )
+        val xAxisItems = (0..labelCount).map {
+            PdfTimelineChart.Chart.XAxis.Item(line = xAxisLine)
         }
 
         return PdfTimeline(
             date = dateFactory.create(date, width, withHours = true),
             chart = PdfTimelineChart(
                 width = width,
+                height = height,
                 chart = PdfTimelineChart.Chart(
                     minValue = minValue,
                     maxValue = maxValue,
-                    yAxis = PdfTimelineChart.Chart.YAxis(items = yAxisItems),
+                    yAxis = PdfTimelineChart.Chart.YAxis(
+                        width = Y_AXIS_WIDTH,
+                        padding = padding,
+                        items = yAxisItems,
+                    ),
                     xAxis = PdfTimelineChart.Chart.XAxis(items = xAxisItems),
                     values = bloodSugar.map { value ->
                         PdfTimelineChart.Chart.Value(
@@ -103,6 +105,7 @@ internal class PdfTimelineFactory(
 
         const val HEIGHT = 200f
 
+        const val Y_AXIS_WIDTH = 100f
         const val Y_AXIS_LABEL_COUNT = 6
         const val Y_AXIS_VALUE_MAXIMUM_OFFSET = 50f
         const val Y_AXIS_VALUE_MAXIMUM_DEFAULT = 210f

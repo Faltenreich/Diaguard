@@ -40,8 +40,12 @@ internal class ExportUseCase(
                 values = valueRepository
                     .getByEntryId(id)
                     .filter { it.property.category.id in categoryIds && it.property.id in propertyIds }
-                if (settings.includeTags) entryTags = entryTagRepository.getByEntryId(id)
-                if (settings.includeFoodEaten) foodEaten = foodEatenRepository.getByEntryId(id)
+                entryTags =
+                    if (settings.includeTags) entryTagRepository.getByEntryId(id)
+                    else emptyList()
+                foodEaten =
+                    if (settings.includeFoodEaten) foodEatenRepository.getByEntryId(id)
+                    else emptyList()
             }
         }
 

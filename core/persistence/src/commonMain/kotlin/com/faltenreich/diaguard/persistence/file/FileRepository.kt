@@ -21,7 +21,7 @@ class FileRepository(
                         millis = instant.toEpochMilliseconds(),
                     )
                 },
-                mimeType = file.mimeType()?.primaryType,
+                mimeType = file.mimeType()?.toString(),
             )
         } ?: emptyList()
     }

@@ -20,7 +20,6 @@ class AndroidFileHandler(private val context: Context) : FileHandler {
     }
 
     override fun share(file: File) {
-        // FIXME: Cannot be handled by any app
         val intent = Intent.createChooser(
             Intent(Intent.ACTION_SEND).apply {
                 type = file.mimeType

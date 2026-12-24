@@ -83,7 +83,6 @@ internal class PdfTimelineFactory(
                         )
                     },
                 ),
-                values = bloodSugar,
             ),
             table = tableFactory.create(
                 date = null,

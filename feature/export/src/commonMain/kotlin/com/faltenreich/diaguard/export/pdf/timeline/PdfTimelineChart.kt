@@ -21,11 +21,11 @@ import kotlin.math.round
 internal class PdfTimelineChart(
     private val width: Float,
     private val chart: Chart,
+    @property:Deprecated("Use chart instead")
     private val values: List<MeasurementValue.Local>?,
 ) : PdfDrawable {
 
     private val height = HEIGHT
-    private val xAxisLine = PdfLine(vector = PdfPosition(x = 0f, y = height))
     private val padding = PdfSpacing.P_16.points
 
     private val maxValue = max(
@@ -71,7 +71,7 @@ internal class PdfTimelineChart(
     }
 
     override fun getSize(): PdfSize {
-        return if (values != null) PdfSize(width, height) else PdfSize.Zero
+        return if (chart.values.isNotEmpty()) PdfSize(width, height) else PdfSize.Zero
     }
 
     // TODO: Calculate and format axis and values before
@@ -111,12 +111,13 @@ internal class PdfTimelineChart(
     }
 
     private fun drawXAxis(page: PdfPage, position: PdfPosition) {
-        val labelCount = X_AXIS_LABEL_COUNT
+        val items = chart.xAxis.items
+        val labelCount = items.size
         val axisWidth = page.viewport.right - position.x
         val labelWidth = axisWidth / labelCount
-        (0..labelCount).forEach { index ->
+        items.forEachIndexed { index, item ->
             val offset = labelWidth * index
-            xAxisLine.drawOn(page, position.copy(x = position.x + offset))
+            item.line.drawOn(page, position.copy(x = position.x + offset))
         }
     }
 
@@ -151,8 +152,6 @@ internal class PdfTimelineChart(
         const val Y_AXIS_WIDTH = 100f
         const val Y_AXIS_VALUE_MAXIMUM_OFFSET = 50f
         const val Y_AXIS_VALUE_MAXIMUM_DEFAULT = 210f
-
-        const val X_AXIS_LABEL_COUNT = 12
 
         private const val POINT_RADIUS = 5f
     }

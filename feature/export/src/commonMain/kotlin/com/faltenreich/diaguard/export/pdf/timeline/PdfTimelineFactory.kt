@@ -31,13 +31,13 @@ internal class PdfTimelineFactory(
         categories: List<ExportSettings.Category>,
         decimalPlaces: Int,
     ): PdfDrawable {
-        val values = entries.flatMap { entry ->
+        val bloodSugar = entries.flatMap { entry ->
             entry.values.filter { value -> value.property.category.isBloodSugar }
-        }.takeIf { categories.any { it.category.isBloodSugar } }
+        }
 
         val minValue = 0f
         val maxValue = max(
-            values?.maxOfOrNull { it.value.toFloat() + Y_AXIS_VALUE_MAXIMUM_OFFSET }
+            bloodSugar.maxOfOrNull { it.value.toFloat() + Y_AXIS_VALUE_MAXIMUM_OFFSET }
                 ?: 0f,
             Y_AXIS_VALUE_MAXIMUM_DEFAULT,
         )
@@ -68,23 +68,27 @@ internal class PdfTimelineFactory(
 
         return PdfTimeline(
             date = dateFactory.create(date, width, withHours = true),
-            chart = PdfTimelineChart(
-                width = width,
-                chart = PdfTimelineChart.Chart(
-                    minValue = minValue,
-                    maxValue = maxValue,
-                    yAxis = PdfTimelineChart.Chart.YAxis(items = yAxisItems),
-                    xAxis = PdfTimelineChart.Chart.XAxis(items = xAxisItems),
-                    values = values?.map { value ->
-                        PdfTimelineChart.Chart.Value(
-                            value = value.value.toFloat(),
-                            dateTime = value.entry.dateTime,
-                            drawable = PdfPoint(Colors.Green, POINT_RADIUS)
-                        )
-                    } ?: emptyList(),
-                ),
-                values = values,
-            ),
+            chart = if (bloodSugar.isNotEmpty()) {
+                PdfTimelineChart(
+                    width = width,
+                    chart = PdfTimelineChart.Chart(
+                        minValue = minValue,
+                        maxValue = maxValue,
+                        yAxis = PdfTimelineChart.Chart.YAxis(items = yAxisItems),
+                        xAxis = PdfTimelineChart.Chart.XAxis(items = xAxisItems),
+                        values = bloodSugar.map { value ->
+                            PdfTimelineChart.Chart.Value(
+                                value = value.value.toFloat(),
+                                dateTime = value.entry.dateTime,
+                                drawable = PdfPoint(Colors.Green, POINT_RADIUS)
+                            )
+                        },
+                    ),
+                    values = bloodSugar,
+                )
+            } else {
+                null
+            },
             table = tableFactory.create(
                 date = null,
                 width = width,

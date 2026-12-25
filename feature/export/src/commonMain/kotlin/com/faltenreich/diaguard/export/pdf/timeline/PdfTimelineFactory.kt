@@ -1,7 +1,9 @@
 package com.faltenreich.diaguard.export.pdf.timeline
 
+import com.faltenreich.diaguard.data.DatabaseKey
 import com.faltenreich.diaguard.data.entry.Entry
 import com.faltenreich.diaguard.data.export.ExportSettings
+import com.faltenreich.diaguard.data.measurement.value.MeasurementValueMapper
 import com.faltenreich.diaguard.datetime.Date
 import com.faltenreich.diaguard.export.pdf.PdfCell
 import com.faltenreich.diaguard.export.pdf.PdfLine
@@ -22,6 +24,7 @@ internal class PdfTimelineFactory(
     private val noteFactory: PdfNoteListFactory,
     private val dateFactory: PdfDateFactory,
     private val tableFactory: PdfTableFactory,
+    private val valueMapper: MeasurementValueMapper,
 ) {
 
     fun create(
@@ -34,6 +37,9 @@ internal class PdfTimelineFactory(
         val bloodSugar = entries.flatMap { entry ->
             entry.values.filter { value -> value.property.category.isBloodSugar }
         }
+        val bloodSugarProperty = categories.firstOrNull { it.category.isBloodSugar }
+            ?.properties?.firstOrNull { it.property.key == DatabaseKey.MeasurementProperty.BLOOD_SUGAR }
+            ?.property
 
         val minValue = 0f
         val maxValue = max(
@@ -46,14 +52,18 @@ internal class PdfTimelineFactory(
         var value = step
         // TODO: Avoid mutable list
         val yAxisItems = mutableListOf<PdfTimelineChart.Chart.YAxis.Item>()
-        while (value <= maxValue) {
-            // TODO: Format value via MeasurementValueMapper
-            val label = PdfCell(PdfText(value.toInt().toString(), PdfPaint.label))
-            val labelSize = label.getSize()
-            val line = PdfLine(vector = PdfPosition(x = width - labelSize.width - padding, y = 0f))
-            val item = PdfTimelineChart.Chart.YAxis.Item(value, label, line)
-            yAxisItems.add(item)
-            value += step
+        if (bloodSugarProperty != null) {
+            while (value <= maxValue) {
+                val valueLocalized =
+                    valueMapper(value.toDouble(), bloodSugarProperty, decimalPlaces).value
+                val label = PdfCell(PdfText(valueLocalized, PdfPaint.label))
+                val labelSize = label.getSize()
+                val line =
+                    PdfLine(vector = PdfPosition(x = width - labelSize.width - padding, y = 0f))
+                val item = PdfTimelineChart.Chart.YAxis.Item(value, label, line)
+                yAxisItems.add(item)
+                value += step
+            }
         }
 
         val height = HEIGHT

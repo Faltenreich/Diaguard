@@ -41,7 +41,7 @@ internal class PdfTimelineFactory(
             ?.properties?.firstOrNull { it.property.key == DatabaseKey.MeasurementProperty.BLOOD_SUGAR }
             ?.property
 
-        val minValue = 0f
+        val minValue = Y_AXIS_VALUE_MINIMUM
         val maxValue = max(
             bloodSugar.maxOfOrNull { it.value.toFloat() + Y_AXIS_VALUE_MAXIMUM_OFFSET }
                 ?: 0f,
@@ -50,12 +50,14 @@ internal class PdfTimelineFactory(
         val step = ((maxValue - minValue) / Y_AXIS_LABEL_COUNT).let { round((it + 10f) / 10) * 10 }
         val padding = PdfSpacing.P_16.points
         var value = step
-        // TODO: Avoid mutable list
         val yAxisItems = mutableListOf<PdfTimelineChart.Chart.YAxis.Item>()
         if (bloodSugarProperty != null) {
             while (value <= maxValue) {
-                val valueLocalized =
-                    valueMapper(value.toDouble(), bloodSugarProperty, decimalPlaces).value
+                val valueLocalized = valueMapper(
+                    value = value.toDouble(),
+                    property = bloodSugarProperty,
+                    decimalPlaces = decimalPlaces,
+                ).value
                 val label = PdfCell(PdfText(valueLocalized, PdfPaint.label))
                 val labelSize = label.getSize()
                 val line =
@@ -117,6 +119,7 @@ internal class PdfTimelineFactory(
 
         const val Y_AXIS_WIDTH = 100f
         const val Y_AXIS_LABEL_COUNT = 6
+        const val Y_AXIS_VALUE_MINIMUM = 0f
         const val Y_AXIS_VALUE_MAXIMUM_OFFSET = 50f
         const val Y_AXIS_VALUE_MAXIMUM_DEFAULT = 210f
 

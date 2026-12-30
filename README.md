@@ -100,28 +100,7 @@ This software uses following technologies with great appreciation:
 
 * [AboutLibraries](https://github.com/mikepenz/AboutLibraries)
 * [AndroidX](https://developer.android.com/jetpack/androidx)
-* [Apache Commons Text](http://commons.apache.org/proper/commons-text)
-* [App Privacy Policy Generator](https://github.com/nisrulz/app-privacy-policy-generator)
-* [BetterPickers](https://github.com/code-troopers/android-betterpickers)
-* [EventBus](https://github.com/greenrobot/EventBus)
-* [FloatingActionButton](https://github.com/Clans/FloatingActionButton)
-* [Gson](https://github.com/google/gson)
-* [Joda-Time](http://www.joda.org/joda-time)
-* [joda-time-android](https://github.com/dlew/joda-time-android)
-* [JUnit](https://junit.org)
-* [Material Components for Android](https://material.io/components)
-* [MPAndroidChart](https://github.com/PhilJay/MPAndroidChart)
-* [Opencsv](http://opencsv.sf.net)
 * [Open Food Facts](http://world.openfoodfacts.org)
-* [ORMLite](http://ormlite.com)
-* [ORMLite Android](https://github.com/j256/ormlite-android)
-* [Parallax Everywhere](https://github.com/Narfss/ParallaxEverywhere)
-* [PDFjet](http://pdfjet.com)
-* [Picasso](http://square.github.io/picasso)
-* [Retrofit](https://square.github.io/retrofit)
-* [Robolectric](http://robolectric.org)
-* [Schweizer Nährwertdatenbank](http://naehrwertdaten.ch)
-* [Shields.io](https://shields.io)
 
 These dependencies are bundled with Diaguard but under the terms of their respective license.
 
